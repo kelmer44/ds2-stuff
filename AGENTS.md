@@ -38,3 +38,5 @@ function-by-function analysis of `DARK0001.EXE`. Read [MASTER_PLAN.md](MASTER_PL
   no addresses or jargon, with trust markers (✅ checked against the game files, 🟡 partly checked,
   ❓ seen from outside only) and the Mermaid diagram updated for new subsystems.
 - Keep `re/STRUCTS.md` (layouts with confidence markers) and `re/COMPARISON_2011.md` up to date.
+
+- **Starting a new conversation: read [re/HANDOFF.md](re/HANDOFF.md) first** (current state, how to build and run, tools, rules, next steps).

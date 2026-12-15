@@ -1,0 +1,28 @@
+# dialogs and options (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1060:0000	unknown	datfile.cpp::DATFile		Text tokenizing helpers (upper-case, identifier, rest of line, word, token): the engine reads script text through DATFile; edge cases (case folding, trimming) not compared
+1060:0062	unknown	datfile.cpp::DATFile		Text tokenizing helpers (upper-case, identifier, rest of line, word, token): the engine reads script text through DATFile; edge cases (case folding, trimming) not compared
+1060:00fc	unknown	datfile.cpp::DATFile		Text tokenizing helpers (upper-case, identifier, rest of line, word, token): the engine reads script text through DATFile; edge cases (case folding, trimming) not compared
+1060:0188	unknown	datfile.cpp::DATFile		Text tokenizing helpers (upper-case, identifier, rest of line, word, token): the engine reads script text through DATFile; edge cases (case folding, trimming) not compared
+1060:0222	unknown	datfile.cpp::DATFile		Text tokenizing helpers (upper-case, identifier, rest of line, word, token): the engine reads script text through DATFile; edge cases (case folding, trimming) not compared
+1060:02bc	differs	variables.cpp::Variables::get/set	P009	Sorted variable table with a dummy variable at index 0, signed 16-bit values; engine uses a hash map with 32-bit values
+1060:0378	differs	variables.cpp::Variables::get/set	P009	Sorted variable table with a dummy variable at index 0, signed 16-bit values; engine uses a hash map with 32-bit values
+1060:048e	differs	variables.cpp::Variables::addLocal/clearLocal	P009	Room-local variables: 20 placeholder slots reset on unload; engine keeps a map
+1060:0554	differs	variables.cpp::Variables::addLocal/clearLocal	P009	Room-local variables: 20 placeholder slots reset on unload; engine keeps a map
+1060:0652	differs	variables.cpp::Variables::evalCondition/evalChange	P006,P007,P008,P009	Parses a list of terms (and frees it) [run against the original in Unicorn: emu_variables.py]
+1060:07a8	differs	variables.cpp::Variables::evalCondition/evalChange	P006,P007,P008,P009	Parses a list of terms (and frees it)
+1060:07f6	differs	variables.cpp::Variables::evalCondition/evalConditionPart	P006,P007,P008,P009	Any list true, all terms in a list true; prefix meanings; empty list false; list cut at 10 terms [run against the original in Unicorn: emu_variables.py]
+1060:0846	differs	variables.cpp::Variables::evalCondition/evalConditionPart	P006,P007,P008,P009	Any list true, all terms in a list true; prefix meanings; empty list false; list cut at 10 terms [run against the original in Unicorn: emu_variables.py]
+1060:092e	differs	variables.cpp::Variables::evalChange/evalChangePart	P007,P008,P009	Apply the terms of a list to the variables [run against the original in Unicorn: emu_variables.py]
+1060:0a0a	differs	variables.cpp::Variables::evalChange/evalChangePart	P007,P008,P009	Apply the terms of a list to the variables [run against the original in Unicorn: emu_variables.py]
+1060:0b00	differs	variables.cpp::Variables::get/set	P009	Sorted variable table with a dummy variable at index 0, signed 16-bit values; engine uses a hash map with 32-bit values
+1060:0b26	differs	variables.cpp::Variables::get/set	P009	Sorted variable table with a dummy variable at index 0, signed 16-bit values; engine uses a hash map with 32-bit values
+1060:0b62	notneeded			Variable dump and the variable checker debug dialog
+1060:0c44	unknown	roomconfig.cpp::RoomConfigSprite::parsePackedIntLine, datfile.cpp		Number lists with the V(n) and V(n d) repeat and ramp forms: the engine has a helper of that kind, not compared in detail
+1060:0d2e	unknown	roomconfig.cpp::RoomConfigSprite::parsePackedIntLine, datfile.cpp		Number lists with the V(n) and V(n d) repeat and ramp forms: the engine has a helper of that kind, not compared in detail
+1060:0f1c	unknown	roomconfig.cpp::RoomConfigSprite::parsePackedIntLine, datfile.cpp		Number lists with the V(n) and V(n d) repeat and ramp forms: the engine has a helper of that kind, not compared in detail
+1060:1040	differs	variables.cpp::Variables::loadFromIDX	P009	Reads GAMEVAR line by line into the sorted table; engine builds a map (same names and values)
+1060:10ba	differs	variables.cpp::Variables::loadFromIDX	P009	Reads GAMEVAR line by line into the sorted table; engine builds a map (same names and values)
+1060:1182	notneeded			Variable dump and the variable checker debug dialog
+1060:11e0	notneeded			Variable dump and the variable checker debug dialog
+1060:128a	notneeded			Variable dump and the variable checker debug dialog

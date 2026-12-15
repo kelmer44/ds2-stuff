@@ -1,0 +1,13 @@
+# 32-bit bitmap helpers (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+10b8:0024	replaced	sprite.cpp::Sprite::blit, loadFromBMP (compression 2)		Blit rows with key colour 0 and span blits: engine builds a transparency map from key 0 (Nov reading)
+10b8:0104	replaced	sprite.cpp::Sprite::blit, loadFromBMP (compression 2)		Blit rows with key colour 0 and span blits: engine builds a transparency map from key 0 (Nov reading)
+10b8:0254	replaced	sprite.cpp::Sprite::blit, loadFromBMP (compression 2)		Blit rows with key colour 0 and span blits: engine builds a transparency map from key 0 (Nov reading)
+10b8:02b2	replaced	sprite.cpp::Sprite::blit, loadFromBMP (compression 2)		Blit rows with key colour 0 and span blits: engine builds a transparency map from key 0 (Nov reading)
+10b8:0368	matches	resources.cpp::GlueArchive::uncompressGlueChunk	P004	Engine code run against the original on all 85 compressed glue files: identical inside the resources (emu_engine_glue.py)
+10c8:0040	replaced		P042	StretchDIB library entry and set-up: replaced by the engine's own scaling; resampling method is P042
+10c8:0073	unknown		P042	Scale ratio class
+10c8:00fe	replaced		P042	StretchDIB library entry and set-up: replaced by the engine's own scaling; resampling method is P042
+10c8:0100	replaced		P042	StretchDIB library entry and set-up: replaced by the engine's own scaling; resampling method is P042
+10c8:054e	replaced	mike.cpp, sprite.cpp (frac_t arithmetic)		Fixed point multiply and divide: the engine uses ScummVM frac_t
+10c8:059a	replaced	mike.cpp, sprite.cpp (frac_t arithmetic)		Fixed point multiply and divide: the engine uses ScummVM frac_t

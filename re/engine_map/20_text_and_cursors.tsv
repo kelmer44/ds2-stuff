@@ -1,0 +1,10 @@
+# text and cursors (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1058:0000	unknown	graphics.cpp::Graphics::talk, talk.cpp	P031	Subtitle of a speech line and its wait
+1058:01e0	unknown	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036,P034	Click handling: walk first rule, verb lists, special rooms
+1058:0922	unknown	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036	Click handling: walk first rule, verb lists, special rooms
+1058:0abc	unknown	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036	Click handling: walk first rule, verb lists, special rooms
+1058:0ae2	unknown	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036	Click handling: walk first rule, verb lists, special rooms
+1058:0b08	unknown	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036	Click handling: walk first rule, verb lists, special rooms
+1058:0be2	unknown	events.cpp::Events::roomGo	P033	Room change
+1058:0ca4	differs	movie.cpp::Movie::play	P033	Builds the video player command with placement (320 by 240 top-left, centred, doubled)

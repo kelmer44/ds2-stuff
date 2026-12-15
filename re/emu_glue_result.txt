@@ -1,0 +1,29 @@
+RAW   gl00_act.000     real routine failed (Invalid memory read (UC_ERR_READ_UNMAPPE); raw directory equals GFILE.HDR: raw file
+RAW   gl00_inv.000     decoded output does not match the GFILE.HDR directory (raw directory equals GFILE.HDR: raw file)
+RAW   gl00_scr.000     decoded output does not match the GFILE.HDR directory (raw directory equals GFILE.HDR: raw file)
+RAW   gl00_sys.000     decoded output does not match the GFILE.HDR directory (raw directory equals GFILE.HDR: raw file)
+RAW   gl00_tlk.000     decoded output does not match the GFILE.HDR directory (raw directory equals GFILE.HDR: raw file)
+RAW   gl00__da.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__db.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dc.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dd.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dg.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dh.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__di.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dj.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dk.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dm.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dn.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__do.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dp.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dr.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__ds.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__dt.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__du.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+RAW   gl00__se.000     real routine failed (Invalid memory write (UC_ERR_WRITE_UNMAP); raw directory equals GFILE.HDR: raw file
+glue files: decoded by the original routine and matching the GFILE.HDR directory: 85 (83 of them identical to the model on the first 128 KB, 2 identical except model-guessed bytes, 0 DIFFERENT); raw files skipped: 23 (of which 23 proven raw: their own directory equals GFILE.HDR as stored)
+
+wrong model len+1     caught
+wrong model dist+1    caught
+wrong model flagnot   caught
+wrong model bytecopy  NOT CAUGHT

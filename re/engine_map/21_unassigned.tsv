@@ -1,0 +1,9 @@
+# unassigned (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1020:0000	unknown	sprite.cpp::Sprite::setScale	P042	Nearest-pixel resampling (plain and mirrored); engine scaling method not compared
+1020:0102	unknown	sprite.cpp::Sprite::setScale	P042	Nearest-pixel resampling (plain and mirrored); engine scaling method not compared
+1020:0244	unknown		P042	Sheared resampling variants: see where they are used (mirror effect?)
+1020:0480	unknown		P042	Sheared resampling variants: see where they are used (mirror effect?)
+1020:0656	differs	sprite.cpp::Sprite::setScale; mike.cpp	P016,P017,P042	Scale rule constants and placement offset rounding differ; pixel resampling method unchecked
+1020:0a14	notneeded			bit_length helper
+1020:0a40	unknown		P043	Pixel dissolve between two pictures (transition?): find the callers; the engine has no dissolve

@@ -1,0 +1,6 @@
+glue files 108, entries 9291; DOS calls made: [26, 47, 78]
+tables built by the original routine match GFILE.HDR
+wrong stand-in short read                         caught
+wrong stand-in seek ignores origin                caught
+wrong stand-in read lands one byte late           caught
+wrong stand-in huge block without selector step   caught

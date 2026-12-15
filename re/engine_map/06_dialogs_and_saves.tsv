@@ -1,0 +1,9 @@
+# dialogs and saves (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1018:0000	replaced		P039	Load and save dialogs: ScummVM save/load
+1018:01fa	replaced		P039	Load and save dialogs: ScummVM save/load
+1018:0278	replaced		P039	Load and save dialogs: ScummVM save/load
+1018:0566	replaced		P039	Load and save dialogs: ScummVM save/load
+1018:05c0	missing		P040	Original save format (XOR key) and loader: only needed to import original saves
+1018:0648	missing		P040	Original save format (XOR key) and loader: only needed to import original saves
+1018:09ce	replaced	saveload.cpp	P039	Writing original-format saves: ScummVM saves instead

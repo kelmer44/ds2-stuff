@@ -1,0 +1,8 @@
+# rooms and cursors (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1050:0000	unknown	objects.cpp::Object::hasActiveVerb	P036	Any action with a true condition
+1050:0062	unknown	events.cpp::Events::checkHotspot	P036	Which verbs the object under the pointer offers, to choose the cursor
+1050:011a	notneeded			Linked-list and memory management of objects and wait chains
+1050:0142	notneeded			Linked-list and memory management of objects and wait chains
+1050:02de	notneeded			Linked-list and memory management of objects and wait chains
+1050:035a	notneeded			Linked-list and memory management of objects and wait chains

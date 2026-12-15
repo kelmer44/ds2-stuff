@@ -1,0 +1,15 @@
+# dialogs (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1010:0000	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
+1010:00a6	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
+1010:011e	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
+1010:0230	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
+1010:0336	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
+1010:0390	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
+1010:0794	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
+1010:07c6	differs	mike.cpp::Mike::go	P019,P021	Converts the click to grid cells and starts the path search, or sets the target facing
+1010:08a2	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
+1010:0938	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
+1010:0a44	replaced	options.cpp	P039	DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart)
+1010:0ae0	replaced	options.cpp	P039	DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart)
+1010:0b72	notneeded			Windows file dialog, About box, test and debug dialogs, small helper

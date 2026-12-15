@@ -80,6 +80,9 @@ as `MISSING`.
 - NE segment N maps to selector `0x1000 + 8*(N-1)`.
 
 ## Files
+- `HANDOFF.md`: start here in a new conversation (state, rules, how to run, next steps).
+- `ENGINE_MAP.md` (generated), `engine_map/*.tsv` (source), `PORT_WORKLIST.md`: what the ScummVM engine does for each original function and what must change; `tools/engine_map.py` checks and applies them.
+- `reference/README.md`, `tools/ne_unicorn.py`, `win16_stubs.py`, `emu_glue.py`, `emu_gfile.py`, `emu_engine_glue.py`: the reference runtimes and tests that run the original.
 
 - `ledger.json` / `ledger.csv`: one row per function. Hand-edited fields `name`, `status`, `engine`,
   `notes`, `cluster_name` survive `tools/build_ledger.py`.

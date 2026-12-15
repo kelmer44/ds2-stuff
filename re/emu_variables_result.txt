@@ -1,0 +1,34 @@
+cases (term text x initial value): 351; parse differs from contract model: 0; test differs: 0; apply differs: 0
+engine transcription vs original, differing (term text, initial value) cases by first character of the text:
+  conditions
+    !          1 cases, e.g. ('!ALPHA BETA', 0)
+    (empty)    9 cases, e.g. ('', 0)
+    *          1 cases, e.g. ('*ALPHA', 2)
+    +          8 cases, e.g. ('+ALPHA', 1)
+    -          2 cases, e.g. ('-ALPHA', 0)
+    /         18 cases, e.g. ('/ALPHA', 0)
+    =          3 cases, e.g. ('=ALPHA,32', 0)
+    @          3 cases, e.g. ('@ALPHA', 0)
+    A         22 cases, e.g. ('ALPHA', 2)
+    ^          7 cases, e.g. ('^ALPHA', 2)
+  changes
+    !          3 cases, e.g. ('!ALPHA', 255)
+    (empty)    1 cases, e.g. ('', 255)
+    *         18 cases, e.g. ('*ALPHA', 0)
+    +         27 cases, e.g. ('+ALPHA', 0)
+    -          9 cases, e.g. ('-ALPHA', 0)
+    /         18 cases, e.g. ('/ALPHA', 0)
+    =         33 cases, e.g. ('=ALPHA,0', 255)
+    @          9 cases, e.g. ('@ALPHA', 0)
+    A          3 cases, e.g. ('ALPHA', 255)
+    N          1 cases, e.g. ('NOSUCH', 255)
+    ^          9 cases, e.g. ('^ALPHA', 0)
+
+PARSE differs for '*ALPHA': original 1 [8213, 0, 0], contract model 1 [12309, 0, 0]
+PARSE differs for '+ALPHA': original 1 [12309, 0, 0], contract model 1 [8213, 0, 0]
+PARSE differs for '+NOSUCH': original 1 [12288, 0, 0], contract model 1 [8192, 0, 0]
+PARSE differs for '+ALPHA @BETA': original 2 [12309, 24598, 0], contract model 2 [8213, 24598, 0]
+PARSE differs for '*ALPHA ^BETA -GAMMA': original 3 [8213, 20502, 16407], contract model 3 [12309, 20502, 16407]
+wrong contract model swap *,+   caught
+wrong contract model <= as <    caught
+wrong contract model no wrap    caught

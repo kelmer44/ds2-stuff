@@ -1,0 +1,22 @@
+# graphics and sprites (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1078:0000	notneeded			Debug text drawing and an empty function
+1078:00ca	unknown	graphics.cpp, graphicalobject.cpp	P018	Scene clip, sprite init, rectangle buffer and scene lists: different compositor design in the engine
+1078:0106	unknown	graphics.cpp, graphicalobject.cpp	P018	Scene clip, sprite init, rectangle buffer and scene lists: different compositor design in the engine
+1078:0172	unknown	graphics.cpp, graphicalobject.cpp	P018	Scene clip, sprite init, rectangle buffer and scene lists: different compositor design in the engine
+1078:03be	unknown	graphics.cpp, graphicalobject.cpp	P018	Scene clip, sprite init, rectangle buffer and scene lists: different compositor design in the engine
+1078:043e	notneeded			Debug text drawing and an empty function
+1078:0454	unknown	graphics.cpp::Graphics::retrace	P018	Draw one sprite clipped to its own rectangle; draw both lists (list 1 always on top)
+1078:05be	unknown	graphics.cpp::Graphics::retrace	P018	Sort by anchor y (selection sort, not stable)
+1078:06f4	unknown	graphics.cpp::Graphics::retrace	P018	Draw one sprite clipped to its own rectangle; draw both lists (list 1 always on top)
+1078:0806	unknown	graphics.cpp::Graphics::registerBackground/addAnimation	P018	Add and remove sprites
+1078:08c0	unknown	graphics.cpp::Graphics::registerBackground/addAnimation	P018	Add and remove sprites
+1078:0a00	unknown	graphics.cpp::Graphics::dirtyRectsAdd/dirtyRectsApply/redraw	P015,P018	Dirty-rectangle repaint: top-left = anchor + placement words (P015). Not needed as a mechanism, but order and clipping must match
+1078:0b8e	unknown	graphics.cpp::Graphics::dirtyRectsAdd/dirtyRectsApply/redraw	P015,P018	Dirty-rectangle repaint: top-left = anchor + placement words (P015). Not needed as a mechanism, but order and clipping must match
+1078:0d60	unknown	graphics.cpp::Graphics::dirtyRectsAdd/dirtyRectsApply/redraw	P015,P018	Dirty-rectangle repaint: top-left = anchor + placement words (P015). Not needed as a mechanism, but order and clipping must match
+1078:1030	unknown	graphics.cpp::Graphics::dirtyRectsAdd/dirtyRectsApply/redraw	P015,P018	Dirty-rectangle repaint: top-left = anchor + placement words (P015). Not needed as a mechanism, but order and clipping must match
+1078:1238	unknown	graphics.cpp::Graphics::dirtyRectsAdd/dirtyRectsApply/redraw	P015,P018	Dirty-rectangle repaint: top-left = anchor + placement words (P015). Not needed as a mechanism, but order and clipping must match
+1078:1796	unknown	graphics.cpp::Graphics::dirtyRectsAdd/dirtyRectsApply/redraw	P015,P018	Dirty-rectangle repaint: top-left = anchor + placement words (P015). Not needed as a mechanism, but order and clipping must match
+1078:18d8	unknown	graphics.cpp::Graphics::dirtyRectsAdd/dirtyRectsApply/redraw	P015,P018	Dirty-rectangle repaint: top-left = anchor + placement words (P015). Not needed as a mechanism, but order and clipping must match
+1078:1aea	replaced	sprite.cpp::Sprite::blit		Draw an image into a buffer or rectangle
+1078:1b6c	replaced	sprite.cpp::Sprite::blit		Draw an image into a buffer or rectangle

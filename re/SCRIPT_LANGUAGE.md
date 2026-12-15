@@ -15,6 +15,47 @@ Status: the **lexers are read**; the section parsers that give the keys their ef
 - Blocks: every verb section holds blocks that start with `Cond=` (and optional `Cond2=` lines); the lines after it are the actions of that block.
   A `Cond=` that follows another `Cond=` with no action line in between shows the message "No Info for this Condition!" (object files).
 
+## Variable terms: conditions and assignments [code, run in the original]
+
+Several keys hold a list of **terms** separated by spaces: `Cond=`, `Cond2=`, `LoadCond=`, `LoopCond=` (conditions) and `Change=`, `ChangeAt=` (assignments).
+A term is the name of a game variable (about 330 of them, compared without regard to case, in `GameVar.IDX`), optionally with a one-character **prefix**.
+Variables are signed 16-bit numbers; in practice the scripts keep them at 0, 1 and 2. An unknown name is not an error: it reads and writes a shared dummy variable.
+
+| Term | As a condition (true when ...) | As an assignment (the variable becomes ...) |
+|---|---|---|
+| `NAME` | the value is 1 | 1 |
+| `!NAME` | the value is 0 | 0 |
+| `*NAME` | the value is 2 | 2 |
+| `+NAME` | the value is at least 1 | the value plus 1 |
+| `-NAME` | the value is at most 1 | the value minus 1 |
+| `^NAME` | the value is at least 2 | the value plus 2 |
+| `@NAME` | the value is at most 2 | the value minus 2 |
+| `/NAME` | always true | 1 if it was 0, otherwise 0 |
+| `=NAME,n` | the value equals n (n is cut to 0..31) | n (cut to 0..31) |
+
+Rules for a list:
+- **Condition lists:** every term of one `Cond=` line must be true (an AND). A block runs when **any** of its condition lines is true (`Cond=` plus optional `Cond2=` lines: an OR of ANDs). An empty list is false. At most 10 terms are read from a line; the rest is ignored.
+- **Assignment lists:** the terms are applied in order, at most 10. Values wrap as 16-bit numbers; nothing clamps them.
+- **Compiled form:** the program turns each term into a 16-bit word (variable number in bits 0 to 9, the prefix as a number in bits 12 to 14, or bit 15 set for `=NAME,n`); see `STRUCTS.md` ("term words").
+
+Real examples from the game files, and how often each form occurs in all 167 object and room files (conditions, assignments):
+
+| Prefix | Conditions | Assignments | Example |
+|---|---|---|---|
+| none | 7,216 | 2,818 | `Cond=SysCall` (`OBJ_0001.DAT`), `change=ShowMike !EraseMike` (`OBJ_0101.DAT`) |
+| `!` | 2,030 | 1,920 | `Cond=!MikeMirrorLooked MikeClosetOpen` (`OBJ_0101.DAT`) |
+| `*` | 656 | 42 | `Cond=!MikeClosetOpen *HaveCoatHanger !SysCall` (`OBJ_0101.DAT`), `Change=*SysCall` |
+| `+` | 13 | 38 | `Cond=UsingNothing CabinetDoorOpen +HaveCamera` (`OBJ_0105.DAT`), `Change=+ShootingGalleryCount` (`OBJ_0307.DAT`) |
+| `-` | 0 | 2 | `Change=-ShootingGalleryCount !SysCall` (`OBJ_0307.DAT`) |
+| `@` | 21 | 0 | `Cond=SysCall2 @SpinWheelCount` (`OBJ_0308.DAT`) |
+| `=NAME,n` | 103 | 5 | `Cond=... =SysRandom4,0` (`OBJ_0308.DAT`), `Change=KeeperSacrificed =NextSoul,1` (`OBJ_0906.DAT`) |
+| `^`, `/` | 0 | 0 | not used by the shipped files |
+
+How this was established: the program's own routines (`1060:0652` parse, `0846` test, `092e` apply) were run in Unicorn on 351 cases and agree with the table
+(`re/tools/emu_variables.py`, result `re/emu_variables_result.txt`). The meaning of the numbers 0, 1 and 2 for a particular variable is a property of the
+game's scripts, not of the language (for example a "Have..." variable is promoted and demoted between its values by the inventory code, `1008:0e16`, `0ece`).
+Counts come from the text lines of the glue file `gl00_scr.000` (lines cut at `;`, tokens split at spaces and commas).
+
 ## Object file keys (`1048:0000`) [code]
 
 | Key | Code | Used | Meaning |

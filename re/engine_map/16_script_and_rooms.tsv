@@ -1,0 +1,18 @@
+# script and rooms (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1048:0000	differs	script.cpp::ScriptChunk::parse; datfile.cpp	P010,P011	Unknown keys ignored; OBJ_0307 workaround
+1048:03c4	differs	script.cpp::ScriptChunk::parse; datfile.cpp	P010,P011	Unknown keys ignored; OBJ_0307 workaround
+1048:042c	differs	script.cpp::ScriptChunk::parse	P010,P012	Action block parser
+1048:093e	differs	objects.cpp::ObjectContainer::parse	P010,P011	Object file loader
+1048:0b54	differs	script.cpp::ScriptChunk::parse; datfile.cpp	P010,P011	Unknown keys ignored; OBJ_0307 workaround
+1048:114a	differs	roomconfig.cpp::RoomConfigSprite::parseLine	P013,P014	Sprite section: default sequence, draw list, hold and loop meaning to re-check
+1048:156a	differs	roomconfig.cpp::RoomConfigMirror	P026	Mirror section parsed but never applied
+1048:17ea	differs	roomconfig.cpp::RoomConfigPalette	P025	Palette section parsed but never applied
+1048:18fe	matches	roomconfig.cpp::RoomConfigMusic		Nov reading: first entry whose conditions hold plays; checked with music.cpp
+1048:19fc	unknown	roomconfig.cpp, script.cpp (XYRoom)		Entry section: split of the five XYRoom numbers vs the two record layouts not checked
+1048:1f6e	unknown	room.cpp::Room::parse		Room loader: header keys not compared line by line
+1048:21b0	unknown	room.cpp::Room::clear		Frees the room and resets the 20 local variable names
+1048:24ee	differs	events.cpp::Events::roomGo/roomEnter	P033	Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing
+1048:2a50	differs	events.cpp::Events::roomGo/roomEnter	P033	Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing
+1048:2b8e	differs	events.cpp::Events::roomGo/roomEnter	P033	Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing
+1048:3236	differs	events.cpp::Events::roomGo/roomEnter	P033	Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing

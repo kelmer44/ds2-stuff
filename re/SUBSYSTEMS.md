@@ -12,7 +12,7 @@ no addresses and no jargon. The exact details live in `STRUCTS.md` and `contract
 **Rule:** a function can only be marked done when its contract is complete and this file explains it.
 `tools/mark.py` refuses otherwise, and `CHECKLIST.md` only ticks documented functions.
 
-Last updated: 6 November 2026. Counts: see the table at the top of `CHECKLIST.md`.
+Last updated: 15 December 2026. Counts: see the table at the top of `CHECKLIST.md`.
 
 ## The game in one paragraph
 
@@ -37,6 +37,33 @@ flowchart TD
     Game --> Video["Cut-scenes ❓<br/>Windows plays the AVI files"]
     Game --> Saves["Save and load ❓"]
 ```
+
+## Where the ScummVM engine stands (living table, updated 15 December 2026)
+
+The engine is DrMcCoy's 2011 engine on current ScummVM (branch `darkseed2-work`, Windows PC only). This table compares
+each part with what the original program does. Details per function: `ENGINE_MAP.md`; open work: `PORT_WORKLIST.md` (rows `P###`).
+Engine markers: 🟢 same as the original (how it was checked is in the worklist), 🟠 differs or missing (a worklist row says how),
+⚪ not compared line by line yet, ➖ done by a ScummVM service on purpose.
+
+| Part | Engine | What is known | Rows |
+|---|---|---|---|
+| Resource index and glue files | 🟢 | Index, name lookup and unsqueezing match; the engine's unsqueezing code was run against the original routine on all 85 squeezed files and agrees on every byte inside the resources. Loading differs only in timing and in what happens when a resource is missing (the original shows a box and carries on). | P001-P005 |
+| Pictures and palettes | 🟠 | Picture and palette formats match. The two placement numbers of every sprite are read differently (the engine treats them as the feet position, the original as an offset to the top-left). | P015, P027 |
+| Palette effects (fade, pause dim, colour cycling, mirror) | 🟠 | Missing: the engine parses the room entries for cycling and the mirror but never applies them. | P023-P026 |
+| Scene drawing and order | ⚪ | The engine draws with its own dirty-rectangle compositor; the original's two sprite lists and unstable sort are not matched or checked. | P018 |
+| Scaling | 🟠 | Constants differ for the player (134 against 128 and a wider clamp); rounding of placement offsets differs; the resampling method is not compared. | P016, P017, P042 |
+| Walking and the path finder | 🟠 | The path search is a different algorithm (the original: 4-direction search with border and corner smoothing); step length, facing and the walkable threshold differ. | P019-P022 |
+| Game variables and conditions | 🟠 | Confirmed by running the original's own routines (351 cases, `emu_variables.py`): the engine's guessed numbers for `*`, `+`, `@` are wrong, plain names are tested differently, three prefixes are missing, values are 8-bit instead of signed 16-bit, and the ten-term and empty-list rules are absent. The original's rules are now known exactly and are written in the contract model. | P006-P009 |
+| Script and room files | 🟠 | Unknown keys make the engine fail instead of being ignored; one workaround hides the player where the original does not; the default animation frame numbering is off by one. | P010-P014 |
+| Entering rooms and videos | 🟠 | No skip rules for transition and cut-scene videos; the missing-video case is not compared. | P033 |
+| Clicks and verbs | ⚪ | Only outlined so far. | P036 |
+| Conversations | 🟠 | Node graph, goto and fallthrough agree; entry flags (destroy, persist) and expressions do not or are unchecked. | P028-P030 |
+| Speech, effects and music | 🟠 | Music agrees. The speech queue and the effect cache with ambient effects are missing. | P031, P032 |
+| Inventory bar | 🟠 | 9 visible items against 10; the dim backdrop is unchecked. | P037, P038 |
+| Cursors | 🟠 | `Cursor=` from scripts is not implemented. | P034 |
+| Credits (room 999) | 🟠 | Missing. | P035 |
+| Saves, options, dialogs, keys | ➖ | ScummVM's own saves, options and menus by design; original keys are a decision; importing original saves is optional. | P039-P041 |
+| Game timing | ⚪ | The original ticks at a rate set in its settings (12 per second by default); the engine uses its own loop. Needs a decision and a measurement in the reference runtime. | D-TIMING |
 
 ## Resources: the index and the glue files 🟡
 

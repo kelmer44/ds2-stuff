@@ -1,0 +1,6 @@
+# options (INI) (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1030:0000	replaced	options.cpp	P039	DARKSEED.INI access: ScummVM config
+1030:003e	replaced	options.cpp	P039	DARKSEED.INI access: ScummVM config
+1030:006a	replaced	options.cpp	P039	DARKSEED.INI access: ScummVM config
+1030:0094	replaced	options.cpp	P039	DARKSEED.INI access: ScummVM config

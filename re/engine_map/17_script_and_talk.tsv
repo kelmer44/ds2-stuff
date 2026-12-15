@@ -1,0 +1,4 @@
+# script and talk (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1070:0000	notneeded			Image cache with use counts; memory behaviour only
+1070:0136	notneeded			Image cache with use counts; memory behaviour only

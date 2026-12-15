@@ -1,0 +1,22 @@
+# graphics and palette (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1080:00a0	unknown	palette.cpp		6-bit VGA component to 8 bits (value*255/63); check where the engine converts 6-bit palettes, if at all
+1080:00ee	replaced	graphics.cpp::Graphics::setPalette		Windows logical palette from a .pal: the engine sets the ScummVM palette; entry order B, G, R matches loadFromPALRGBA
+1080:01de	missing		P025	Palette cycling
+1080:02f0	missing		P023	Fade to black
+1080:038a	missing		P024	Dim and undim for pause
+1080:041a	missing		P024	Dim and undim for pause
+1080:049a	differs	palette.cpp::Palette::makeSystemCompatible	P027	Entries 0 and 255 forced to black and white, 1..254 animatable, optional lightening
+1080:0650	replaced	graphics.cpp::Graphics::setPalette		Windows logical palette from a .pal: the engine sets the ScummVM palette; entry order B, G, R matches loadFromPALRGBA
+1080:06f8	replaced			Free memory / image record
+1080:071a	matches	palette.cpp::Palette::loadFromPALRGBA		Nov reading: 256 x (B, G, R, unused)
+1080:07a0	replaced			Free memory / image record
+1080:0800	unknown	sprite.cpp::Sprite::loadFromBDP		.BMM masks: not compared in November
+1080:0890	differs	sprite.cpp::Sprite::loadFromBMP	P015	Loads a BMP and keeps the placement header words; the engine reads them as clamped feet positions
+1080:09f8	replaced	sprite.cpp		Windows bitmap creation and plain blit
+1080:0ad6	differs	sprite.cpp::Sprite::loadFromBMP	P015	Loads a BMP and keeps the placement header words; the engine reads them as clamped feet positions
+1080:0b30	replaced	sprite.cpp		Windows bitmap creation and plain blit
+1080:0be0	replaced	sprite.cpp		Windows bitmap creation and plain blit
+1080:0cc8	replaced	sprite.cpp		Windows bitmap creation and plain blit
+1080:0d34	replaced	events.cpp / variables.cpp::Variables::reRollRandom (Common::RandomSource)		rand() % limit: ScummVM random source
+1080:0d56	replaced	sprite.cpp::Sprite::blit		Draw an image record with key colour 0, negative y forced to 0 (not clipped), negative x clipped later

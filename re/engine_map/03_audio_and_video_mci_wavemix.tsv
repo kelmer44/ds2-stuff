@@ -1,0 +1,25 @@
+# audio and video (MCI, WaveMix) (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+10a8:0000	replaced	sound.cpp (ScummVM Mixer)		WaveMix activate and init
+10a8:0042	unknown	sound.cpp::Sound::signalSpeechEnd	P031	Stop speech and continue; wave-done callback that advances the speech queue
+10a8:0092	unknown	sound.cpp::Sound::signalSpeechEnd	P031	Stop speech and continue; wave-done callback that advances the speech queue
+10a8:00e2	replaced	sound.cpp (ScummVM Mixer)		WaveMix activate and init
+10a8:015e	differs	sound.cpp::Sound::playSound	P032	Plain effect playback on 3 rotating channels; load sound
+10a8:01e8	missing		P032	Sound cache (SE effects, up to 20)
+10a8:0246	missing		P032	Sound cache (SE effects, up to 20)
+10a8:028e	missing		P032	Sound cache (SE effects, up to 20)
+10a8:02e2	missing		P032	Sound cache (SE effects, up to 20)
+10a8:0350	missing		P032	Sound cache (SE effects, up to 20)
+10a8:03e2	missing		P032	Sound cache (SE effects, up to 20)
+10a8:0446	differs	sound.cpp::Sound::playSound	P032	Plain effect playback on 3 rotating channels; load sound
+10a8:057a	unknown	sound.cpp::Sound::signalSpeechEnd	P031	Stop speech and continue; wave-done callback that advances the speech queue
+10a8:0638	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
+10a8:06fa	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
+10a8:07dc	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
+10a8:0980	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
+10a8:09f4	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
+10a8:0a1e	matches	music.cpp::Music::playMID		Nov reading: sndtrack/ name + gm/fm + .mid; same name twice does nothing; loops
+10a8:0b7e	unknown	sound.cpp::Sound::stopAll, music.cpp::Music::stop		Stop all audio
+10a8:0bbe	matches	music.cpp::Music::playMID		Nov reading: sndtrack/ name + gm/fm + .mid; same name twice does nothing; loops
+10a8:0c72	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
+10a8:0d1a	notneeded			String copy helper

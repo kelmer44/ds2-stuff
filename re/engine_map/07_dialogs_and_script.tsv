@@ -1,0 +1,30 @@
+# dialogs and script (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
+# addr	verdict	engine	rows	note
+1068:0000	notneeded			Frees conversation UI and data
+1068:006c	replaced	conversationbox.cpp, conversationboxwindows.cpp	P028	Windows dialog that lists and picks choices: the engine draws its own conversation box; choice handling per P028
+1068:0edc	unknown	conversation.cpp::Conversation::parse, variables.cpp	P029	Postfix conditions and assigns compiled from the file and evaluated
+1068:1030	replaced	conversationbox.cpp, conversationboxwindows.cpp	P028	Windows dialog that lists and picks choices: the engine draws its own conversation box; choice handling per P028
+1068:11da	replaced	conversationbox.cpp, conversationboxwindows.cpp	P028	Windows dialog that lists and picks choices: the engine draws its own conversation box; choice handling per P028
+1068:15b8	replaced	conversationbox.cpp, conversationboxwindows.cpp	P028	Windows dialog that lists and picks choices: the engine draws its own conversation box; choice handling per P028
+1068:1654	unknown	conversation.cpp::Conversation::parse, conversationbox.cpp	P030	Token reader and text loading: value cleaning, first line of text resources, speaker parsing
+1068:1692	unknown	conversation.cpp::Conversation::parse, conversationbox.cpp	P030	Token reader and text loading: value cleaning, first line of text resources, speaker parsing
+1068:19ea	unknown	conversation.cpp::Conversation::parse, conversationbox.cpp	P030	Token reader and text loading: value cleaning, first line of text resources, speaker parsing
+1068:1a74	unknown	conversation.cpp::Conversation::parse, conversationbox.cpp	P030	Token reader and text loading: value cleaning, first line of text resources, speaker parsing
+1068:1b6e	unknown	conversation.cpp::Conversation::parse, conversationbox.cpp	P030	Token reader and text loading: value cleaning, first line of text resources, speaker parsing
+1068:1c6c	unknown	conversation.cpp::Conversation::parse, conversationbox.cpp	P030	Token reader and text loading: value cleaning, first line of text resources, speaker parsing
+1068:1d60	unknown	conversation.cpp::Conversation::parse, variables.cpp	P029	Postfix conditions and assigns compiled from the file and evaluated
+1068:1dcc	unknown	conversation.cpp::Conversation::parse, variables.cpp	P029	Postfix conditions and assigns compiled from the file and evaluated
+1068:1e12	unknown	conversation.cpp::Conversation::parse, variables.cpp	P029	Postfix conditions and assigns compiled from the file and evaluated
+1068:1efe	unknown	conversation.cpp::Conversation::parse, variables.cpp	P029	Postfix conditions and assigns compiled from the file and evaluated
+1068:2074	matches	conversation.cpp::Conversation::goTo/parseNode		Nov reading: node lookup by name, unknown or exit target ends the conversation, first true goto wins, fallthrough rule
+1068:20dc	matches	conversation.cpp::Conversation::goTo/parseNode		Nov reading: node lookup by name, unknown or exit target ends the conversation, first true goto wins, fallthrough rule
+1068:2144	matches	conversation.cpp::Conversation::goTo/parseNode		Nov reading: node lookup by name, unknown or exit target ends the conversation, first true goto wins, fallthrough rule
+1068:237a	unknown	conversation.cpp::Conversation::parse, conversationbox.cpp	P030	Token reader and text loading: value cleaning, first line of text resources, speaker parsing
+1068:2418	unknown	conversation.cpp::Conversation::parse/parseNode	P028	Entry and node parsers and the file loader: node graph agreed in November, entry flag bits differ (P028)
+1068:27a8	unknown	conversation.cpp::Conversation::parse/parseNode	P028	Entry and node parsers and the file loader: node graph agreed in November, entry flag bits differ (P028)
+1068:2a72	unknown	conversation.cpp::Conversation::parse/parseNode	P028	Entry and node parsers and the file loader: node graph agreed in November, entry flag bits differ (P028)
+1068:2d64	notneeded			Frees conversation UI and data
+1068:30a6	replaced	conversation.cpp::Conversation::saveLoad	P028,P039	Entry flag save/restore for the original save file: ScummVM save of the flags
+1068:312a	replaced	conversation.cpp::Conversation::saveLoad	P028,P039	Entry flag save/restore for the original save file: ScummVM save of the flags
+1068:31a6	replaced	conversation.cpp::Conversation::saveLoad	P028,P039	Entry flag save/restore for the original save file: ScummVM save of the flags
+1068:3280	replaced			Huge-pointer fill helper
