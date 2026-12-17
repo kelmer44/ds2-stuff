@@ -6,3 +6,7 @@ ghidra/
 local-media/
 re/.venv/
 re/captures/
+analysis/engine-harness/
+
+# Disc images, never committed
+re/reference/isos/

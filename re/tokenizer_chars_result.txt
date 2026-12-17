@@ -1,0 +1,12 @@
+{'lines': 23530, 'comma_no_space': 109}
+  e.g. comma_no_space ('Cond', 'UsingNothing !SysCall !SpinWheelWin !MagnetUsed =SysRandom4,')
+class-0 characters inside arguments, by key:
+  objdesc        "'.:" x97
+  cond           '@' x21
+  roomdesc       "'" x3
+  xyroom         '\x02' x1
+lines with the difference, by feature and key:
+  comma_no_space  cond2        68
+  comma_no_space  cond         35
+  comma_no_space  change       5
+  comma_no_space  clipxy       1

@@ -1,0 +1,26 @@
+cases                              342
+engine pixels = original           7
+engine pixels differ               281
+engine size differs                54
+mirror cases                       4
+mode 1 = mode 0                    4
+mode 2 = library model, written from the right 2
+mode 2 = same except the pixel written last (column 0) 2
+mode 2 offset x = -((w + offx) * scale / 128) 4
+mode 3 = mode 2                    4
+original = exact                   96
+original = library model           342
+engine size
+    (20, 10, 10, (5, 5), (1, 0))
+    (20, 10, 13, (5, 5), (2, 1))
+    (20, 10, 16, (5, 5), (2, 1))
+    (20, 10, 19, (5, 5), (2, 1))
+engine pixels
+    (20, 10, 67, (10, 5), '49 of 50 pixels')
+    (20, 10, 70, (10, 5), '49 of 50 pixels')
+    (20, 10, 73, (11, 5), '47 of 55 pixels')
+    (20, 10, 76, (11, 5), '50 of 55 pixels')
+    (20, 10, 79, (12, 6), '62 of 72 pixels')
+    (20, 10, 82, (12, 6), '65 of 72 pixels')
+wrong library model 8-bit ratio    caught (matches the original in 100 of 150 cases)
+wrong library model rows exact     caught (matches the original in 63 of 150 cases)

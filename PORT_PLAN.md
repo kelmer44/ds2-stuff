@@ -49,7 +49,7 @@ Each step below is one commit (sometimes two). Each step gives:
 
 ## Decisions to take early
 
-- **D1, screen format.** See the explanation below (section "8-bit or 16-bit"). Recommended: keep the 2011 16-bit design and decide again at step 20.
+- **D1, screen format.** **Decided 16 Dec 2026: 8-bit** (`DEVIATIONS.md` V1); the text below is the earlier advice. See the explanation below (section "8-bit or 16-bit"). Recommended: keep the 2011 16-bit design and decide again at step 20.
 - **D2, original saves.** Saves use ScummVM's format (as in 2011). Reading the original `DS2SGnn.SAV` is an optional
   last step (step 23) because the format is now known and verified.
 - **D3, options.** The original `DARKSEED.INI` options map to ScummVM settings (comparison, "Saves, options and keys").

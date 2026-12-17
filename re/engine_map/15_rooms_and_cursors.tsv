@@ -1,7 +1,7 @@
 # rooms and cursors (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
 # addr	verdict	engine	rows	note
-1050:0000	unknown	objects.cpp::Object::hasActiveVerb	P036	Any action with a true condition
-1050:0062	unknown	events.cpp::Events::checkHotspot	P036	Which verbs the object under the pointer offers, to choose the cursor
+1050:0000	matches	objects.cpp::Object::hasActiveVerb	P036	Compared by reading on 15 Dec 2026 (not run). Object::hasActiveVerb: any script chunk of the verb with met conditions, same idea; the condition test itself is a separate function
+1050:0062	differs	events.cpp::Events::checkHotspot	P054,P055	Compared by reading on 15 Dec 2026 (not run). Original ORs the go, use and look bits over every enabled object under the pointer and then picks the cursor; the engine takes the first object under the pointer (findObject) and asks only about the verb of the current cursor mode. Same result unless objects overlap. Engine's isIn ignores the object's disabled word (+8), which the original tests
 1050:011a	notneeded			Linked-list and memory management of objects and wait chains
 1050:0142	notneeded			Linked-list and memory management of objects and wait chains
 1050:02de	notneeded			Linked-list and memory management of objects and wait chains

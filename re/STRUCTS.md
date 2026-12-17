@@ -281,7 +281,7 @@ formula is skipped). The scaled image is made by `inferred_scale_image` and has 
 
 ## Game variables [code + data]
 
-- Names: `DS:05f0`, one 25-byte slot per variable (24 characters and the terminator). Values: `DS:5e14`, one 16-bit word each. Count: `DS:5cda`.
+- Names: `10e0:05f0` (a second data segment, not the automatic one), one 25-byte slot per variable (24 characters and the terminator). Values: `DS:5e14`, one 16-bit word each. Count: `DS:5cda`.
 - Source: `GAMEVAR.IDX` (in `gl00_sys.000`, 5,482 bytes, CR LF text): one `NAME=value` line per variable, sorted case-insensitively.
   The first line is `!Dummy=0` (index 0, used for any unknown name), then `AAAAAAAAAAA01` to `AAAAAAAAAAA20`, then the named variables
   (`AlarmSet`, `AngryTwin`, ..., `True=1`, `UsingNothing=1`, ...), last line `zzzLast=0` (end marker).
@@ -418,7 +418,7 @@ Player position `DS:3cae` (x) and `DS:3cb0` (y); next path point `DS:9b9a`, `DS:
 
 ## Room object node and verbs [code]
 
-Object list: head `DS:5cbe/5cc0`, built by `inferred_load_obj_file`. Node: +0/+2/+4/+6 hot-spot rectangle (left, top, right, bottom; from `ObjXY=`); +8 disabled flag (non-zero hides it); +0x10/+0x12 head of the **look** records (`LookStart`), +0x14/+0x16 **use** (`UseStart`), +0x18/+0x1a **go** (`GoStart`); next node far pointer at +0xc/+0xe. Verb numbers: 0 go, 1 use, 2 look. Records inside a list are chained at +0x93/+0x95; the first with a true condition wins.
+Object list: head `DS:5cbe/5cc0`, built by `inferred_load_obj_file`. Node: +0/+2/+4/+6 hot-spot rectangle (left, top, right, bottom; from `ObjXY=`); +8 disabled flag (non-zero hides it; zeroed at load and no writer found); +0x10/+0x12 head of the **look** records (`LookStart`), +0x14/+0x16 **use** (`UseStart`), +0x18/+0x1a **go** (`GoStart`); next node far pointer at +0xc/+0xe. Verb numbers: 0 go, 1 use, 2 look. Records inside a list are chained at +0x93/+0x95; the first with a true condition wins.
 Pending click continuation: record `DS:008c/008e`, verb `DS:0094`, pointer data `DS:0090/0092`, target position `DS:0086/0088`; the window procedure re-calls the runner when the player has arrived.
 
 ## Conversation records [code, from the loader and the second pass; partly read]

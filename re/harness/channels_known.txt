@@ -1,0 +1,9 @@
+# Known differences for tools/channels.py. Tab separated. Every line names the worklist row that will remove it.
+# rewrite CHANNEL REGEX REPLACEMENT ROW : the original's value is rewritten to what the engine shows until the row is done
+# ignore CHANNEL original|engine VALUE ROW : the item is expected on that side only
+rewrite	subtitle	^(.*?) :\n	\1:\n	P071
+ignore	sound	original	SE131	P072
+ignore	sound	original	SE130	P072
+ignore	sound	original	SE132	P072
+ignore	sound	original	SE132	P072
+ignore	music	engine	MM001	P073

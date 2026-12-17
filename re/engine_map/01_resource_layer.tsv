@@ -1,6 +1,6 @@
 # resource layer: glue files, index, lookup, loading (compared 15 Dec 2026 against engines/darkseed2/resources.cpp on darkseed2-work)
 # addr	verdict	engine	rows	note
-1028:09f6	matches	resources.cpp::Resources::indexWindows	P003	Original routine run in Unicorn (emu_gfile.py): tables equal GFILE.HDR. Engine reads the same header, the 32-byte glue names (skips the other 32) and the 22-byte entries; it takes size and offset from each glue file's own directory instead of the header (same values, checked for the 85 compressed files by emu_engine_glue). Behaviour on a missing glue file differs: the engine fails the index (P003)
+1028:09f6	differs	resources.cpp::Resources::indexWindows	P003	Original routine run in Unicorn (emu_gfile.py): tables equal GFILE.HDR. After the index the original only records which folder each glue file is in (read 16 Dec); the engine refuses to start if one is missing (P003)
 1088:0000	replaced			ScummVM Common::File / SeekableReadStream reads
 1088:003e	matches	resources.cpp::GlueArchive::uncompressGlue	P004,P005	Engine code copied verbatim into a C test (re/port_tests/engine_glue.c, ASan+UBSan) and compared with the original routine on all 85 compressed glue files: every byte inside the resources is identical; 53 files differ in a few bytes after the last resource (stale reads, see contract 10b8:0368). No sanitizer errors. Largest decoded file 1.6 MB, so the engine's 10 MB assert never fires. Timing differs: the engine decodes a glue on first use
 1088:02ac	matches	resources.cpp::GlueArchive::clearUncompressedData	P004	Engine frees every decoded glue at each room change (Events::roomGo) instead of one glue per room; only costs time
@@ -18,6 +18,6 @@
 1090:0068	replaced			C++ delete / free
 1098:0000	replaced			ScummVM error() / warning(); the original builds a "where: what" message box
 1098:0248	replaced			ScummVM GUI message / error() (message box)
-1098:0274	replaced			Common::File::exists
+1098:0274	notneeded			Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1098:029e	replaced			Stream read (original reads in 0xfffe-byte chunks with a WaveMix keep-alive call)
 1098:0326	matches	resources.cpp::Resources::getResource	P002	Plain-file branch: engine always tries the plain file first, which covers fix.pal and OBJ files that the original reads this way before the index exists

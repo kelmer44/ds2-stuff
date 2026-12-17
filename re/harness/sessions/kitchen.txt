@@ -1,0 +1,20 @@
+# Room 101 to the kitchen, then talk to Mom: the talk ends by asking for a repeat click (LastAction)
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+go 320 340
+go 600 200
+use 350 200
+choose 0
+choose 0
+choose 0
+choose 0
+choose 2
+choose 4
+choose 0

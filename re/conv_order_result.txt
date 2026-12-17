@@ -1,0 +1,9 @@
+entries 947
+assign   no condition        95 entries with more than one line; e.g. ('CONV0001.TXT', ['speaker, 0', 'speaker, 1'])
+destroy  no condition         4 entries with more than one line; e.g. ('CONV0016.TXT', ['lobby', 'patients'])
+destroy  with a condition    11 entries with more than one line; e.g. ('CONV0010.TXT', ['(Location0305) tent', '(GarganRefuses) lift'])
+goto     with a condition    48 entries with more than one line; e.g. ('CONV0002.TXT', ['(TelevisionUsed) ChitChat', 'Anxious'])
+hide     no condition        96 entries with more than one line; e.g. ('CONV0001.TXT', ['third', 'fourth'])
+hide     with a condition     2 entries with more than one line; e.g. ('CONV0040.TXT', ['excuse', 'excuseagain', 'ticket'])
+unhide   no condition       213 entries with more than one line; e.g. ('CONV0001.TXT', ['firstA', 'firstC', 'firstCA'])
+unhide   with a condition    51 entries with more than one line; e.g. ('CONV0005.TXT', ['(JimmyHatesRita) back', '(PaulGossip) rita'])

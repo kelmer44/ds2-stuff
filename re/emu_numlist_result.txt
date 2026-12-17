@@ -1,0 +1,8 @@
+argument strings: 497 (synthetic 25, real 472); contract model differs from original: 0
+engine transcription vs original: equal 3, every value one lower (the -1) 490, other 4
+  other: ('1(3', 'engine fails', [])
+  other: ('1(3 1', 'engine fails', [])
+  other: ('3,4,5', [2], [3, 4, 5])
+  other: ('1 ( 2 )', [0, -1, -1], [1, 0])
+wrong contract model no negative  caught
+wrong contract model ramp ignores sign caught

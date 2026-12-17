@@ -1,0 +1,6 @@
+# Differences already on the worklist: name (lower case, * allowed) and row. Reported, but they do not fail a run.
+fromroom P062
+speaker P062
+aaaaaaaaaaa* P062
+mike_x@go:600:200 P019
+facing@go:320:340 P021

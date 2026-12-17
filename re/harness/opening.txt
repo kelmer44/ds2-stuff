@@ -1,0 +1,14 @@
+title
+click 315 225
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+idle
+dump after_talk
+quit

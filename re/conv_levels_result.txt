@@ -1,0 +1,24 @@
+files 51
+entry  .		message        1  e.g. ('CONV0032.TXT', '.\t\tmessage = DAR018')
+entry  assign          318  e.g. ('CONV0001.TXT', 'assign = speaker, 0')
+entry  destroy          65  e.g. ('CONV0007.TXT', 'destroy = (RamirezHatesRita) why')
+entry  entry           947  e.g. ('CONV0000.TXT', 'entry=first, initial')
+entry  goto           1020  e.g. ('CONV0000.TXT', 'goto=exit')
+entry  hide            519  e.g. ('CONV0001.TXT', 'hide = third')
+entry  message        1102  e.g. ('CONV0000.TXT', 'message=drz026')
+entry  text            939  e.g. ('CONV0001.TXT', 'text = DMN056')
+entry  unhide          942  e.g. ('CONV0001.TXT', 'unhide = firstA')
+node   fallthrough      99  e.g. ('CONV0001.TXT', 'fallthrough = 0, Headache')
+node   goto            122  e.g. ('CONV0002.TXT', 'goto = (TalkedMom) MoreTalk')
+node   node            268  e.g. ('CONV0000.TXT', 'node = intial')
+top    conversation     47  e.g. ('CONV0000.TXT', 'conversation = 023.txt')
+top    declare         167  e.g. ('CONV0002.TXT', 'declare = TalkedMom')
+top    import          167  e.g. ('CONV0002.TXT', 'import = TalkedMom()')
+top    speaker          88  e.g. ('CONV0001.TXT', 'speaker = 0, Mike')
+goto {'target only': 982, '(cond) target': 160}
+unhide {'target only': 845, '(cond) target': 97}
+hide {'target only': 513, '(cond) target': 6}
+assign value {'number': 318}
+assign {'speaker': 229, 'plain': 89}
+condition {'single name': 306}
+destroy {'(cond) target': 43, 'target only': 22}

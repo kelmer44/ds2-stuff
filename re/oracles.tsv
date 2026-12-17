@@ -1,0 +1,357 @@
+addr	name	cluster	verdict	oracle	detail
+1000:0000	inferred_set_rect	main window and input	replaced	unicorn-next	all imports already modelled
+1000:0034	inferred_win_main	main window and input	replaced	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKDLGBUTTON,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT...
+1000:0236	WINPROC	main window and input	replaced	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKDLGBUTTON,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT...
+1000:1016	POPUPPROC	main window and input	replaced	runtime-trace	needs: ENDDIALOG,POSTMESSAGE,SETCURSORPOS,SETFOCUS,SETWINDOWPOS,SYSTEMPARAMETERSINFO
+1000:12be	inferred_handle_key	main window and input	differs	runtime-trace	needs: ANIMATEPALETTE,BITBLT,CHECKDLGBUTTON,CHECKRADIOBUTTON,CREATECOMPATIBLEDC,CREATEDIBITMAP...
+1000:19f2	inferred_show_centered_picture	main window and input	notneeded	runtime-trace	needs: BITBLT,CHECKRADIOBUTTON,CREATECOMPATIBLEDC,CREATEDIBITMAP,CREATEPALETTE,DELETEDC...
+1000:1a98	inferred_next_word	main window and input	replaced	unicorn-next	all imports already modelled
+1000:1b0e	inferred_parse_command_line	main window and input	replaced	unicorn-next	all imports already modelled
+1000:1c36	inferred_toggle_digital_sound	main window and input	differs	runtime-trace	needs: MCIGETDEVICEID,WAVEOUTSETVOLUME,WaveMixActivate_inferred,WaveMixFlushChannel_inferred
+1000:1d1a	inferred_toggle_music	main window and input	differs	runtime-trace	needs: MCIGETDEVICEID,MCISENDSTRING,MIDIOUTSETVOLUME
+1008:0000	inferred_set_inventory_cursor_arrow	main window and input	differs	unicorn-next	needs stand-ins for: SETCURSOR
+1008:004c	inferred_set_inventory_cursor_item	main window and input	differs	unicorn-next	needs stand-ins for: SETCURSOR
+1008:00b6	inferred_restore_cursor	main window and input	replaced	unicorn-next	needs stand-ins for: SETCURSOR
+1008:00d6	inferred_draw_inventory_left_arrow	main window and input	differs	runtime-trace	needs: GETDC,RELEASEDC,SELECTOBJECT,SELECTPALETTE,WinGStretchBlt_inferred
+1008:01b8	inferred_draw_inventory_right_arrow	main window and input	differs	runtime-trace	needs: GETDC,RELEASEDC,SELECTOBJECT,SELECTPALETTE,WinGStretchBlt_inferred
+1008:02a2	inferred_draw_inventory_bar	main window and input	differs	runtime-trace	needs: SELECTOBJECT,SELECTPALETTE,WinGStretchBlt_inferred
+1008:0428	DLG_INVENTORY	main window and input	replaced	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKDLGBUTTON,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT...
+1008:0a58	inferred_free_inventory_images	main window and input	replaced	unicorn-next	needs stand-ins for: DELETEOBJECT,FREESELECTOR,GLOBALHANDLE
+1008:0af6	inferred_open_inventory_bar	main window and input	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1008:0e16	inferred_demote_have_items	main window and input	differs	unicorn-next	all imports already modelled
+1008:0ece	inferred_promote_have_items	main window and input	missing	dead	no reference in the call graph or in any relocation
+1008:0f86	inferred_build_dim_remap	main window and input	missing	unicorn-next	all imports already modelled
+1010:0000	inferred_init_file_dialog	dialogs	notneeded	unicorn-next	all imports already modelled
+1010:00a6	inferred_dir_of_path	dialogs	notneeded	dead	no reference in the call graph or in any relocation
+1010:011e	inferred_new_game	dialogs	replaced	runtime-trace	needs: ANIMATEPALETTE,CHECKRADIOBUTTON,CREATEPALETTE,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE...
+1010:0230	inferred_confirm_quit	dialogs	replaced	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1010:0336	inferred_open_play_settings	dialogs	replaced	runtime-trace	needs: CHECKDLGBUTTON,CHECKRADIOBUTTON,DIALOGBOX,ENABLESCROLLBAR,ENDDIALOG,FREEPROCINSTANCE...
+1010:0390	PLAYSET_DLG_PROC	dialogs	replaced	runtime-trace	needs: CHECKDLGBUTTON,CHECKRADIOBUTTON,ENABLESCROLLBAR,ENDDIALOG,GETDLGITEM,GETWINDOWWORD...
+1010:0794	inferred_show_buffer_message	dialogs	notneeded	dead	no reference in the call graph or in any relocation
+1010:07c6	inferred_start_walk	dialogs	differs	runtime-trace	needs: GETDC,POSTMESSAGE,RELEASEDC
+1010:08a2	ABOUT_DLG_PROC	dialogs	notneeded	runtime-trace	needs: ENDDIALOG
+1010:0938	inferred_testing_dialog_proc	dialogs	notneeded	dead	no reference in the call graph or in any relocation
+1010:0a44	inferred_read_options	dialogs	replaced	unicorn-next	needs stand-ins for: GETPRIVATEPROFILEINT
+1010:0ae0	inferred_write_options	dialogs	replaced	unicorn-next	needs stand-ins for: WRITEPRIVATEPROFILESTRING,_WSPRINTF
+1010:0b72	inferred_add_clamped_byte	dialogs	notneeded	unicorn-next	all imports already modelled
+1018:0000	LOADGAMEPROC	dialogs and saves	replaced	runtime-trace	needs: CHECKRADIOBUTTON,ENDDIALOG,GETDLGITEM,ISDLGBUTTONCHECKED,SETFOCUS,SETWINDOWTEXT
+1018:01fa	inferred_open_load_dialog	dialogs and saves	replaced	runtime-trace	needs: CHECKRADIOBUTTON,CREATEPALETTE,DESTROYCURSOR,DIALOGBOX,DRAWTEXT,ENDDIALOG...
+1018:0278	SAVEGAMEPROC	dialogs and saves	replaced	runtime-trace	needs: CHECKRADIOBUTTON,ENDDIALOG,GETDLGITEM,GETWINDOWTEXT,ISDLGBUTTONCHECKED,POSTMESSAGE...
+1018:0566	inferred_open_save_dialog	dialogs and saves	replaced	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1018:05c0	inferred_xor_scramble	dialogs and saves	missing	unicorn-next	all imports already modelled
+1018:0648	inferred_load_save_file	dialogs and saves	missing	runtime-trace	needs: CHECKRADIOBUTTON,CREATEPALETTE,DESTROYCURSOR,DIALOGBOX,DRAWTEXT,ENDDIALOG...
+1018:09ce	inferred_write_save_file	dialogs and saves	replaced	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE,MESSAGEBOX,OPENFILE,_HWRITE,_WSPRINTF,__AHINCR,__AHSHIFT
+1020:0000	inferred_resample_rows	unassigned	notneeded	dead	no reference in the call graph or in any relocation
+1020:0102	inferred_resample_rows_mirrored	unassigned	notneeded	dead	no reference in the call graph or in any relocation
+1020:0244	inferred_resample_rows_sheared	unassigned	notneeded	dead	no reference in the call graph or in any relocation
+1020:0480	inferred_resample_rows_sheared_mirrored	unassigned	notneeded	dead	no reference in the call graph or in any relocation
+1020:0656	inferred_scale_image	unassigned	differs	compared	emu_scale.py
+1020:0a14	inferred_bit_length	unassigned	notneeded	dead	no reference in the call graph or in any relocation
+1020:0a40	inferred_dissolve_step	unassigned	missing	dead	no reference in the call graph or in any relocation
+1028:0000	inferred_set_system_palette_mode	resource layer	replaced	runtime-trace	needs: GETDC,GETSYSCOLOR,RELEASEDC,SETSYSCOLORS,SETSYSTEMPALETTEUSE
+1028:007e	inferred_set_black_system_colors	resource layer	replaced	dead	no reference in the call graph or in any relocation
+1028:00b6	inferred_fixed_palette_store	resource layer	replaced	unicorn-next	all imports already modelled
+1028:014e	inferred_reset_system_palette	resource layer	replaced	runtime-trace	needs: CREATEPALETTE,GETDC,REALIZEPALETTE,RELEASEDC,SELECTPALETTE
+1028:01ea	inferred_free_room_data	resource layer	matches	dead	no reference in the call graph or in any relocation
+1028:03d0	inferred_init_game_session	resource layer	replaced	runtime-trace	needs: ANIMATEPALETTE,CHECKRADIOBUTTON,CREATEPALETTE,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE...
+1028:0766	inferred_app_init	resource layer	replaced	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKDLGBUTTON,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT...
+1028:090e	inferred_register_window_class	resource layer	replaced	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKDLGBUTTON,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT...
+1028:0964	inferred_speed_up_system_timer	resource layer	replaced	runtime-trace	needs: GETDOUBLECLICKTIME,SETDOUBLECLICKTIME
+1028:09b6	inferred_restore_system_timer	resource layer	replaced	runtime-trace	needs: SETDOUBLECLICKTIME
+1028:09f6	inferred_load_gfile_hdr	resource layer	matches	compared	emu_gfile.py
+1028:0b48	inferred_find_missing_avi	resource layer	matches	unicorn-next	all imports already modelled
+1030:0000	inferred_ini_write_int	options (INI)	replaced	unicorn-next	needs stand-ins for: WRITEPRIVATEPROFILESTRING,_WSPRINTF
+1030:003e	inferred_ini_write_string	options (INI)	replaced	unicorn-next	needs stand-ins for: WRITEPRIVATEPROFILESTRING
+1030:006a	inferred_ini_get_int	options (INI)	replaced	unicorn-next	needs stand-ins for: GETPRIVATEPROFILEINT
+1030:0094	inferred_read_ini_string	options (INI)	replaced	unicorn-next	needs stand-ins for: GETPRIVATEPROFILESTRING
+1038:0000	inferred_load_scroll_picture	graphics and bitmaps	missing	runtime-trace	needs: CREATEPALETTE,GETDC,REALIZEPALETTE,RELEASEDC,SELECTOBJECT,SELECTPALETTE...
+1038:01a4	inferred_free_scroll_picture	graphics and bitmaps	missing	runtime-trace	needs: SELECTOBJECT
+1038:01e4	inferred_update_room_sprites	graphics and bitmaps	differs	runtime-trace	needs: DRAWTEXT,GETSTOCKOBJECT,PATBLT,SELECTOBJECT,SELECTPALETTE,SETBKCOLOR...
+1038:086e	inferred_game_tick	graphics and bitmaps	differs	runtime-trace	needs: ANIMATEPALETTE,CHECKRADIOBUTTON,CREATEPALETTE,DIALOGBOX,DRAWTEXT,ENDDIALOG...
+1038:1ade	inferred_world_step	graphics and bitmaps	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+1040:0000	inferred_walk_line_clear	main window and input	differs	unicorn-next	all imports already modelled
+1040:011a	inferred_find_walk_path	main window and input	differs	runtime-trace	needs: GETDC,POSTMESSAGE,RELEASEDC
+1048:0000	inferred_next_obj_token	script and rooms	differs	unicorn-next	needs stand-ins for: MESSAGEBOX,__AHSHIFT
+1048:03c4	inferred_skip_line	script and rooms	differs	unicorn-next	needs stand-ins for: __AHSHIFT
+1048:042c	inferred_parse_action_block	script and rooms	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1048:093e	inferred_load_obj_file	script and rooms	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1048:0b54	inferred_next_room_token	script and rooms	differs	unicorn-next	needs stand-ins for: __AHSHIFT
+1048:114a	inferred_parse_sprite_section	script and rooms	differs	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE,MESSAGEBOX,__AHSHIFT
+1048:156a	inferred_parse_mirror_section	script and rooms	differs	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE,MESSAGEBOX,__AHSHIFT
+1048:17ea	inferred_parse_palette_section	script and rooms	differs	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE,MESSAGEBOX,__AHSHIFT
+1048:18fe	inferred_parse_music_section	script and rooms	matches	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE,MESSAGEBOX,__AHSHIFT
+1048:19fc	inferred_parse_entry_section	script and rooms	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1048:1f6e	inferred_load_room	script and rooms	matches	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1048:21b0	inferred_unload_room	script and rooms	matches	unicorn-next	needs stand-ins for: DELETEOBJECT,FREESELECTOR,GLOBALHANDLE,_WSPRINTF
+1048:24ee	inferred_start_room_media	script and rooms	differs	runtime-trace	needs: ANIMATEPALETTE,CREATEPALETTE,GETDC,GETSYSTEMPALETTEENTRIES,MCISENDSTRING,PATBLT...
+1048:2a50	inferred_run_room_entry	script and rooms	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+1048:2b8e	inferred_enter_room	script and rooms	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1048:3236	inferred_enter_room_and_start	script and rooms	differs	runtime-trace	needs: ANIMATEPALETTE,CHECKRADIOBUTTON,CREATEPALETTE,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE...
+1050:0000	inferred_has_true_action	rooms and cursors	matches	unicorn-next	all imports already modelled
+1050:0062	inferred_hover_flags	rooms and cursors	differs	unicorn-next	all imports already modelled
+1050:011a	inferred_set_object_next	rooms and cursors	notneeded	dead	no reference in the call graph or in any relocation
+1050:0142	inferred_remove_object	rooms and cursors	notneeded	dead	no reference in the call graph or in any relocation
+1050:02de	inferred_free_wait_chain	rooms and cursors	notneeded	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1050:035a	inferred_free_object_list	rooms and cursors	notneeded	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1058:0000	inferred_show_subtitle	text and cursors	differs	runtime-trace	needs: DRAWTEXT,GETDC,GETSTOCKOBJECT,PATBLT,RELEASEDC,SELECTOBJECT...
+1058:01e0	inferred_run_object_action	text and cursors	differs	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT,CREATECOMPATIBLEDC...
+1058:0922	inferred_hit_test_click	text and cursors	differs	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT,CREATECOMPATIBLEDC...
+1058:0abc	inferred_click_look	text and cursors	matches	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT,CREATECOMPATIBLEDC...
+1058:0ae2	inferred_click_use	text and cursors	matches	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT,CREATECOMPATIBLEDC...
+1058:0b08	inferred_click_go	text and cursors	differs	runtime-trace	needs: ANIMATEPALETTE,BEGINPAINT,BITBLT,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT,CREATECOMPATIBLEDC...
+1058:0be2	inferred_change_room	text and cursors	differs	runtime-trace	needs: ANIMATEPALETTE,CHECKRADIOBUTTON,CREATEPALETTE,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE...
+1058:0ca4	inferred_video_destination_text	text and cursors	differs	unicorn-next	all imports already modelled
+1060:0000	inferred_uppercase	dialogs and options	matches	unicorn-next	needs stand-ins for: __AHSHIFT
+1060:0062	inferred_next_identifier	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:00fc	inferred_take_rest	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:0188	inferred_next_word	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:0222	inferred_next_token	dialogs and options	differs	executed	emu_variables
+1060:02bc	inferred_find_var	dialogs and options	differs	executed	emu_variables
+1060:0378	inferred_add_variable	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:048e	inferred_register_local_var	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:0554	inferred_remove_variable	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:0652	inferred_parse_terms	dialogs and options	differs	compared	emu_variables.py
+1060:07a8	inferred_free_term_list	dialogs and options	differs	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1060:07f6	inferred_test_any	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:0846	inferred_test_terms	dialogs and options	differs	compared	emu_variables.py
+1060:092e	inferred_apply_terms	dialogs and options	differs	compared	emu_variables.py
+1060:0a0a	inferred_apply_terms_for_var	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:0b00	inferred_get_var	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:0b26	inferred_set_var	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:0b62	inferred_dump_variables	dialogs and options	notneeded	dead	no reference in the call graph or in any relocation
+1060:0c44	inferred_parse_numbers	dialogs and options	matches	executed	emu_variables
+1060:0d2e	inferred_parse_number_list	dialogs and options	differs	compared	emu_numlist.py
+1060:0f1c	inferred_parse_long_list	dialogs and options	matches	unicorn-next	all imports already modelled
+1060:1040	inferred_read_idx_line	dialogs and options	differs	unicorn-next	all imports already modelled
+1060:10ba	inferred_load_game_vars	dialogs and options	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1060:1182	inferred_fill_variable_combo	dialogs and options	notneeded	runtime-trace	needs: GETDLGITEM,SENDMESSAGE
+1060:11e0	inferred_show_variable_values	dialogs and options	notneeded	runtime-trace	needs: GETDLGITEM,SENDMESSAGE
+1060:128a	VAR_CHECKER_PROC	dialogs and options	notneeded	runtime-trace	needs: ENDDIALOG,GETDLGITEM,SENDMESSAGE
+1068:0000	inferred_free_conversation_ui	dialogs and script	notneeded	unicorn-next	needs stand-ins for: DELETEOBJECT,FREESELECTOR,GLOBALHANDLE
+1068:006c	DIALOGPROC	dialogs and script	replaced	runtime-trace	needs: BEGINPAINT,CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,ENDPAINT...
+1068:0edc	inferred_eval_rpn	dialogs and script	missing	unicorn-next	needs stand-ins for: MESSAGEBOX,_WSPRINTF
+1068:1030	inferred_fill_dialog_list	dialogs and script	replaced	runtime-trace	needs: GETDLGITEM,POSTMESSAGE,SENDMESSAGE,SETFOCUS
+1068:11da	inferred_entry_selected	dialogs and script	replaced	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+1068:15b8	inferred_run_conversation_dialog	dialogs and script	replaced	runtime-trace	needs: BEGINPAINT,CHECKRADIOBUTTON,CREATEBRUSHINDIRECT,DIALOGBOX,DRAWTEXT,ENDDIALOG...
+1068:1654	inferred_unread_conv_line	dialogs and script	matches	unicorn-next	all imports already modelled
+1068:1692	inferred_next_conv_token	dialogs and script	differs	unicorn-next	needs stand-ins for: __AHSHIFT
+1068:19ea	inferred_append_trimmed	dialogs and script	notneeded	dead	no reference in the call graph or in any relocation
+1068:1a74	inferred_load_message_text	dialogs and script	matches	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1068:1b6e	inferred_parse_messages	dialogs and script	matches	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1068:1c6c	inferred_load_conv_text	dialogs and script	matches	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1068:1d60	inferred_operand_extent	dialogs and script	missing	unicorn-next	all imports already modelled
+1068:1dcc	inferred_compile_operand	dialogs and script	missing	unicorn-next	all imports already modelled
+1068:1e12	inferred_compile_condition	dialogs and script	missing	unicorn-next	all imports already modelled
+1068:1efe	inferred_parse_conv_condition	dialogs and script	matches	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE,MESSAGEBOX
+1068:2074	inferred_find_entry_by_name	dialogs and script	matches	unicorn-next	needs stand-ins for: __AHSHIFT
+1068:20dc	inferred_find_node	dialogs and script	matches	unicorn-next	needs stand-ins for: __AHSHIFT
+1068:2144	inferred_resolve_conversation_names	dialogs and script	matches	unicorn-next	needs stand-ins for: __AHSHIFT
+1068:237a	inferred_parse_speaker	dialogs and script	matches	unicorn-next	all imports already modelled
+1068:2418	inferred_parse_entry	dialogs and script	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1068:27a8	inferred_parse_node	dialogs and script	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1068:2a72	inferred_load_conversation_file	dialogs and script	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1068:2d64	inferred_free_conversation	dialogs and script	notneeded	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1068:30a6	inferred_restore_entry_flags	dialogs and script	replaced	unicorn-next	all imports already modelled
+1068:312a	inferred_save_entry_flags	dialogs and script	replaced	unicorn-next	all imports already modelled
+1068:31a6	inferred_snapshot_entry_flags	dialogs and script	replaced	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE,MESSAGEBOX
+1068:3280	inferred_fill_huge	dialogs and script	replaced	dead	no reference in the call graph or in any relocation
+1070:0000	inferred_image_cache_get	script and talk	notneeded	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1070:0136	inferred_image_cache_release	script and talk	notneeded	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1078:0000	inferred_draw_debug_text	graphics and sprites	notneeded	runtime-trace	needs: DRAWTEXT,SETBKCOLOR,SETBKMODE,SETTEXTCOLOR
+1078:00ca	inferred_set_scene_clip	graphics and sprites	replaced	unicorn-next	all imports already modelled
+1078:0106	inferred_init_sprite	graphics and sprites	replaced	unicorn-next	all imports already modelled
+1078:0172	inferred_begin_rect_buffer	graphics and sprites	replaced	runtime-trace	needs: GETSTOCKOBJECT,SELECTOBJECT,WinGCreateBitmap_inferred,WinGCreateDC_inferred,WinGRecommendDIBFormat_inferred
+1078:03be	inferred_init_scene_lists	graphics and sprites	replaced	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1078:043e	inferred_empty_function	graphics and sprites	notneeded	dead	no reference in the call graph or in any relocation
+1078:0454	inferred_draw_sprite	graphics and sprites	replaced	unicorn-next	needs stand-ins for: INTERSECTRECT,__AHSHIFT
+1078:05be	inferred_sort_sprite_list	graphics and sprites	differs	unicorn-next	all imports already modelled
+1078:06f4	inferred_draw_sprite_lists	graphics and sprites	differs	unicorn-next	needs stand-ins for: INTERSECTRECT,__AHSHIFT
+1078:0806	inferred_remove_sprite	graphics and sprites	replaced	unicorn-next	all imports already modelled
+1078:08c0	inferred_add_sprite	graphics and sprites	differs	unicorn-next	needs stand-ins for: MESSAGEBOX
+1078:0a00	inferred_erase_sprite_rect	graphics and sprites	replaced	runtime-trace	needs: DRAWTEXT,GETSTOCKOBJECT,PATBLT,SELECTOBJECT,SETBKCOLOR,SETBKMODE...
+1078:0b8e	inferred_first_draw_sprite_rect	graphics and sprites	replaced	runtime-trace	needs: DRAWTEXT,GETSTOCKOBJECT,PATBLT,SELECTOBJECT,SETBKCOLOR,SETBKMODE...
+1078:0d60	inferred_update_sprite_now	graphics and sprites	replaced	runtime-trace	needs: DRAWTEXT,GETSTOCKOBJECT,PATBLT,SELECTOBJECT,SELECTPALETTE,SETBKCOLOR...
+1078:1030	inferred_update_sprite_in_rect	graphics and sprites	replaced	runtime-trace	needs: DRAWTEXT,GETSTOCKOBJECT,PATBLT,SELECTOBJECT,SELECTPALETTE,SETBKCOLOR...
+1078:1238	inferred_repaint_window_rect	graphics and sprites	replaced	runtime-trace	needs: DRAWTEXT,GETSTOCKOBJECT,PATBLT,SELECTOBJECT,SELECTPALETTE,SETBKCOLOR...
+1078:1796	inferred_redraw_rect	graphics and sprites	replaced	runtime-trace	needs: DRAWTEXT,GETSTOCKOBJECT,PATBLT,SELECTOBJECT,SELECTPALETTE,SETBKCOLOR...
+1078:18d8	inferred_update_sprite	graphics and sprites	replaced	unicorn-next	needs stand-ins for: MESSAGEBOX
+1078:1aea	inferred_draw_image_to_buffer	graphics and sprites	replaced	unicorn-next	needs stand-ins for: INTERSECTRECT,__AHSHIFT
+1078:1b6c	inferred_draw_image_rect	graphics and sprites	replaced	unicorn-next	needs stand-ins for: INTERSECTRECT,__AHSHIFT
+1080:0000	inferred_copy_string	graphics and palette	runtime	unicorn-next	all imports already modelled
+1080:0044	inferred_append_string	graphics and palette	runtime	dead	no reference in the call graph or in any relocation
+1080:00a0	inferred_vga6_to_8bit	graphics and palette	notneeded	dead	no reference in the call graph or in any relocation
+1080:00c2	inferred_delete_game_palette	graphics and palette	runtime	unicorn-next	needs stand-ins for: DELETEOBJECT
+1080:00ee	inferred_set_windows_palette	graphics and palette	replaced	dead	no reference in the call graph or in any relocation
+1080:01de	inferred_cycle_palette	graphics and palette	missing	runtime-trace	needs: ANIMATEPALETTE,SELECTPALETTE
+1080:02f0	inferred_fade_to_black	graphics and palette	missing	runtime-trace	needs: ANIMATEPALETTE,GETSYSTEMPALETTEENTRIES,SELECTPALETTE
+1080:038a	inferred_dim_palette	graphics and palette	missing	runtime-trace	needs: ANIMATEPALETTE,GETSYSTEMPALETTEENTRIES,SELECTPALETTE
+1080:041a	inferred_undim_palette	graphics and palette	missing	runtime-trace	needs: ANIMATEPALETTE,SELECTPALETTE
+1080:049a	inferred_make_bmp_palette	graphics and palette	differs	runtime-trace	needs: CREATEPALETTE,REALIZEPALETTE,SELECTPALETTE,UNREALIZEOBJECT
+1080:062a	inferred_delete_object_20d0	graphics and palette	runtime	dead	no reference in the call graph or in any relocation
+1080:0650	inferred_load_palette_into_dc	graphics and palette	replaced	dead	no reference in the call graph or in any relocation
+1080:06f8	inferred_free_block	graphics and palette	replaced	dead	no reference in the call graph or in any relocation
+1080:071a	inferred_load_palette_file	graphics and palette	matches	dead	no reference in the call graph or in any relocation
+1080:07a0	inferred_free_image	graphics and palette	replaced	unicorn-next	needs stand-ins for: DELETEOBJECT,FREESELECTOR,GLOBALHANDLE
+1080:0800	inferred_load_mask	graphics and palette	notneeded	dead	no reference in the call graph or in any relocation
+1080:0890	inferred_load_image	graphics and palette	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1080:0920	inferred_unrealize_palette	graphics and palette	runtime	runtime-trace	needs: GETDC,REALIZEPALETTE,RELEASEDC,SELECTPALETTE,UNREALIZEOBJECT
+1080:098a	inferred_realize_palette	graphics and palette	runtime	dead	no reference in the call graph or in any relocation
+1080:09f8	inferred_create_bitmap_from_image	graphics and palette	replaced	dead	no reference in the call graph or in any relocation
+1080:0ad6	inferred_read_image_header	graphics and palette	differs	unicorn-next	all imports already modelled
+1080:0b30	inferred_create_bitmap_with_palette	graphics and palette	replaced	dead	no reference in the call graph or in any relocation
+1080:0be0	inferred_make_bitmap_rgb	graphics and palette	replaced	runtime-trace	needs: CREATEDIBITMAP,SELECTPALETTE
+1080:0cc8	inferred_blit_bitmap_plain	graphics and palette	replaced	runtime-trace	needs: BITBLT,CREATECOMPATIBLEDC,DELETEDC,SELECTOBJECT
+1080:0d34	inferred_random_below	graphics and palette	replaced	dead	no reference in the call graph or in any relocation
+1080:0d56	inferred_draw_image_record	graphics and palette	replaced	unicorn-next	needs stand-ins for: INTERSECTRECT,__AHSHIFT
+1088:0000	inferred_read_file_to	resource layer	replaced	runtime-trace	needs: Ordinal_12
+1088:003e	inferred_load_glue_file	resource layer	matches	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+1088:02ac	inferred_unload_glue_file	resource layer	matches	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1088:0350	inferred_glue_name_listed	resource layer	notneeded	dead	no reference in the call graph or in any relocation
+1088:03a6	inferred_scan_glue_files	resource layer	notneeded	dead	no reference in the call graph or in any relocation
+1088:04c8	inferred_normalize_name	resource layer	matches	unicorn-next	all imports already modelled
+1088:051c	inferred_find_entry	resource layer	matches	unicorn-next	needs stand-ins for: __AHSHIFT
+1088:062c	inferred_make_alias_selector	resource layer	replaced	unicorn-next	needs stand-ins for: ALLOCSELECTOR,GETSELECTORBASE,GETSELECTORLIMIT,LOCALALLOC,MESSAGEBOX,SETSELECTORBASE,SETSELECTORLIMIT
+1088:06b4	inferred_load_file	resource layer	differs	runtime-trace	needs: Ordinal_12
+1088:0892	inferred_get_file_size	resource layer	replaced	unicorn-next	needs stand-ins for: OPENFILE,OUTPUTDEBUGSTRING,__AHSHIFT
+1088:0966	inferred_set_glue_not_loaded	resource layer	notneeded	dead	no reference in the call graph or in any relocation
+1088:0986	inferred_set_glue_loaded	resource layer	notneeded	dead	no reference in the call graph or in any relocation
+1088:09a6	inferred_free_glue_table	resource layer	replaced	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1090:0000	inferred_mem_alloc	resource layer	replaced	executed	emu_gfile,emu_scale
+1090:0068	inferred_mem_free	resource layer	replaced	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+1098:0000	inferred_report_error	resource layer and errors	replaced	unicorn-next	needs stand-ins for: MESSAGEBOX
+1098:007c	inferred_int_to_string	resource layer and errors	replaced	dead	no reference in the call graph or in any relocation
+1098:0108	inferred_draw_text_outlined	resource layer and errors	differs	dead	no reference in the call graph or in any relocation
+1098:0192	inferred_set_text_colors	resource layer and errors	differs	dead	no reference in the call graph or in any relocation
+1098:01c2	inferred_draw_text_shadowed	resource layer and errors	differs	dead	no reference in the call graph or in any relocation
+1098:0248	inferred_message_box	resource layer and errors	replaced	unicorn-next	needs stand-ins for: MESSAGEBOX
+1098:0274	inferred_file_exists	resource layer and errors	replaced	dead	no reference in the call graph or in any relocation
+1098:029e	inferred_read_huge	resource layer and errors	replaced	runtime-trace	needs: Ordinal_12
+1098:0326	inferred_load_file_or_plain	resource layer and errors	matches	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+10a0:0000	inferred_sin	startup helpers	missing	unicorn-next	all imports already modelled
+10a0:005e	inferred_cos	startup helpers	missing	unicorn-next	all imports already modelled
+10a0:0080	inferred_fixmul14	startup helpers	missing	unicorn-next	all imports already modelled
+10a0:00be	inferred_atan2	startup helpers	missing	unicorn-next	all imports already modelled
+10a0:01ae	inferred_vector_length	startup helpers	missing	dead	no reference in the call graph or in any relocation
+10a8:0000	inferred_mixer_activate	audio and video (MCI, WaveMix)	replaced	runtime-trace	needs: WaveMixActivate_inferred
+10a8:0042	inferred_stop_speech_and_continue	audio and video (MCI, WaveMix)	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+10a8:0092	inferred_stop_speech_and_continue_2	audio and video (MCI, WaveMix)	notneeded	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+10a8:00e2	inferred_init_mixer	audio and video (MCI, WaveMix)	replaced	runtime-trace	needs: WaveMixActivate_inferred,WaveMixCloseSession_inferred,WaveMixConfigureInit_inferred,WaveMixOpenChannel_inferred
+10a8:015e	inferred_play_sound	audio and video (MCI, WaveMix)	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+10a8:01e8	inferred_clear_sound_cache	audio and video (MCI, WaveMix)	missing	unicorn-next	needs stand-ins for: FREESELECTOR,GLOBALHANDLE
+10a8:0246	inferred_is_cached_sound	audio and video (MCI, WaveMix)	missing	unicorn-next	all imports already modelled
+10a8:028e	inferred_find_cached_sound	audio and video (MCI, WaveMix)	missing	unicorn-next	all imports already modelled
+10a8:02e2	inferred_cache_sound	audio and video (MCI, WaveMix)	missing	unicorn-next	all imports already modelled
+10a8:0350	inferred_free_sound_slot	audio and video (MCI, WaveMix)	missing	runtime-trace	needs: WaveMixFreeWave_inferred
+10a8:03e2	inferred_free_all_sounds	audio and video (MCI, WaveMix)	missing	runtime-trace	needs: WaveMixFlushChannel_inferred,WaveMixFreeWave_inferred
+10a8:0446	inferred_load_sound	audio and video (MCI, WaveMix)	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,ENDDIALOG,FREEPROCINSTANCE,GETDLGITEM,GETWINDOWTEXT...
+10a8:057a	inferred_on_wave_done	audio and video (MCI, WaveMix)	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+10a8:0638	inferred_queue_speech	audio and video (MCI, WaveMix)	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+10a8:06fa	inferred_queue_sound	audio and video (MCI, WaveMix)	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+10a8:07dc	inferred_pump_speech_queue	audio and video (MCI, WaveMix)	differs	runtime-trace	needs: CHECKRADIOBUTTON,DIALOGBOX,DRAWTEXT,ENDDIALOG,FREEPROCINSTANCE,GETDC...
+10a8:0980	inferred_clear_speech_queue	audio and video (MCI, WaveMix)	differs	runtime-trace	needs: WaveMixFlushChannel_inferred
+10a8:09f4	inferred_speech_queue_busy	audio and video (MCI, WaveMix)	differs	dead	no reference in the call graph or in any relocation
+10a8:0a1e	inferred_play_music	audio and video (MCI, WaveMix)	matches	runtime-trace	needs: MCIGETDEVICEID,MCISENDSTRING,MIDIOUTSETVOLUME,WaveMixActivate_inferred
+10a8:0b7e	inferred_stop_all_audio	audio and video (MCI, WaveMix)	matches	runtime-trace	needs: MCISENDSTRING,WaveMixFlushChannel_inferred
+10a8:0bbe	inferred_loop_music	audio and video (MCI, WaveMix)	matches	runtime-trace	needs: MCIGETDEVICEID,MCISENDCOMMAND,MCISENDSTRING,WaveMixActivate_inferred
+10a8:0c72	inferred_speech_deadline	audio and video (MCI, WaveMix)	differs	unicorn-next	all imports already modelled
+10a8:0d1a	inferred_string_copy	audio and video (MCI, WaveMix)	notneeded	unicorn-next	all imports already modelled
+10b0:0000	inferred_draw_bitmap_clipped	startup helpers	replaced	unicorn-next	needs stand-ins for: INTERSECTRECT,__AHSHIFT
+10b8:0024	inferred_blit_rows_keyed	32-bit bitmap helpers	replaced	unicorn-next	all imports already modelled
+10b8:0104	inferred_blit_spans_keyed	32-bit bitmap helpers	replaced	unicorn-next	all imports already modelled
+10b8:0254	inferred_blit_rows_copy	32-bit bitmap helpers	replaced	unicorn-next	all imports already modelled
+10b8:02b2	inferred_blit_rows_prefixed	32-bit bitmap helpers	replaced	dead	no reference in the call graph or in any relocation
+10b8:0368	inferred_lz_decompress_block	32-bit bitmap helpers	matches	compared	emu_glue.py
+10c0:0000	inferred_stretch_dib	startup helpers	replaced	executed	emu_scale
+10c8:0040	inferred_stretch_entry	32-bit bitmap helpers	replaced	executed	emu_scale
+10c8:0073	inferred_scale_ratio_class	32-bit bitmap helpers	replaced	executed	emu_scale
+10c8:00fe	inferred_stretch_fail	32-bit bitmap helpers	replaced	unicorn-next	all imports already modelled
+10c8:0100	inferred_stretch_setup	32-bit bitmap helpers	replaced	executed	emu_scale
+10c8:054e	inferred_fixed_mul	32-bit bitmap helpers	replaced	unicorn-next	all imports already modelled
+10c8:059a	inferred_fixed_div	32-bit bitmap helpers	replaced	unicorn-next	all imports already modelled
+10d0:001a	_astart	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:00c4	_cinit	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:01a3	exit	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:01b1	_exit	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:01c0	_cexit	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:01d1	_c_exit	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:01e0	_doexit	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0241	_ctermsub	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:026a	_initterm	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:029e	_chkstk	startup and C runtime	runtime	executed	emu_gfile,emu_variables,emu_numlist,emu_scale
+10d0:02d2	_aFahdiff	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:02f2	_sprintf	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:034f	srand	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:0368	rand	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:039b	_nop	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:039c	_assert	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:03e2	_dos_findnext	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:03f4	inferred_dos_findfirst	startup and C runtime	runtime	executed	emu_gfile
+10d0:046e	_aFlmulIP	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0490	_aFldiv	startup and C runtime	runtime	executed	emu_scale
+10d0:052a	_aFlmul	startup and C runtime	runtime	executed	emu_scale
+10d0:055c	_aFuldiv	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:05bc	_fmemset	startup and C runtime	runtime	executed	emu_scale
+10d0:0604	_fstrnicmp	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:065c	_WinMain_stub	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0688	_FF_MSGBANNER	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:06ac	_fatal_exit_2	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:06b2	_setargv	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0834	_setenvp	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:08c9	_amsg_exit	startup and C runtime	runtime	executed	emu_gfile
+10d0:0919	_dosret0	startup and C runtime	runtime	executed	emu_gfile
+10d0:092b	_dosretax	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0943	_dosmaperr	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:096a	_flsbuf	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0a6c	_output	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0e82	_va_int	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0e8a	_va_long	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0e96	_va_ptr	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0eb3	_putc_stream	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0edd	_write_chars	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0efb	_write_pad	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0f17	_ultoa_core	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0f48	_output_tail	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0f54	abort	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0f76	_stub_ret	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0f7b	_fatal_exit_20	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0f82	_NMSG_TEXT	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0fb9	_NMSG_WRITE	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:0ff6	_nmalloc_check	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1024	_getbuf	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1068	_lseek	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:113c	_write	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1216	_write_block	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:127a	_write_done	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1288	_write_direct	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:12d6	_flushall	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:12ec	_stackavail	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1300	_heap_search	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:138c	_heap_grow	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:13f2	_heap_last	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:1412	_heap_free_all	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1468	_heap_release	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:14df	_nop2	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:14e0	_flushall_stub	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:14f4	_flsall	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:155d	_nop3	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:155e	_nmalloc	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:15b9	_nop4	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:15ba	_nfree	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:15d4	_nrealloc	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:1641	_nmsize	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:1656	_fcloseall	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1693	_nop5	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:1694	fclose_core	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1787	_nop6	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:1788	_commit	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:17f8	_freebuf	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:1824	_dos_close	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:185c	_strcat_far	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:189c	_strcpy_far	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:18ce	_itoa	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:18ea	_nop7	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:18ec	_remove	startup and C runtime	runtime	dead	no reference in the call graph or in any relocation
+10d0:190e	_dos_commit	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d0:193e	_itoa_core	startup and C runtime	runtime	c-runtime	exercised through its callers
+10d8:0000	inferred_stricmp	startup and C runtime	runtime	executed	emu_variables
+10d8:0052	inferred_compare_name12	startup and C runtime	replaced	c-runtime	exercised through its callers

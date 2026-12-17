@@ -1,22 +1,22 @@
 # graphics and palette (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
 # addr	verdict	engine	rows	note
-1080:00a0	unknown	palette.cpp		6-bit VGA component to 8 bits (value*255/63); check where the engine converts 6-bit palettes, if at all
-1080:00ee	replaced	graphics.cpp::Graphics::setPalette		Windows logical palette from a .pal: the engine sets the ScummVM palette; entry order B, G, R matches loadFromPALRGBA
+1080:00a0	notneeded	palette.cpp		No direct caller in the executable and the engine converts no 6-bit palettes (DS2 Windows bitmaps carry 8-bit palettes); leftover from the DOS version (checked 15 Dec 2026 by reading, indirect calls not excluded)
+1080:00ee	notneeded	graphics.cpp::Graphics::setPalette		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1080:01de	missing		P025	Palette cycling
 1080:02f0	missing		P023	Fade to black
 1080:038a	missing		P024	Dim and undim for pause
 1080:041a	missing		P024	Dim and undim for pause
 1080:049a	differs	palette.cpp::Palette::makeSystemCompatible	P027	Entries 0 and 255 forced to black and white, 1..254 animatable, optional lightening
-1080:0650	replaced	graphics.cpp::Graphics::setPalette		Windows logical palette from a .pal: the engine sets the ScummVM palette; entry order B, G, R matches loadFromPALRGBA
-1080:06f8	replaced			Free memory / image record
-1080:071a	matches	palette.cpp::Palette::loadFromPALRGBA		Nov reading: 256 x (B, G, R, unused)
+1080:0650	notneeded	graphics.cpp::Graphics::setPalette		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
+1080:06f8	notneeded			Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
+1080:071a	notneeded	palette.cpp::Palette::loadFromPALRGBA		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'matches'.
 1080:07a0	replaced			Free memory / image record
-1080:0800	unknown	sprite.cpp::Sprite::loadFromBDP		.BMM masks: not compared in November
+1080:0800	notneeded	sprite.cpp::Sprite::loadFromBDP		Checked 15 Dec 2026 with tools/ne_xrefs.py (every relocation of the executable, far calls and pointers, searched): no reference to the .BMM loader exists, the executable's own file index has no .BMM entry (9291 entries: BMP, WAV, TXT, DAT, IDX, PAL), and no .BMM file is in the game folder. The 'load_mask' name seen in the room loader is the label of its picture-load error. Dead code from an earlier version
 1080:0890	differs	sprite.cpp::Sprite::loadFromBMP	P015	Loads a BMP and keeps the placement header words; the engine reads them as clamped feet positions
-1080:09f8	replaced	sprite.cpp		Windows bitmap creation and plain blit
+1080:09f8	notneeded	sprite.cpp		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1080:0ad6	differs	sprite.cpp::Sprite::loadFromBMP	P015	Loads a BMP and keeps the placement header words; the engine reads them as clamped feet positions
-1080:0b30	replaced	sprite.cpp		Windows bitmap creation and plain blit
+1080:0b30	notneeded	sprite.cpp		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1080:0be0	replaced	sprite.cpp		Windows bitmap creation and plain blit
 1080:0cc8	replaced	sprite.cpp		Windows bitmap creation and plain blit
-1080:0d34	replaced	events.cpp / variables.cpp::Variables::reRollRandom (Common::RandomSource)		rand() % limit: ScummVM random source
+1080:0d34	notneeded	events.cpp / variables.cpp::Variables::reRollRandom (Common::RandomSource)		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1080:0d56	replaced	sprite.cpp::Sprite::blit		Draw an image record with key colour 0, negative y forced to 0 (not clipped), negative x clipped later

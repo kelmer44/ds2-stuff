@@ -1,7 +1,9 @@
 # Dark Seed II project direction
 
 Goal: a complete ScummVM engine for **Dark Seed II** (Cyberdreams, 1995), built from a fresh
-function-by-function analysis of `DARK0001.EXE`. Read [MASTER_PLAN.md](MASTER_PLAN.md) first and
+function-by-function analysis of `DARK0001.EXE`. Read [MASTER_PLAN.md](MASTER_PLAN.md) first (phases A to E:
+decisions, trace-compare harness, reachability and oracles, engine slices, completion; no engine slice
+before Gabriel says so) and
 [re/README.md](re/README.md) for the process.
 
 ## Rules
@@ -38,5 +40,10 @@ function-by-function analysis of `DARK0001.EXE`. Read [MASTER_PLAN.md](MASTER_PL
   no addresses or jargon, with trust markers (✅ checked against the game files, 🟡 partly checked,
   ❓ seen from outside only) and the Mermaid diagram updated for new subsystems.
 - Keep `re/STRUCTS.md` (layouts with confidence markers) and `re/COMPARISON_2011.md` up to date.
+- **Fidelity goal and `DEVIATIONS.md`.** The engine must match the original as closely as possible except
+  where Gabriel chooses otherwise. **Every decision about a deviation (and every new known difference)
+  must update [DEVIATIONS.md](DEVIATIONS.md) in the same change**: status (`forced`, `chosen`, `undecided`,
+  `open`), date, reason, and the matching `PORT_WORKLIST.md` row. A difference with no entry there is a bug.
+  Do not implement a behaviour that differs from the original unless its entry says `chosen`.
 
 - **Starting a new conversation: read [re/HANDOFF.md](re/HANDOFF.md) first** (current state, how to build and run, tools, rules, next steps).

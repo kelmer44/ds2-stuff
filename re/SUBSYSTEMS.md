@@ -50,20 +50,20 @@ Engine markers: 🟢 same as the original (how it was checked is in the worklist
 | Resource index and glue files | 🟢 | Index, name lookup and unsqueezing match; the engine's unsqueezing code was run against the original routine on all 85 squeezed files and agrees on every byte inside the resources. Loading differs only in timing and in what happens when a resource is missing (the original shows a box and carries on). | P001-P005 |
 | Pictures and palettes | 🟠 | Picture and palette formats match. The two placement numbers of every sprite are read differently (the engine treats them as the feet position, the original as an offset to the top-left). | P015, P027 |
 | Palette effects (fade, pause dim, colour cycling, mirror) | 🟠 | Missing: the engine parses the room entries for cycling and the mirror but never applies them. | P023-P026 |
-| Scene drawing and order | ⚪ | The engine draws with its own dirty-rectangle compositor; the original's two sprite lists and unstable sort are not matched or checked. | P018 |
-| Scaling | 🟠 | Constants differ for the player (134 against 128 and a wider clamp); rounding of placement offsets differs; the resampling method is not compared. | P016, P017, P042 |
-| Walking and the path finder | 🟠 | The path search is a different algorithm (the original: 4-direction search with border and corner smoothing); step length, facing and the walkable threshold differ. | P019-P022 |
+| Scene drawing and order | 🟠 | The engine draws with its own dirty-rectangle compositor (on purpose). Sprites are ordered by the feet height in both; but the original has a second list that is always drawn on top (75 sprites use it) and the engine ignores it. Order of equal heights may differ. Read, not run. | P018, P046 |
+| Scaling | 🟠 | Run against the original (342 cases): the original's new size is source times scale over 128 with a 5 by 5 minimum, and it picks source pixels by the source-size to new-size ratio (rows with their own error rule); the engine steps by the inverse of the scale, has no minimum, and matches the original's pixels in 7 of 342 cases. Constants for the player also differ (134 against 128, wider clamp). | P016, P017, P042 |
+| Walking and the path finder | 🟡 | The path search is the original's (checked against the original on 10 walks); the walkable threshold variable, step length and facing still differ. | P020-P022 |
 | Game variables and conditions | 🟠 | Confirmed by running the original's own routines (351 cases, `emu_variables.py`): the engine's guessed numbers for `*`, `+`, `@` are wrong, plain names are tested differently, three prefixes are missing, values are 8-bit instead of signed 16-bit, and the ten-term and empty-list rules are absent. The original's rules are now known exactly and are written in the contract model. | P006-P009 |
 | Script and room files | 🟠 | Unknown keys make the engine fail instead of being ignored; one workaround hides the player where the original does not; the default animation frame numbering is off by one. | P010-P014 |
 | Entering rooms and videos | 🟠 | No skip rules for transition and cut-scene videos; the missing-video case is not compared. | P033 |
-| Clicks and verbs | ⚪ | Only outlined so far. | P036 |
-| Conversations | 🟠 | Node graph, goto and fallthrough agree; entry flags (destroy, persist) and expressions do not or are unchecked. | P028-P030 |
-| Speech, effects and music | 🟠 | Music agrees. The speech queue and the effect cache with ambient effects are missing. | P031, P032 |
-| Inventory bar | 🟠 | 9 visible items against 10; the dim backdrop is unchecked. | P037, P038 |
+| Clicks and verbs | 🟠 | Compared by reading: the rule "first block with a true condition runs" agrees. Missing in the engine: walking to a bare spot on a click, putting a held item away on a failed click, the object's disabled flag, two room exceptions. How the original walks to an object first is done by scripts in the engine; needs a reference run to compare. | P036, P047, P053-P057 |
+| Conversations | 🟠 | Checked against all 51 conversation files: the engine's simple conditions are enough (all are one variable name, no arithmetic). Differences: a conversation started again keeps its used choices in the original but starts fresh in the engine; one line in CONV0032 is ignored by the original and shown by the engine. | P028-P030, P058 |
+| Speech, effects and music | 🟠 | Music agrees. The speech queue and the effect cache with ambient effects are missing; when a speech line ends the original sets its variable to 2, the engine to 0; subtitles lack the original's one-pixel black shadow (to be added; the engine keeps ScummVM's font). | P031, P032, P048 |
+| Inventory bar | 🟠 | 9 visible items against 10; there is no dimmed backdrop; putting an item away works through each item's own change list, the original resets all "Have" variables. | P037, P038, P036 |
 | Cursors | 🟠 | `Cursor=` from scripts is not implemented. | P034 |
 | Credits (room 999) | 🟠 | Missing. | P035 |
-| Saves, options, dialogs, keys | ➖ | ScummVM's own saves, options and menus by design; original keys are a decision; importing original saves is optional. | P039-P041 |
-| Game timing | ⚪ | The original ticks at a rate set in its settings (12 per second by default); the engine uses its own loop. Needs a decision and a measurement in the reference runtime. | D-TIMING |
+| Saves, options, dialogs, keys | ➖ | ScummVM's own saves, options and menus by design; all original keys except F1 are to be added (decided 15 Dec); importing original saves is optional. | P039-P041 |
+| Game timing | 🟠 | Decided 15 Dec 2026: 12 game steps per second, the original's default setting (the engine now steps every 100 ms). The original's timer only caps the rate, so on Windows 95 it may have run nearer 9 per second (not measured). F11 in the original cycles 5, 24 and 15 per second. | D-TIMING, P022 |
 
 ## Resources: the index and the glue files 🟡
 
@@ -182,6 +182,8 @@ drawing routines are read in full. 🟡 because the code that decides *which* ob
 and moves them (the rest of segment `1078`) is only partly read, the last two placement numbers have no known
 use, and the picture from `DS2RUN.HDR` and the `.BMM` files are not understood.
 
+**In the engine (16 Dec).** The engine now works the same way: a 256-colour screen, each picture copied as colour numbers, the shared colours laid over each room picture's own, and a small table that says which colour is the darker version of each colour, used behind the conversation and inventory boxes. In three test sessions the room backgrounds came out identical to the original's, pixel for pixel. Fades, pause dimming and colour cycling are not there yet.
+
 **For the ScummVM engine.** ScummVM draws straight into an 8-bit or true-colour surface, so none of the Windows
 palette or bitmap handling is needed. What must be reproduced is how the four numbers place a sprite, the
 see-through colour, and the exact brightening rule.
@@ -235,7 +237,7 @@ transparent colour 0, and the play-area clipping.
    left. The room files must list their names in alphabetical order, with at most 20, or the name lookup would break (all shipped rooms comply).
 5. When the player leaves, the game frees the entry list, every sprite and its pictures, the room record and the room's whole package of data.
 
-**Entry section.** When the room is entered, the game reads a list of entry records. Each says under which condition it applies, where the player appears (`From=` and `XYRoom=`), what to show or play, and which variables to change. A `WaitUntil=` starts a new record. A video line (`Anim=` with a window rectangle and a file name) starts a video.
+**Entry section.** When the room is entered, the game reads a list of entry records. Each says under which condition it applies, where the player appears (`From=` and `XYRoom=`), what to show or play, and which variables to change. A `WaitUntil=` starts a new record. A script can also set `LastAction`: when the player is free the game takes it as the new cursor mode and clicks again by itself: in the top left corner after entering a room, which is how rooms start their automatic scripts, and otherwise where the last object was clicked. Our engine now does the same ✅ (opening talk and the talk with Mike's mother). In an entry record the player normally walks to the given spot; an extra last number puts them there at once. A video line (`Anim=` with a window rectangle and a file name) starts a video.
 
 **Checked.** The header keys, the section dispatch, the local-variable slots and the room limits were read in the code and checked against all 83
 room files. 🟡 because the section readers for entry, music, mirrors and palette are only partly read and the sprite section's last fields are open.
@@ -400,10 +402,12 @@ conversation helpers, a few variable names and the MCI video details are not rea
    this short list point by point (see the game tick). Searches give up after 400 rounds.
 4. A straight-line test between two cells checks that every cell between them is floor.
 
-**Checked.** The grid layout, the walkable rule (read in the assembly and consistent with the real maps) and the click conversion are read. ✅ for the click conversion, the walkable rule, the search and the route building (all read instruction by instruction). 🟡 because the signed-compare quirk
-at the start cell is not confirmed by a run, and the tick's use of the list is only skimmed.
+**Checked.** The grid layout, the walkable rule (read in the assembly and consistent with the real maps) and the click conversion are read. ✅ for the click conversion, the walkable rule, the search and the route building (all read instruction by instruction), and ✅ for the search itself: 10 walks in room 101 gave the same route in the original and in the engine,
+including a start on a 239 floor cell that is moved one cell left (the signed-compare quirk). 🟡 because the tick's use of the list is only skimmed, and a goal the start can't reach is not compared (the original reads outside its tables).
 
-**For ScummVM.** Use `cell > SysMapBlock` as the walkable test and re-evaluate it whenever the variable changes.
+**Where a walk ends.** The route runs from the middle of the start cell to the middle of the target cell. A walk started by clicking bare floor stops there. A walk to an object's spot (look, use, go) then steps on to the exact spot of the block, so those walks end on the exact pixel (✅ in both sessions).
+
+**For ScummVM.** Use `cell > SysMapBlock` as the walkable test and re-evaluate it whenever the variable changes (not done yet, P020). The engine's `Pathfinder` keeps the original's 80 by 48 grid and its search.
 
 ## The game tick 🟡
 
@@ -422,6 +426,11 @@ calls one big routine that moves the whole game forward one step. Nothing else r
    Reaching the `ChangeAt=` frame applies that list of variable changes. Reaching the last frame applies the `Change=` list and either
    starts again from the start index (flag bit 2) or stays on the last frame. If the picture or position changed, the compositor repaints that
    sprite (`inferred_update_sprite_now`). Sprites flagged for scaling get a fresh scaled copy first.
+   **Shared pictures (✅ read, and seen in room 101 on 17 Dec).** A sprite can name one of a few shared sprite records (`SpriteIDX=`, 0 to 3; 0 and 1
+   are the player's two). Several sprites that name the same record all draw into the same one. When a sprite's condition is false the game
+   clears its picture only if it has no shared record; a sprite with a shared record just stops writing, so the record keeps the last picture any
+   sprite put there. That is why, in the opening talk, Mike and the sheriff both stay on screen while only one of them talks: the one who is quiet
+   is frozen on its last frame. (The reference engine does this since 17 Dec: worklist P068; checked by filming the opening talk and comparing with the original, both people stay on screen.)
 6. **The player's movement.** The character moves toward the next point of its path, a few pixels per step: the step length depends on how
    far down the screen it stands (clamped to 6..14 pixels) and the direction comes from a small table of angles (a sine table and an
    arctangent table, both read and checked). The facing (0 to 7, in `DS:8e3c`) is chosen from the sign and size of the x and y difference.
@@ -536,12 +545,12 @@ read speed, MIDI type and the dialog option (speech and subtitles). They are rea
 **The save file.** The whole file is scrambled by a running XOR (each group of four bytes is XORed with a key that changes after every group; the key starts at a fixed number),
 so the same routine scrambles and unscrambles. Unscrambled it is a list of 16-bit words: which part of the game is running (room number, or 2 for the title menu), where Mike stands
 and which way he faces, the cursor mode, the game speed, a marker (hex FADA), the value of every game variable (330 in our copy), 50 yes/no words saying whether each of 50 stored
-per-room blocks exists, the blocks themselves (a length and that many words), and the marker again. A save without the marker triggers a "saved game from another version" message.
+per-conversation blocks exists (which lines of each conversation are still offered), the blocks themselves (a length and that many words), and the marker again. A save without the marker triggers a "saved game from another version" message.
 
 **How it works.** The save window lists the ten slots with their titles ("--- vacio ---" when empty); the player picks a slot, may edit the title, and confirms an overwrite.
-The load window is the same without editing, and refuses an empty slot. Loading switches the game off, unloads the room, sets all the values back, enters the saved room, rebuilds the per-room blocks and switches the game on.
+The load window is the same without editing, and refuses an empty slot. Loading switches the game off, unloads the room, sets all the values back, enters the saved room, rebuilds the conversation blocks and switches the game on.
 
-**What is not covered.** What the per-room blocks contain, and the four unused words in the header.
+**What is not covered.** The four unused words in the header.
 
 ## Start-up and the resource layer 🟡
 

@@ -1,13 +1,13 @@
 # resource layer (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
 # addr	verdict	engine	rows	note
 1028:0000	replaced	graphics.cpp::Graphics::clearPalette/setPalette		Windows system palette mode and black system colours
-1028:007e	replaced	graphics.cpp::Graphics::clearPalette/setPalette		Windows system palette mode and black system colours
+1028:007e	notneeded	graphics.cpp::Graphics::clearPalette/setPalette		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1028:00b6	replaced	graphics.cpp::Graphics::clearPalette/setPalette		Windows system palette mode and black system colours
 1028:014e	replaced	graphics.cpp::Graphics::clearPalette/setPalette		Windows system palette mode and black system colours
-1028:01ea	unknown	room.cpp::Room::clear		Frees a room and renames the 20 local variables AAAAAAAAAAA01..20, zeroing their values
+1028:01ea	notneeded	room.cpp::Room::clear		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'matches'.
 1028:03d0	replaced	darkseed2.cpp::DarkSeed2Engine::init		Game session and application start-up, window class
 1028:0766	replaced	darkseed2.cpp::DarkSeed2Engine::init		Game session and application start-up, window class
 1028:090e	replaced	darkseed2.cpp::DarkSeed2Engine::init		Game session and application start-up, window class
 1028:0964	replaced	events.cpp::Events::mainLoop	D-TIMING	Speed up and restore the system timer (timeBeginPeriod)
 1028:09b6	replaced	events.cpp::Events::mainLoop	D-TIMING	Speed up and restore the system timer (timeBeginPeriod)
-1028:0b48	unknown	movie.cpp::Movie::play, createDecoder	P033	Replacement name when the AVI is missing: check how the engine handles a missing video
+1028:0b48	matches	movie.cpp::Movie::play, createDecoder	P033	Compared by reading on 15 Dec 2026 (not run). Missing video: original substitutes an empty name; engine's oAnim logs a warning and carries on without the video (script not blocked). Equivalent in effect if the original then skips playing; not run

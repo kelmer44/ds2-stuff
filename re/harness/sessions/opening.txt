@@ -1,0 +1,10 @@
+# The calibration route through the opening talk (matches the first DOSBox-X save)
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1

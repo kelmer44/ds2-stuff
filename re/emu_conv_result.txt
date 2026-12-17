@@ -1,0 +1,16 @@
+P030: CONV0032
+  entry tell     replies [[]]
+  entry who      replies [['DAR006'], ['DAR019']]
+  entry curious  replies [['DAR020']]
+
+P058: Mom (CONV0002)
+  first talk: 'Hola, Mama', then the second line of the next list
+    0:Hola, Mamá. | 1:Buenos días, Mamá.
+    picked 0
+    0:Me cuesta mucho motivarme. | 1:No puedes decidir como he de pasar el día. | 2:No te puedes imaginar el día que he tenido. | 3:Mi vida es un infierno.
+    picked 1
+  second talk: 'Hola, Mama', then look at the list
+    0:Hola, Mamá. | 1:Buenos días, Mamá.
+    picked 0
+    0:Me cuesta mucho motivarme. | 1:No te puedes imaginar el día que he tenido. | 2:Mi vida es un infierno. | 3:¿Puedo hacerte algunas preguntas sobre Rita?
+    (stopped with the list open)

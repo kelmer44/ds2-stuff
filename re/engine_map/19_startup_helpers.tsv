@@ -4,6 +4,6 @@
 10a0:005e	missing		P021	Sine, cosine, fixed multiply, atan2 and vector length used to step along the true angle
 10a0:0080	missing		P021	Sine, cosine, fixed multiply, atan2 and vector length used to step along the true angle
 10a0:00be	missing		P021	Sine, cosine, fixed multiply, atan2 and vector length used to step along the true angle
-10a0:01ae	missing		P021	Sine, cosine, fixed multiply, atan2 and vector length used to step along the true angle
+10a0:01ae	notneeded			Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'missing'.
 10b0:0000	replaced	sprite.cpp::Sprite::blit		Clipped bitmap draw with key colour
 10c0:0000	replaced			StretchDIB

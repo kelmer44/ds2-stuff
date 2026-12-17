@@ -47,4 +47,5 @@ def main():
             print("%04x:%04x  %-24s %s %s" % (sel, i.address, i.bytes.hex(), i.mnemonic, i.op_str))
 
 
-main()
+if __name__ == "__main__":
+    main()
