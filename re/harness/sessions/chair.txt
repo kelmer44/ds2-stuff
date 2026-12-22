@@ -1,0 +1,10 @@
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+go 316 392

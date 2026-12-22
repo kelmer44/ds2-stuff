@@ -1,25 +1,25 @@
 # audio and video (MCI, WaveMix) (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
 # addr	verdict	engine	rows	note
 10a8:0000	replaced	sound.cpp (ScummVM Mixer)		WaveMix activate and init
-10a8:0042	differs	sound.cpp::Sound::signalSpeechEnd	P031	Compared by reading on 15 Dec 2026 (not run). Stop speech then start the next queued speech: the engine has no speech queue (Sound plays on channels and the talk manager runs one line at a time)
+10a8:0042	matches	talk.cpp::TalkManager::endTalk/updateStatus		Stop the current speech and start the next queued one (P031, 22 Dec)
 10a8:0092	notneeded	sound.cpp::Sound::signalSpeechEnd	P031	Compared by reading on 15 Dec 2026 (not run). Second copy of 10a8:0042
 10a8:00e2	replaced	sound.cpp (ScummVM Mixer)		WaveMix activate and init
-10a8:015e	differs	sound.cpp::Sound::playSound	P032	Plain effect playback on 3 rotating channels; load sound
-10a8:01e8	missing		P032	Sound cache (SE effects, up to 20)
-10a8:0246	missing		P032	Sound cache (SE effects, up to 20)
-10a8:028e	missing		P032	Sound cache (SE effects, up to 20)
-10a8:02e2	missing		P032	Sound cache (SE effects, up to 20)
-10a8:0350	missing		P032	Sound cache (SE effects, up to 20)
-10a8:03e2	missing		P032	Sound cache (SE effects, up to 20)
-10a8:0446	differs	sound.cpp::Sound::playSound	P032	Plain effect playback on 3 rotating channels; load sound
-10a8:057a	differs	sound.cpp::Sound::signalSpeechEnd	P031,P050,P052	Compared by reading on 15 Dec 2026 (not run). Wave-done callback: original sets the tracking variable to 2 (finished) except for index 999, keeps the subtitle at least one second, and starts the next queued line; the engine's Sound::signalSpeechEnd sets the variable to 0 and has no queue or 1 s hold. Value 2 versus 0 matters to scripts that test it: check with the speech scripts
-10a8:0638	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
-10a8:06fa	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
-10a8:07dc	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
-10a8:0980	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
+10a8:015e	matches	sound.cpp::Sound::playEffect		Effects on three rotating slots (P032, 22 Dec)
+10a8:01e8	notneeded			Cache of SE effects: the engine reads the file again, nothing audible differs
+10a8:0246	notneeded			Cache of SE effects: the engine reads the file again, nothing audible differs
+10a8:028e	notneeded			Cache of SE effects: the engine reads the file again, nothing audible differs
+10a8:02e2	notneeded			Cache of SE effects: the engine reads the file again, nothing audible differs
+10a8:0350	notneeded			Frees a sound slot (memory only; stopping the old effect is Sound::playEffect)
+10a8:03e2	matches	sound.cpp::Sound::stopEffects		At a room load the effects stop, speech goes on (P051, 22 Dec)
+10a8:0446	matches	sound.cpp::Sound::playEffect		Load into a slot, releasing what was there (P032, 22 Dec)
+10a8:057a	matches	sound.cpp::Sound::finishSpeech		Speech variable 2 when the sound is over, hold of at least 1 s (P050, P052, 22 Dec); by reading, the headless original never sends this message
+10a8:0638	matches	talk.cpp::TalkManager::addLine		Queue of 20 lines (P031, 22 Dec)
+10a8:06fa	matches	talk.cpp::TalkManager::queueSound, sound.cpp::Sound::playEffect		An effect with a variable is queued, a plain one plays on three slots (P031, P032)
+10a8:07dc	matches	talk.cpp::TalkManager::startLine		Start of a queued line and its variable (P031); line timing checked on the opening talk, 22 Dec
+10a8:0980	matches	talk.cpp::TalkManager::clearTalk		Empties the queue (P031)
 10a8:09f4	notneeded	talk.cpp::TalkManager::talk/updateStatus		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'differs'.
 10a8:0a1e	matches	music.cpp::Music::playMID		Nov reading: sndtrack/ name + gm/fm + .mid; same name twice does nothing; loops
 10a8:0b7e	matches	sound.cpp::Sound::stopAll, music.cpp::Music::stop		Compared by reading on 15 Dec 2026 (not run). Stop all audio at shutdown: Sound::stopAll and Music::stop; MCI midi stop is a ScummVM mixer/music call
 10a8:0bbe	matches	music.cpp::Music::playMID		Nov reading: sndtrack/ name + gm/fm + .mid; same name twice does nothing; loops
-10a8:0c72	differs	talk.cpp::TalkManager::talk/updateStatus	P031	Speech queue of 20 lines, tracking variable, subtitle hold
+10a8:0c72	differs	talk.cpp::TalkManager::updateStatus	P052	Hold after the sound: the engine uses the ScummVM subtitle speed (default 4.5 s as the original); the original offers 1, 4.5, 10 and 100 s (see DEVIATIONS)
 10a8:0d1a	notneeded			String copy helper

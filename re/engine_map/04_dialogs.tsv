@@ -7,7 +7,7 @@
 1010:0336	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
 1010:0390	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
 1010:0794	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
-1010:07c6	differs	mike.cpp::Mike::go	P021	Cell conversion and same-cell rule done (P019, 17 Dec, reference engine); step length and facing still differ
+1010:07c6	matches	mike.cpp::Mike::go		Cell conversion, same-cell rule and the walk after it (P019, P021, 17 Dec)
 1010:08a2	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
 1010:0938	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
 1010:0a44	replaced	options.cpp	P039	DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart)

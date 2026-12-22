@@ -7,6 +7,7 @@ Checkpoints: after the opening talk, then after each click. Compared: room, posi
 variable by name. SysRandom* is ignored; differences listed in harness/known.txt are reported but do not fail.
 Exit status: 0 no unlisted difference, 1 difference, 2 a run did not get through the session.
 Build the engine first with harness/build.sh. DS2_HARNESS_OUT selects another engine build.
+`--orig-cache FILE` keeps the original's states in FILE (written when it is missing, read when it exists).
 """
 import contextlib
 import fnmatch
@@ -47,17 +48,30 @@ def original(session):
     return points, log.getvalue()
 
 
-def engine(session):
+def engine(session, shots=None):
+    """Run the session in the engine. With a folder in `shots`, the screen is also saved at every checkpoint (eng_N.raw)."""
     script = ["title", "click 315 225"]
     label = "start"
+    count = 0
+
+    def checkpoint(label):
+        nonlocal count
+        out = ["idle", "dump " + label]
+        if shots:
+            # The picture is taken when nothing moves on the screen any more
+            # (and again a moment later: what moves between the two pictures is animated)
+            out = ["idle", "still", "dump " + label, "shot %s/eng_%d.raw" % (shots, count), "wait 800",
+                   "shot %s/eng_%d_b.raw" % (shots, count)]
+        count += 1
+        return out
     for step in session:
         if step[0] == "choose":
             script.append(" ".join(step))
         else:
             # A checkpoint closes the step before this click, with any conversation lines that followed it
-            script += ["idle", "dump " + label, " ".join(step)]
+            script += checkpoint(label) + [" ".join(step)]
             label = ":".join(step)
-    script += ["idle", "dump " + label]
+    script += checkpoint(label)
     script.append("quit")
     path = os.path.join(OUT, "session.txt")
     with open(path, "w") as f:
@@ -94,7 +108,14 @@ def main():
     session = read_session(sys.argv[1])
     known = [tuple(s) for s in read_session(os.path.join(RE, "harness", "known.txt"))]
     want = 1 + sum(s[0] != "choose" for s in session)
-    a, log = original(session)
+    cache = sys.argv[sys.argv.index("--orig-cache") + 1] if "--orig-cache" in sys.argv else None
+    if cache and os.path.exists(cache):
+        saved = json.load(open(cache))
+        a, log = saved["points"], saved["log"]
+    else:
+        a, log = original(session)
+        if cache:
+            json.dump({"points": a, "log": log}, open(cache, "w"))
     b, status = engine(session)
     failed = 0
     for i in range(min(len(a), len(b))):

@@ -65,6 +65,7 @@ typedef void (*sighandler_t)(int);
 #endif
 
 #include "common/array.h"
+#include "common/file.h"
 #include "common/events.h"
 #include "common/hashmap.h"
 #include "common/hash-str.h"
@@ -78,15 +79,21 @@ typedef void (*sighandler_t)(int);
 #define protected public
 #include "engines/darkseed2/darkseed2.h"
 #include "engines/darkseed2/variables.h"
+#include "engines/darkseed2/resources.h"
+#include "engines/darkseed2/sprite.h"
+#include "common/frac.h"
 #include "engines/darkseed2/events.h"
 #include "engines/darkseed2/graphics.h"
 #include "engines/darkseed2/room.h"
 #include "engines/darkseed2/mike.h"
 #include "engines/darkseed2/movie.h"
 #include "engines/darkseed2/talk.h"
+#include "engines/darkseed2/sound.h"
+#include "engines/darkseed2/conversation.h"
 #include "engines/darkseed2/inter.h"
 #include "engines/darkseed2/conversationbox.h"
 #include "engines/darkseed2/roomconfig.h"
+#include "engines/darkseed2/cursors.h"
 #undef private
 #undef protected
 
@@ -97,6 +104,13 @@ struct Script {
 	std::vector<Common::Event> queue;
 	size_t next = 0;
 	uint32 waitUntil = 0;
+	uint32 waitRoom = 0;      // A room the script waits to be in (0: none)
+	// `watch`: when the picture in a rectangle changes, for a while
+	uint32 watchUntil = 0;
+	int watchRect[4] = {0, 0, 0, 0};
+	uint64 watchLast = 0;
+	std::string watchLog;
+	uint32 waitRoomUntil = 0; // ...and until when
 	uint32 idleSince = 0;
 	uint32 lastStep = 0xFFFFFFFF;
 	uint32 limit = 1200000;
@@ -150,7 +164,7 @@ struct Script {
 		fprintf(stderr, "DRIVER subtitle %u %s\n", clock, escape(text.c_str()).c_str());
 	}
 
-	void film(DarkSeed2::DarkSeed2Engine &vm, uint32 clock, const char *event) {
+	static uint32 screenHash(DarkSeed2::DarkSeed2Engine &vm) {
 		const ::Graphics::Surface &s = vm._graphics->_screen.getPaletted();
 		const byte *pal = vm._graphics->_gamePalette.get();
 		uint32 h = 2166136261u;
@@ -159,13 +173,24 @@ struct Script {
 		const byte *px = (const byte *)s.getPixels();
 		for (int i = 0; i < s.w * s.h; i++)
 			h = (h ^ px[i]) * 16777619u;
+		return h;
+	}
+
+	// The `still` command: wait until the screen has not changed for 2 seconds (at most 30 seconds)
+	uint32 stillHash = 0, stillSince = 0, stillStart = 0;
+
+	void film(DarkSeed2::DarkSeed2Engine &vm, uint32 clock, const char *event) {
+		const ::Graphics::Surface &s = vm._graphics->_screen.getPaletted();
+		const byte *pal = vm._graphics->_gamePalette.get();
+		const byte *px = (const byte *)s.getPixels();
+		const uint32 h = screenHash(vm);
 		if (h == filmHash && !event[0])
 			return;
 		filmHash = h;
 		filmCount++;
 		fprintf(filmLog, "%d %u %08x %s T0=%d T1=%d T2=%d M=%d MV=%d MS=%d\n", filmCount, clock, h, event,
 		        (int)vm._variables->get("SysTalking0"), (int)vm._variables->get("SysTalking1"),
-		        (int)vm._variables->get("SysTalking2"), (int)vm._variables->get("ShowMike"), (int)vm._mike->_visible, (int)!vm._mike->_spriteRef.empty);
+		        (int)vm._variables->get("SysTalking2"), (int)vm._variables->get("ShowMike"), (int)vm._mike->_shown, (int)!vm._mike->_spriteRef.empty);
 		fflush(filmLog);
 		char name[512];
 		snprintf(name, sizeof(name), "%s/%04d_%u.raw", filmDir.c_str(), filmCount, clock);
@@ -237,9 +262,10 @@ struct Script {
 		int32 x = 0, y = 0;
 		vm._mike->getPosition(x, y);
 		fprintf(out, "{\"label\": \"%s\", \"clock\": %u, \"room\": \"%s\", \"mike_x\": %d, \"mike_y\": %d, "
-		        "\"facing\": %d, \"cursor\": %d, \"values\": {", label, clock,
+		        "\"facing\": %d, \"cursor\": %d, \"mike_scale\": %d, \"scale_factors\": [%d, %d, %d], \"steps_per_second\": %d, \"values\": {", label, clock,
 		        escape(vm._graphics->getRoom().getName()).c_str(), (int)x, (int)y, (int)vm._mike->getDirection(),
-		        (int)vm._events->_cursorMode);
+		        (int)vm._events->_cursorMode, (int)vm._mike->_scale, vm._mike->_scaleFactors[0], vm._mike->_scaleFactors[1],
+		        vm._mike->_scaleFactors[2], (int)vm._events->_stepsPerSecond);
 		bool first = true;
 		const DarkSeed2::Variables::VarMap *maps[2] = { &vm._variables->_variables, &vm._variables->_localVariables };
 		for (int m = 0; m < 2; m++)
@@ -257,7 +283,23 @@ struct Script {
 		       vm._variables->get("SysCall") == 0;
 	}
 
+	void logSpeechVars(uint32 clock) {
+		static int last[6] = { 0, 0, 0, 0, 0, 0 };
+		if (!getenv("DS2_VARLOG") || !g_engine)
+			return;
+		DarkSeed2::DarkSeed2Engine *e = static_cast<DarkSeed2::DarkSeed2Engine *>(g_engine);
+		if (!e->_variables)
+			return;
+		for (int i = 0; i < 6; i++) {
+			const int v = e->_variables->_variables.getValOrDefault(Common::String::format("SysTalking%d", i), 0);
+			if (v != last[i])
+				fprintf(stderr, "VARLOG %u SysTalking%d %d\n", clock, i, v);
+			last[i] = v;
+		}
+	}
+
 	void step(uint32 clock) {
+		logSpeechVars(clock);
 		if (!loaded)
 			load();
 		if (clock == lastStep || !queue.empty())
@@ -274,19 +316,58 @@ struct Script {
 		}
 		if (vm && vm->_talkMan)
 			talking(*vm, clock);
+		if (vm && vm->_mike && getenv("DS2_MIKELOG")) {
+			// Every change of Mike's position, facing or walking picture
+			static int32 lx = -1, ly = -1;
+			static int ld = -1, lf = -1;
+			const int d = (int)vm->_mike->_direction, f = vm->_mike->_walkFrame;
+			if (vm->_mike->_x != lx || vm->_mike->_y != ly || d != ld || f != lf) {
+				lx = vm->_mike->_x;
+				ly = vm->_mike->_y;
+				ld = d;
+				lf = f;
+				fprintf(stderr, "DRIVER mike %u %d %d %d %d\n", clock, (int)lx, (int)ly, ld, lf);
+			}
+		}
 		if (filmLog && vm && vm->_graphics) {
 			film(*vm, clock, "");
 		}
+		if (watchUntil && vm && vm->_graphics) {
+			const ::Graphics::Surface &ws = vm->_graphics->_screen.getPaletted();
+			uint64 h = 1469598103934665603ULL;
+			for (int yy = watchRect[1]; yy < watchRect[3]; yy++)
+				for (int xx = watchRect[0]; xx < watchRect[2]; xx++)
+					h = (h ^ ((const byte *)ws.getBasePtr(xx, yy))[0]) * 1099511628211ULL;
+			if (h != watchLast) {
+				watchLast = h;
+				watchLog += (watchLog.empty() ? "" : ", ") + std::string("[") + std::to_string(clock) + ", \"" + std::to_string(h % 1000000) + "\"]";
+			}
+			if (clock >= watchUntil) {
+				watchUntil = 0;
+				fprintf(out, "{\"label\": \"watch\", \"changes\": [%s]}\n", watchLog.c_str());
+				fflush(out);
+			}
+		}
 		if (clock < waitUntil || !vm || !vm->_events || vm->_events->_state == DarkSeed2::Events::kStateStarted)
 			return;
+		if (waitRoom) {
+			if (vm->_graphics->getRoom().getName() == Common::String::format("%04d", waitRoom)) {
+				waitRoom = 0;
+			} else if (clock > waitRoomUntil) {
+				fprintf(stderr, "DRIVER room %u not entered\n", waitRoom);
+				waitRoom = 0;
+			} else {
+				return;
+			}
+		}
 		if (next >= lines.size())
 			finish(0);
 
 		const std::string &line = lines[next];
-		char cmd[32] = "", arg[64] = "";
+		char cmd[32] = "", arg[512] = "";
 		int a = 0, b = 0;
 		sscanf(line.c_str(), "%31s %d %d", cmd, &a, &b);
-		sscanf(line.c_str(), "%*s %63s", arg);
+		sscanf(line.c_str(), "%*s %511s", arg);
 		const std::string c(cmd);
 
 		if (c == "wait") {
@@ -308,6 +389,260 @@ struct Script {
 			waitUntil = clock + 100;
 			if (!right)
 				next++;
+		} else if (c == "scaletest") {
+			// Scale a synthetic picture as the engine does and print it: "W H SCALE MIRRORED" (the scale in 128ths).
+			// Pixel x of the file row r (the first row in the file is the bottom one) holds 1 + (x + 7 r) % 250.
+			int sw = 0, sh = 0, sc = 0, mirrored = 0, wordA = 11, wordB = 17;
+			sscanf(line.c_str(), "%*s %d %d %d %d %d %d", &sw, &sh, &sc, &mirrored, &wordA, &wordB);
+
+			DarkSeed2::Sprite src;
+			src.create(sw, sh);
+			byte *px = (byte *)src.getPaletted().getPixels();
+			for (int r = 0; r < sh; r++)
+				for (int xx = 0; xx < sw; xx++)
+					px[(sh - 1 - r) * src.getPaletted().pitch + xx] = 1 + (xx + 7 * r) % 250;
+			// The placement words (default 11, 17): the top left corner lies that far from the feet
+			src._feetX = -wordA;
+			src._feetY = -wordB;
+			if (mirrored)
+				src.flipHorizontally();
+			src.setScale(sc * (FRAC_ONE / 128));
+
+			const int dw = src.getWidth(), dh = src.getHeight();
+			DarkSeed2::Sprite dst;
+			dst.create(dw, dh);
+			dst.blit(src, 0, 0, false);
+
+			fprintf(out, "{\"label\": \"scaletest\", \"size\": [%d, %d], \"rows\": [", dw, dh);
+			for (int r = 0; r < dh; r++) {
+				fprintf(out, "%s[", r ? ", " : "");
+				for (int xx = 0; xx < dw; xx++)
+					fprintf(out, "%s%d", xx ? ", " : "", ((const byte *)dst.getPaletted().getPixels())[(dh - 1 - r) * dst.getPaletted().pitch + xx]);
+				fputs("]", out);
+			}
+			fprintf(out, "], \"feet\": [%d, %d]}\n", (int)src.getFeetX(), (int)src.getFeetY());
+			fflush(out);
+			next++;
+		} else if (c == "set") {
+			// "NAME VALUE": set a game variable
+			char vname[64];
+			int vvalue = 0;
+			if (sscanf(line.c_str(), "%*s %63s %d", vname, &vvalue) >= 1)
+				vm->_variables->set(vname, vvalue);
+			next++;
+		} else if (c == "watch") {
+			// "x0 y0 x1 y1 MS": record when the picture in the rectangle changes during the next MS milliseconds
+			int ms = 0;
+			sscanf(line.c_str(), "%*s %d %d %d %d %d", &watchRect[0], &watchRect[1], &watchRect[2], &watchRect[3], &ms);
+			watchLog.clear();
+			watchLast = 0;
+			watchUntil = clock + ms;
+			waitUntil = clock + ms + 100;
+			next++;
+		} else if (c == "bmpcheck") {
+			// Load a BMP of the game folder as a sprite and print its size and a sum of its pixels (top row first)
+			Common::File bf;
+			DarkSeed2::Sprite sp;
+			if (bf.open(Common::Path(arg)) && sp.loadFromBMP(bf)) {
+				const Graphics::Surface &su = sp.getPaletted();
+				uint32 sum = 0, first = 0;
+				for (int y = 0; y < su.h; y++)
+					for (int x = 0; x < su.w; x++) {
+						const byte v = *((const byte *)su.getBasePtr(x, y));
+						sum += v * (1 + (x + 3 * y) % 251);
+						if (y == 0 && x < 8)
+							first = first * 31 + v;
+					}
+				fprintf(stderr, "BMPCHECK %s %d %d sum %u first %u\n", arg, su.w, su.h, sum, first);
+			} else {
+				fprintf(stderr, "BMPCHECK %s failed\n", arg);
+			}
+			next++;
+		} else if (c == "fx") {
+			// Play one effect four times and print which of the four are still playing
+			int ids[4] = { -1, -1, -1, -1 };
+			for (int i = 0; i < 4; i++)
+				vm->_sound->playEffect(*vm->_resources, arg, &ids[i]);
+			fprintf(stderr, "FX %s playing %d %d %d %d\n", arg, (int)vm->_sound->isIDPlaying(ids[0]), (int)vm->_sound->isIDPlaying(ids[1]),
+			        (int)vm->_sound->isIDPlaying(ids[2]), (int)vm->_sound->isIDPlaying(ids[3]));
+			next++;
+		} else if (c == "say") {
+			// "A B C": ask for three lines at once, the variable SysTalking5 following the second
+			char a1[32] = "", a2[32] = "", a3[32] = "";
+			sscanf(line.c_str(), "%*s %31s %31s %31s", a1, a2, a3);
+			vm->_talkMan->talk(*vm->_resources, a1);
+			vm->_talkMan->talk(*vm->_resources, a2);
+			vm->_talkMan->setSpeechVar("SysTalking5");
+			vm->_talkMan->talk(*vm->_resources, a3);
+			fprintf(stderr, "SAID\n");
+			next++;
+		} else if (c == "convtest") {
+			// "NAME SEED": hold the conversation NAME on its own (not shown), picking an entry by a small random sequence from SEED
+			// (entry number = random number modulo the number of listed entries) until it ends or 40 picks were made. Prints, for each
+			// step, the texts of the listed entries and the number picked.
+			char cname[64] = "";
+			unsigned int seed = 1;
+			sscanf(line.c_str(), "%*s %63s %u", cname, &seed);
+			// One conversation object for all of them, as the game has: what it remembers between talks is what is tested
+			static DarkSeed2::Conversation *convp = 0;
+			if (!convp)
+				convp = new DarkSeed2::Conversation(*vm->_variables);
+			DarkSeed2::Conversation &conv = *convp;
+			fprintf(out, "{\"label\": \"convtest\", \"name\": \"%s\", \"ok\": %d, \"steps\": [", cname, conv.parse(*vm->_resources, cname) ? 1 : 0);
+			for (int step = 0; step < 40; step++) {
+				Common::Array<DarkSeed2::TalkLine *> lines = conv.getCurrentLines(*vm->_resources);
+				if (lines.empty())
+					break;
+				std::vector<Common::String> names;
+				fprintf(out, "%s{\"list\": [", step ? ", " : "");
+				for (uint li = 0; li < lines.size(); li++) {
+					const byte *tp = lines[li]->hasTXT() ? lines[li]->getTXT().getText() : (const byte *)lines[li]->getResourceName().c_str();
+					names.push_back(lines[li]->getName());
+					fprintf(out, "%s\"", li ? ", " : "");
+					for (; tp && *tp; tp++) {
+						if ((*tp < 0x20) || (*tp >= 0x7F) || (*tp == '"') || (*tp == '\\'))
+							fprintf(out, "\\u%04x", (unsigned)*tp);
+						else
+							fputc(*tp, out);
+					}
+					fputc('"', out);
+				}
+				seed = seed * 1103515245u + 12345u;
+				const uint pick = ((seed >> 16) & 0x7FFF) % lines.size();
+				fprintf(out, "], \"pick\": %u}", pick);
+				conv.discardLines(lines);
+				conv.pick(names[pick]);
+			}
+			fputs("]}\n", out);
+			fflush(out);
+			next++;
+		} else if (c == "vartest") {
+			// "HEXTEXT VALUE": a condition or change text (hex, so it can hold spaces) on a table of 25 variables, the first
+			// being "!Dummy" and the ones from 21 on ALPHA, BETA, GAMMA and ZETA: the 25 variables start at 0 except ALPHA
+			// (VALUE), BETA (VALUE + 22), GAMMA (VALUE + 23) and ZETA (VALUE + 24); prints the condition's result and the values after the change
+			char hex[1024] = "";
+			int base = 0;
+			sscanf(line.c_str(), "%*s %1023s %d", hex, &base);
+			Common::String text;
+			for (size_t hi = 0; hex[hi] && hex[hi + 1]; hi += 2) {
+				unsigned int ch = 0;
+				sscanf(hex + hi, "%2x", &ch);
+				text += (char)ch;
+			}
+			static const char *kNames[25] = { "!Dummy", "AAAAAAAAAAA01", "AAAAAAAAAAA02", "AAAAAAAAAAA03", "AAAAAAAAAAA04", "AAAAAAAAAAA05",
+				"AAAAAAAAAAA06", "AAAAAAAAAAA07", "AAAAAAAAAAA08", "AAAAAAAAAAA09", "AAAAAAAAAAA10", "AAAAAAAAAAA11", "AAAAAAAAAAA12",
+				"AAAAAAAAAAA13", "AAAAAAAAAAA14", "AAAAAAAAAAA15", "AAAAAAAAAAA16", "AAAAAAAAAAA17", "AAAAAAAAAAA18", "AAAAAAAAAAA19",
+				"AAAAAAAAAAA20", "ALPHA", "BETA", "GAMMA", "ZETA" };
+			bool cond = false;
+			int after[25];
+			const DarkSeed2::Variables::VarMap savedVars = vm->_variables->_variables;
+			const DarkSeed2::Variables::VarMap savedLocal = vm->_variables->_localVariables;
+			for (int pass = 0; pass < 2; pass++) {
+				vm->_variables->_variables.clear();
+				vm->_variables->_localVariables.clear();
+				for (int vi = 0; vi < 25; vi++) {
+					int v = (vi >= 21) ? ((vi == 21) ? base : base + vi) : 0;
+					vm->_variables->_variables.setVal(kNames[vi], (int16)(v & 0xFFFF));
+				}
+				if (pass == 0) {
+					cond = vm->_variables->evalTermText(text);
+				} else {
+					vm->_variables->evalChange(text);
+					for (int vi = 0; vi < 25; vi++)
+						after[vi] = (uint16)vm->_variables->_variables.getVal(kNames[vi]);
+				}
+			}
+			vm->_variables->_variables = savedVars;
+			vm->_variables->_localVariables = savedLocal;
+			fprintf(out, "{\"label\": \"vartest\", \"cond\": %d, \"after\": [", cond ? 1 : 0);
+			for (int vi = 0; vi < 25; vi++)
+				fprintf(out, "%s%d", vi ? ", " : "", after[vi]);
+			fputs("]}\n", out);
+			fflush(out);
+			next++;
+		} else if (c == "path") {
+			// The path search of the player: "SX SY GX GY BLOCK" (BLOCK: the value of SysMapBlock); prints the corner points
+			int sx = 0, sy = 0, gx = 0, gy = 0, block = 0;
+			sscanf(line.c_str(), "%*s %d %d %d %d %d", &sx, &sy, &gx, &gy, &block);
+			vm->_mike->_pathfinder->setBlockValue(block);
+			Common::List<DarkSeed2::Position> wp = vm->_mike->_pathfinder->findPath(sx, sy, gx, gy);
+			fprintf(out, "{\"label\": \"path\", \"args\": [%d, %d, %d, %d, %d], \"points\": [", sx, sy, gx, gy, block);
+			bool firstp = true;
+			for (Common::List<DarkSeed2::Position>::iterator pit = wp.begin(); pit != wp.end(); ++pit) {
+				fprintf(out, "%s[%d, %d]", firstp ? "" : ", ", (int)pit->x, (int)pit->y);
+				firstp = false;
+			}
+			fputs("]}\n", out);
+			fflush(out);
+			next++;
+		} else if (c == "newgame") {
+			// The new game of the F6 key, without its question
+			vm->_events->_newGame = true;
+			next++;
+		} else if (c == "mikescale") {
+			fprintf(stderr, "MIKESCALE pos %d %d scale %d factors %d %d %d state %d dir %d\n", vm->_mike->_x, vm->_mike->_y,
+			        (int)vm->_mike->_scale, vm->_mike->_scaleFactors[0], vm->_mike->_scaleFactors[1], vm->_mike->_scaleFactors[2],
+			        (int)vm->_mike->_animState, (int)vm->_mike->_direction);
+			next++;
+		} else if (c == "spritescan") {
+			// List every BMP resource with its placement words and size
+			std::vector<Common::String> names;
+			for (DarkSeed2::ResourceMap::iterator rit = vm->_resources->_resources.begin(); rit != vm->_resources->_resources.end(); ++rit) {
+				if (rit->_key.hasSuffixIgnoreCase(".BMP"))
+					names.push_back(rit->_key);
+			}
+			for (size_t ni = 0; ni < names.size(); ni++) {
+				Common::SeekableReadStream *rs = vm->_resources->getResource(names[ni]);
+				if (!rs)
+					continue;
+				byte hdr[0x30];
+				if (rs->read(hdr, sizeof(hdr)) == sizeof(hdr) && hdr[0] == 'B' && hdr[1] == 'M') {
+					int32 w = (int32)READ_LE_UINT32(hdr + 18), h = (int32)READ_LE_UINT32(hdr + 22);
+					int a = (int16)READ_LE_UINT16(hdr + 0x26), b = (int16)READ_LE_UINT16(hdr + 0x28);
+					int cc = (int16)READ_LE_UINT16(hdr + 0x2a), d = (int16)READ_LE_UINT16(hdr + 0x2c);
+					fprintf(stderr, "SPRITE %s %d %d %d %d %d %d\n", names[ni].c_str(), w, h, a, b, cc, d);
+				}
+				delete rs;
+			}
+			next++;
+		} else if (c == "res") {
+			// Write a game resource to the folder named by DS2_RESDIR
+			Common::String rname(arg);
+			if (const char *dir = getenv("DS2_RESDIR")) {
+				if (vm->_resources->hasResource(rname)) {
+					Common::SeekableReadStream *rs = vm->_resources->getResource(rname);
+					std::string path = std::string(dir) + "/" + rname.c_str();
+					FILE *rf = fopen(path.c_str(), "wb");
+					byte rbuf[4096];
+					uint32 rn;
+					while (rf && (rn = rs->read(rbuf, sizeof(rbuf))) > 0)
+						fwrite(rbuf, 1, rn, rf);
+					if (rf)
+						fclose(rf);
+					delete rs;
+				}
+			}
+			next++;
+		} else if (c == "room") {
+			// Change room as the console command does; b is the room we pretend to come from (0: the previous one).
+			// The engine only changes room when nothing runs: end what the last room started
+			vm->_graphics->getConversationBox().stop();
+			vm->_talkMan->endTalk();
+			vm->_inter->clear();
+			vm->_variables->set("SysCall", 0);
+			vm->_events->setNextRoom(a);
+			if (b)
+				vm->_events->_lastRoom = Common::String::format("%04d", b);
+			// The change happens when the engine is free (not while it speaks): wait until it did
+			waitUntil = clock + 3000;
+			waitRoom = a;
+			waitRoomUntil = clock + 240000;
+			next++;
+		} else if (c == "load") {
+			// Load a save slot of the running game
+			Common::Error e = vm->loadGameState(a);
+			fprintf(stderr, "DRIVER load %d (%d) %s\n", a, (int)e.getCode(), e.getDesc().c_str());
+			next++;
 		} else if (c == "title") {
 			// The title menu takes clicks once its videos are over
 			const DarkSeed2::Events::State state = vm->_events->_state;
@@ -318,6 +653,18 @@ struct Script {
 				idleSince = clock;
 			else if (clock - idleSince >= 1000) {
 				idleSince = 0;
+				next++;
+			}
+		} else if (c == "still") {
+			const uint32 h = screenHash(*vm);
+			if (!stillStart)
+				stillStart = clock;
+			if (h != stillHash || !stillSince) {
+				stillHash = h;
+				stillSince = clock;
+			}
+			if (clock - stillSince >= 2000 || clock - stillStart >= 30000) {
+				stillSince = stillStart = 0;
 				next++;
 			}
 		} else if (c == "idle") {
@@ -366,6 +713,23 @@ struct Script {
 			pickedLine = box._lines[a]->talk;
 			static_cast<DarkSeed2::ConversationBoxWindows &>(box).pickLine(box._lines[a]);
 			next++;
+		} else if (c == "cursors") {
+			// Every cursor the engine would give to the backend: name, size, key colour and which pixels are the key colour
+			// (one text row per picture line, '.' for the key colour, '#' for anything else)
+			for (DarkSeed2::Cursors::CursorMap::iterator it = vm->_cursors->_cursors.begin(); it != vm->_cursors->_cursors.end(); ++it) {
+				const DarkSeed2::Cursors::Cursor &cur = it->_value;
+				const byte *px = (const byte *)cur.sprite->getPaletted().getPixels();
+				std::string rows;
+				for (int y = 0; y < cur.height; y++) {
+					for (int x = 0; x < cur.width; x++)
+						rows += (px[y * cur.width + x] == cur.keyColor) ? '.' : '#';
+					rows += '/';
+				}
+				fprintf(out, "{\"cursor\": \"%s\", \"w\": %d, \"h\": %d, \"key\": %d, \"rows\": \"%s\"}\n",
+				        escape(it->_key).c_str(), (int)cur.width, (int)cur.height, (int)cur.keyColor, rows.c_str());
+			}
+			fflush(out);
+			next++;
 		} else if (c == "configs") {
 			// The room's sprite configs: animation, conditions, running, and the first frames
 			for (Common::List<DarkSeed2::RoomConfig *>::iterator it = vm->_roomConfMan->_configs.begin();
@@ -375,10 +739,16 @@ struct Script {
 				for (Common::List<Common::String>::iterator c2 = rc->_conditions.begin(); c2 != rc->_conditions.end(); ++c2)
 					conds += std::string("[") + c2->c_str() + "] ";
 				std::string extra;
+				if (rc->getType() == DarkSeed2::RoomConfig::kTypeMusic)
+					extra = std::string(" midi=") + static_cast<DarkSeed2::RoomConfigMusic *>(rc)->_midi.c_str();
 				if (rc->getType() == DarkSeed2::RoomConfig::kTypeSprite) {
 					DarkSeed2::RoomConfigSprite *sp = static_cast<DarkSeed2::RoomConfigSprite *>(rc);
 					extra = std::string(" anim=") + sp->_anim.c_str() + " loop=" + sp->_loopCond.c_str() +
 					        " status0=" + std::to_string(sp->_status[0]) + " frames=" + std::to_string(sp->_frames.size()) + " idx=" + std::to_string(sp->_spriteIDX);
+					extra += " seq=";
+					for (uint k = 0; k < sp->_frames.size(); k++)
+						extra += std::to_string(sp->_frames[k].frame) + "@" + std::to_string(sp->_frames[k].x) + "," + std::to_string(sp->_frames[k].y) + " ";
+					extra += "loop=" + std::to_string(sp->_loopStart) + ".." + std::to_string(sp->_loopEnd) + " st=" + std::to_string(sp->_status[1]) + "," + std::to_string(sp->_status[2]) + "," + std::to_string(sp->_status[3]) + "," + std::to_string(sp->_status[4]) + "," + std::to_string(sp->_status[5]);
 				}
 				fprintf(out, "{\"label\": \"%s\", \"config\": \"type %d running %d cond %s%s\"}\n", arg, (int)rc->getType(),
 				        (int)rc->isRunning(), escape(conds.c_str()).c_str(), escape(extra.c_str()).c_str());
@@ -402,9 +772,25 @@ struct Script {
 			fclose(f);
 			next++;
 		} else if (c == "key") {
+			// One character, or the name of a key (SPACE, RETURN, LEFT, RIGHT, UP, DOWN, F2, F7, F8), pressed and let go
+			Common::KeyState ks((Common::KeyCode)arg[0], arg[0]);
+			const Common::String name(arg);
+			if (name == "SPACE")       ks = Common::KeyState(Common::KEYCODE_SPACE, ' ');
+			else if (name == "RETURN") ks = Common::KeyState(Common::KEYCODE_RETURN, '\r');
+			else if (name == "LEFT")   ks = Common::KeyState(Common::KEYCODE_LEFT, 0);
+			else if (name == "RIGHT")  ks = Common::KeyState(Common::KEYCODE_RIGHT, 0);
+			else if (name == "UP")     ks = Common::KeyState(Common::KEYCODE_UP, 0);
+			else if (name == "DOWN")   ks = Common::KeyState(Common::KEYCODE_DOWN, 0);
+			else if (name == "F7")     ks = Common::KeyState(Common::KEYCODE_F7, 0);
+			else if (name == "F8")     ks = Common::KeyState(Common::KEYCODE_F8, 0);
+			else if (name == "F9")     ks = Common::KeyState(Common::KEYCODE_F9, 0);
+			else if (name == "F11")    ks = Common::KeyState(Common::KEYCODE_F11, 0);
+			else if (name == "ESCAPE") ks = Common::KeyState(Common::KEYCODE_ESCAPE, 27);
 			Common::Event e;
 			e.type = Common::EVENT_KEYDOWN;
-			e.kbd = Common::KeyState((Common::KeyCode)arg[0], arg[0]);
+			e.kbd = ks;
+			queue.push_back(e);
+			e.type = Common::EVENT_KEYUP;
 			queue.push_back(e);
 			waitUntil = clock + 500;
 			next++;
@@ -442,6 +828,8 @@ public:
 	virtual ~OSystem_NULL();
 
 	virtual void initBackend();
+	// Like the SDL and OpenGL backends, so that cursor decoders keep their transparency in a mask
+	virtual bool hasFeature(Feature f) { return f == kFeatureCursorMask || ModularGraphicsBackend::hasFeature(f); }
 
 	virtual bool pollEvent(Common::Event &event);
 

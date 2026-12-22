@@ -55,6 +55,9 @@ def main():
         if a.engine and len(addrs) == 1:
             r["engine"] = a.engine
         if a.note:
+            if a.note.startswith("ENGINE:"):
+                # The newest verdict replaces the earlier ones
+                r["notes"] = " | ".join(s for s in r["notes"].split(" | ") if not s.startswith("ENGINE:"))
             r["notes"] = (r["notes"] + " | " if r["notes"] else "") + a.note
         if a.name and len(addrs) == 1:
             r["name"] = a.name

@@ -1,9 +1,9 @@
 # startup helpers (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
 # addr	verdict	engine	rows	note
-10a0:0000	missing		P021	Sine, cosine, fixed multiply, atan2 and vector length used to step along the true angle
-10a0:005e	missing		P021	Sine, cosine, fixed multiply, atan2 and vector length used to step along the true angle
-10a0:0080	missing		P021	Sine, cosine, fixed multiply, atan2 and vector length used to step along the true angle
-10a0:00be	missing		P021	Sine, cosine, fixed multiply, atan2 and vector length used to step along the true angle
+10a0:0000	matches	mike.cpp (stepSine, stepAngle, stepDistance)		TESTED 17 Dec 2026: emu_walkmath.py runs the original's routine against a transcription (1,024 angles, 11,281 atan2 inputs, 3,000 whole steps) and the engine's C++ equals the transcription on 31,160 inputs
+10a0:005e	matches	mike.cpp (stepSine, stepAngle, stepDistance)		TESTED 17 Dec 2026: emu_walkmath.py runs the original's routine against a transcription (1,024 angles, 11,281 atan2 inputs, 3,000 whole steps) and the engine's C++ equals the transcription on 31,160 inputs
+10a0:0080	matches	mike.cpp (stepSine, stepAngle, stepDistance)		TESTED 17 Dec 2026: emu_walkmath.py runs the original's routine against a transcription (1,024 angles, 11,281 atan2 inputs, 3,000 whole steps) and the engine's C++ equals the transcription on 31,160 inputs
+10a0:00be	matches	mike.cpp (stepSine, stepAngle, stepDistance)		TESTED 17 Dec 2026: emu_walkmath.py runs the original's routine against a transcription (1,024 angles, 11,281 atan2 inputs, 3,000 whole steps) and the engine's C++ equals the transcription on 31,160 inputs
 10a0:01ae	notneeded			Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'missing'.
 10b0:0000	replaced	sprite.cpp::Sprite::blit		Clipped bitmap draw with key colour
 10c0:0000	replaced			StretchDIB

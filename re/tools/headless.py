@@ -82,6 +82,7 @@ class Headless(ne_unicorn.Machine):
         self.blits = 0
         self.events = []          # (clock ms, kind, text) of everything noted, for tools/channels.py
         self.wavenames = {}       # WaveMix wave pointer -> name
+        self.file_callers = []    # (clock, resource name, return addresses) of every load_file call
         self.uc.mem_map(GDT2_LIN, 0x10000)
         self.uc.mem_map(HEAP_LIN, HEAP_SIZE)
         self.uc.mem_write(GDT2_LIN, bytes(self.uc.mem_read(ne_unicorn.GDT_LIN, 0x400 * 8)))
@@ -130,7 +131,21 @@ class Headless(ne_unicorn.Machine):
         sp = uc.reg_read(x.UC_X86_REG_ESP) & 0xFFFF
         ss, ds = uc.reg_read(x.UC_X86_REG_SS), uc.reg_read(x.UC_X86_REG_DS)
         name_off, = struct.unpack("<H", self.read(ss, sp + 8, 2))
-        self.note("file", win16_stubs.cstring(self, (ds, name_off)))
+        name = win16_stubs.cstring(self, (ds, name_off))
+        self.note("file", name)
+        # Who asked: the return address, then the callers up the frame chain
+        ip, cs = struct.unpack("<HH", self.read(ss, sp, 4))
+        chain, bp = ["%04x:%04x" % (cs, ip)], uc.reg_read(x.UC_X86_REG_EBP) & 0xFFFF
+        for _ in range(4):
+            try:
+                nbp, rip, rcs = struct.unpack("<HHH", self.read(ss, bp, 6))
+            except Exception:
+                break
+            chain.append("%04x:%04x" % (rcs, rip))
+            if nbp <= bp:
+                break
+            bp = nbp
+        self.file_callers.append((self.clock, name, chain))
 
     def executed_functions(self):
         """Ledger functions whose body holds a basic block that ran."""
@@ -315,6 +330,10 @@ class Headless(ne_unicorn.Machine):
         if self.pending:
             word = lambda off: struct.unpack("<h", self.read(self.dgroup, off, 2))[0]
             seen = (word(0x007c), word(0x3cae), word(0x3cb0), word(0x8e3c))
+            if self.pending.startswith("room") and word(0x610e) != 0 and self.ticks - self.room_tick < 3000:
+                # The room's entry section has not run yet (the game tick clears the "just entered" flag)
+                self.quiet = [seen, 0]
+                return
             if self.busy() or seen != self.quiet[0]:
                 self.quiet = [seen, 0]
                 return
@@ -342,9 +361,32 @@ class Headless(ne_unicorn.Machine):
         verb, cx, cy = self.script[0]
         hwnd = next(iter(self.windows))
         lp = cy << 16 | cx
-        self.cursor = (cx, cy)
+        if verb != "room":
+            # (a room step holds the room number and the room we come from: not a place on the screen, and a pointer
+            # below the screen opens the inventory bar, a dialog the emulator does not model)
+            self.cursor = (cx, cy)
         self.quiet[1] = 0
-        if word(0x770e) != self.CURSOR_MODE[verb]:      # the right button steps the cursor mode; one step per turn
+        if verb == "room":
+            # Change room with the game's own routines (as 1058:0be2 does); cx is the room number
+            if not self.checkpoints:
+                self.checkpoint("start")
+            self.script.pop(0)
+            self.note("input", "room %d" % cx)
+            self.pending = "room %d" % cx
+            self.room_tick = self.ticks
+            w = lambda off: struct.unpack("<H", self.read(self.dgroup, off, 2))[0]
+            if cy:      # the room we come from: the variable FromRoom (the game sets it when it leaves a room)
+                self.write(self.dgroup, 0x5e14 + 2 * list(self.variables()).index("FromRoom"), struct.pack("<h", cy))
+            self.write(self.dgroup, 0x0044, b"\0\0")
+            self.write(self.dgroup, 0x036e, b"\1\0")
+            self.callback((0x1048, 0x21b0), [(w(0x6894), 2), (w(0x6892), 2)])
+            self.callback((0x1050, 0x035a), [(w(0x5cc0), 2), (w(0x5cbe), 2)])
+            self.queue.clear()
+            self.callback((0x1048, 0x3236), [(cx, 2), (hwnd, 2)])
+            self.write(self.dgroup, 0x0044, b"\1\0")
+            self.write(self.dgroup, 0x036e, b"\0\0")
+            return
+        if word(0x770e) != self.CURSOR_MODE[verb]:  # (not for a room step, handled above)      # the right button steps the cursor mode; one step per turn
             self.note("input", "right click, cursor mode %d" % word(0x770e))
             self.queue.extend([(hwnd, 0x200, 0, lp), (hwnd, 0x204, 2, lp), (hwnd, 0x205, 0, lp)])
             return
@@ -720,6 +762,9 @@ def install(m):
         m.colors[start:start + n] = new
         if pal in m.palettes:
             m.palettes[pal][start:start + n] = new
+            # A room change fades the palette in with this call: the last full palette is the room's picture palette
+            if sum(c != (0, 0, 0) for c in m.palettes[pal]) > 100:
+                m.last_picture_palette = m.palettes[pal][:]
 
     # the colour table of the off-screen bitmap: it does not change what the screen palette shows
     h["WinGSetDIBColorTable_inferred"] = (lambda m, dc, start, n, p: n, ("u", "uuup"))
@@ -838,6 +883,9 @@ def install(m):
         m.colors[start:start + n] = new
         if pal in m.palettes:
             m.palettes[pal][start:start + n] = new
+            # A room change fades the palette in with this call: the last full palette is the room's picture palette
+            if sum(c != (0, 0, 0) for c in m.palettes[pal]) > 100:
+                m.last_picture_palette = m.palettes[pal][:]
 
     @reg("MESSAGEBOX", ("i", "uppu"))
     def msgbox(m, hwnd, text, title, flags):

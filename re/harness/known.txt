@@ -2,5 +2,3 @@
 fromroom P062
 speaker P062
 aaaaaaaaaaa* P062
-mike_x@go:600:200 P019
-facing@go:320:340 P021

@@ -136,7 +136,7 @@ def apply():
         if not r:
             continue
         tag = "ENGINE: %s%s" % (e["verdict"], (" " + e["rows"]) if e["rows"] else "")
-        if tag in r["notes"]:
+        if tag + (": " + e["note"] if e["note"] else "") in r["notes"].split(" | "):
             continue
         status = r["status"]
         if e["verdict"] in ("replaced", "notneeded") and e["verdict"] == "replaced":

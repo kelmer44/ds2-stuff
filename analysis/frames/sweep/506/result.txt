@@ -1,0 +1,5 @@
+checkpoint 0 (start): same
+    listed (P076): 5 px in x 24..39, y 472..479
+checkpoint 1 (room:506:507): DIFFERS
+    233387 px in x 0..639, y 0..479
+RESULT: 1 of 2 checkpoints differ

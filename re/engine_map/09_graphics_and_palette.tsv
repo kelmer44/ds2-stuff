@@ -3,18 +3,18 @@
 1080:00a0	notneeded	palette.cpp		No direct caller in the executable and the engine converts no 6-bit palettes (DS2 Windows bitmaps carry 8-bit palettes); leftover from the DOS version (checked 15 Dec 2026 by reading, indirect calls not excluded)
 1080:00ee	notneeded	graphics.cpp::Graphics::setPalette		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1080:01de	missing		P025	Palette cycling
-1080:02f0	missing		P023	Fade to black
-1080:038a	missing		P024	Dim and undim for pause
-1080:041a	missing		P024	Dim and undim for pause
+1080:02f0	matches	graphics.cpp::Graphics::fadeOut	P023	Fade to black where the original fades (P023)
+1080:038a	matches	graphics.cpp::Graphics::showPause	P024	Dim the palette for the pause (P024)
+1080:041a	matches	graphics.cpp::Graphics::hidePause	P024	Restore after the pause (P024)
 1080:049a	differs	palette.cpp::Palette::makeSystemCompatible	P027	Entries 0 and 255 forced to black and white, 1..254 animatable, optional lightening
 1080:0650	notneeded	graphics.cpp::Graphics::setPalette		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1080:06f8	notneeded			Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1080:071a	notneeded	palette.cpp::Palette::loadFromPALRGBA		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'matches'.
 1080:07a0	replaced			Free memory / image record
 1080:0800	notneeded	sprite.cpp::Sprite::loadFromBDP		Checked 15 Dec 2026 with tools/ne_xrefs.py (every relocation of the executable, far calls and pointers, searched): no reference to the .BMM loader exists, the executable's own file index has no .BMM entry (9291 entries: BMP, WAV, TXT, DAT, IDX, PAL), and no .BMM file is in the game folder. The 'load_mask' name seen in the room loader is the label of its picture-load error. Dead code from an earlier version
-1080:0890	differs	sprite.cpp::Sprite::loadFromBMP	P015	Loads a BMP and keeps the placement header words; the engine reads them as clamped feet positions
+1080:0890	matches	sprite.cpp::Sprite::loadFromBMP		BMP placement words as signed offsets (P015)
 1080:09f8	notneeded	sprite.cpp		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
-1080:0ad6	differs	sprite.cpp::Sprite::loadFromBMP	P015	Loads a BMP and keeps the placement header words; the engine reads them as clamped feet positions
+1080:0ad6	matches	sprite.cpp::Sprite::loadFromBMP		BMP placement words as signed offsets (P015)
 1080:0b30	notneeded	sprite.cpp		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
 1080:0be0	replaced	sprite.cpp		Windows bitmap creation and plain blit
 1080:0cc8	replaced	sprite.cpp		Windows bitmap creation and plain blit

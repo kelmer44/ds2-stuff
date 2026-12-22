@@ -103,8 +103,9 @@ def engine_events(session):
 
 def read_known():
     """harness/channels_known.txt, tab separated. `rewrite CHANNEL REGEX REPLACEMENT ROW`: the original's value is rewritten to
-    what the engine should show until ROW is done. `ignore CHANNEL original|engine VALUE ROW`: that item is expected on one side only."""
-    rewrites, ignores = [], []
+    what the engine should show until ROW is done. `ignore CHANNEL original|engine VALUE ROW`: that item is expected on one side only.
+    `normalize CHANNEL REGEX REPLACEMENT`: both sides' values are rewritten before comparing (for what the game picks at random)."""
+    rewrites, ignores, normals = [], [], []
     path = os.path.join(RE, "harness", "channels_known.txt")
     if os.path.exists(path):
         for line in open(path):
@@ -115,7 +116,9 @@ def read_known():
                 rewrites.append((f[1], re.compile(f[2]), f[3].replace("\\n", "\n"), f[4]))
             elif f[0] == "ignore":
                 ignores.append((f[1], f[2], f[3], f[4]))
-    return rewrites, ignores
+            elif f[0] == "normalize":
+                normals.append((f[1], re.compile(f[2]), f[3]))
+    return rewrites, ignores, normals
 
 
 def segments(events):
@@ -132,7 +135,7 @@ def main():
     session = read_session(sys.argv[1])
     cache = sys.argv[sys.argv.index("--orig-cache") + 1] if "--orig-cache" in sys.argv else None
     a, b = segments(original_events(session, cache)), segments(engine_events(session))
-    rewrites, ignores = read_known()
+    rewrites, ignores, normals = read_known()
     differs, listed = 0, {}
     for i in range(max(len(a), len(b))):
         sa = a[i] if i < len(a) else []
@@ -141,6 +144,10 @@ def main():
         for ch in CHANNELS:
             xa = [v for k, v in sa if k == ch]
             xb = [v for k, v in sb if k == ch]
+            for kch, rx, repl in normals:
+                if kch == ch:
+                    xa = [rx.sub(repl, v) for v in xa]
+                    xb = [rx.sub(repl, v) for v in xb]
             for kch, rx, repl, row in rewrites:
                 if kch == ch:
                     new = [rx.sub(repl, v) for v in xa]

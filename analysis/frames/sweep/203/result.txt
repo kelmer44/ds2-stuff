@@ -1,0 +1,6 @@
+checkpoint 0 (start): same
+    listed (P076): 5 px in x 24..39, y 472..479
+checkpoint 1 (room:203:201): same
+    listed (P076): 6 px in x 24..39, y 472..479
+    animated (a different phase, not compared): 2 regions, 979 px
+RESULT: 0 of 2 checkpoints differ

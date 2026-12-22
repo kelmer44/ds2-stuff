@@ -10,3 +10,4 @@ analysis/engine-harness/
 
 # Disc images, never committed
 re/reference/isos/
+analysis/orig-cache/

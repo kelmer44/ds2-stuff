@@ -1,0 +1,2 @@
+room 601: checkpoint 1 (room:601:101): same | listed (P042, Mike): 1531 px in x 432..471, y 144..287 | listed (P042, Mike): 546 px in x 400..423, y 144..255 | animated (a different phase, not compared): 1 regions, 337 px
+room 602: INCOMPLETE: checkpoints wanted 2, original 1, engine 4

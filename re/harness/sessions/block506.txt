@@ -1,0 +1,13 @@
+# Room sweep: the opening talk, then each room entered from a room its entry lines name
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 506 505
+go 290 283
+go 360 330

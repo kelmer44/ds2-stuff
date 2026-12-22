@@ -1,0 +1,12 @@
+room 102: checkpoint 1 (room:102:101): same | listed (P042, Mike): 1752 px in x 64..111, y 136..303 | listed (P042?): 227 px in x 400..463, y 152..191 | listed (P042?): 50 px in x 272..287, y 152..167 | listed (P042?): 19 px in x 416..447, y 200..207
+room 104: checkpoint 1 (room:104:105): DIFFERS | 1033 px in x 88..143, y 168..335 | listed (P076): 6 px in x 24..39, y 472..479
+room 105: checkpoint 1 (room:105:102): same | listed (P042, Mike): 1445 px in x 152..191, y 144..279
+room 201: checkpoint 1 (room:201:108): DIFFERS | 80 px in x 136..151, y 24..39 | 75 px in x 136..151, y 48..63 | listed (P042, Mike): 1414 px in x 280..319, y 240..367 | animated (a different phase, not compared): 1 regions, 336 px
+room 301: checkpoint 1 (room:301:108): same | listed (P042, Mike): 1943 px in x 264..327, y 232..415 | animated (a different phase, not compared): 3 regions, 1484 px
+room 401: checkpoint 1 (room:401:403): same | listed (P042, Mike): 834 px in x 160..191, y 208..319
+room 501: checkpoint 1 (room:501:108): same | listed (P042, Mike): 2596 px in x 32..79, y 192..375
+room 601: checkpoint 1 (room:601:101): DIFFERS | 202882 px in x 0..639, y 0..479 | 4 px in x 632..639, y 288..295 | 3 px in x 624..639, y 272..279 | 3 px in x 608..615, y 264..279 | 2 px in x 632..639, y 232..239
+room 701: checkpoint 1 (room:701:702): DIFFERS | 226513 px in x 0..639, y 0..479
+room 801: INCOMPLETE: checkpoints wanted 2, original 1, engine 4
+room 901: INCOMPLETE: checkpoints wanted 2, original 1, engine 4
+room 1001: INCOMPLETE: checkpoints wanted 2, original 1, engine 4

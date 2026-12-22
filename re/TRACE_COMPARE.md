@@ -89,21 +89,74 @@ cd re
 
 Runs the session in the headless original and in the engine and compares what the player sees and hears, cut into segments at the
 conversation picks: **subtitles** (the strings), **sounds** (WAV files started), **music** (MIDI files started) and **movies** (AVI files).
-Exit 0 if every difference is on the list `harness/channels_known.txt`, whose lines name the worklist row that will remove them.
+Exit 0 if every difference is on the list `harness/channels_known.txt`, whose lines name the worklist row that will remove them (`normalize` lines compare what the game picks at random, such as the ambient sound effect, by group). `headless.py` also keeps the callers of every load (`file_callers`), which is how P072 was traced to the game tick.
 
 How each side is read. *Original*: `headless.py` now records `TextOut` and `DrawText` strings, `WaveMixPlay`, the MCI strings (music is
 `open sequencer!...`, movies `open avivideo!...`) and every name the game's own resource loader (`1088:06b4`) is asked for (a sound is
 opened from memory, so the name is only seen there). *Engine*: the harness driver logs `DRIVER say`, `DRIVER subtitle` and `DRIVER choice`
 lines as each talk line starts, and the run uses `--debugflags=Sound,Music,Movie -d2` for the rest; nothing in the engine is changed.
 
-Result 17 Dec: opening, room101 and kitchen have no unlisted difference. Listed: P071 (subtitle separator, 66 lines, the tool flags
-all of them without the listing), P072 (4 intro sound effects missing), P073 (2 extra music starts in the kitchen).
+Result 17 Dec: opening, room101 and kitchen have no unlisted difference. Listed: P072 (ambient sound effects missing, fixed), P073 (2 extra music starts in the kitchen; fixed 17 Dec: the room's music is picked when the room is entered). P071 (subtitle separator, 66 lines: the tool flagged all of them) was fixed the same day and its line removed from the list.
 
 Limits: the position of text is not compared, and the engine's subtitle text is put together by the driver from the same pieces
 the talk manager uses (speaker, its separator, the line), so a change in how the talk manager joins them would not show, but the
 separator, the speaker and the line text do; sounds and music are compared by name and order inside a segment, not by time; a sound
 the engine fails to find is not listed by the engine (only what it plays); the stand-in is not Windows, so check a difference
 against the disassembly before blaming the engine.
+
+## Walk compare (17 Dec 2026)
+
+`.venv/bin/python tools/walk_compare.py harness/sessions/room101.txt` (from `re/`, harness built; `--orig-cache FILE` keeps the original's run) records every change of the player's
+position, facing and walking picture on both sides and compares the lists state by state: a wrong step length, angle, facing or picture shows at the step where it starts.
+The original is read from `DS:3cae`, `3cb0`, `8e3c` and `156a` at every timer tick; the engine from the harness driver (`DS2_MIKELOG`). Timing is not compared, only the order of the states.
+Result 17 Dec: `room101` 96 states, one listed difference (the room-entry spot after the exit walk, 95 against 100, P019, in `harness/walk_known.txt`). `harness/check.sh` runs it.
+`tools/emu_walkmath.py` checks the step math itself against the original's routines in the emulator.
+
+## Frames compare: what is on the screen (17 Dec 2026)
+
+```
+cd re
+.venv/bin/python tools/frames_compare.py harness/sessions/room101.txt      # also opening, kitchen; about 4 minutes each. `chair` walks Mike next to the chair in room 101: the chair must be drawn over his legs (P046)
+```
+
+Runs the session on both sides and saves the screen at every checkpoint (the opening talk, then after each click), when the picture has stopped changing
+(harness command `still`, and on the original a "busy until 36 ticks without a change" rule; at most 30 seconds, because some rooms animate forever).
+A second picture a moment later on each side tells which parts move. The pictures are compared in colour (the palettes differ in a few entries on purpose, P061);
+a pixel counts when it is more than 24 away in any channel; the differences are grouped into regions and printed with their size and place, and the side-by-side
+picture (original, engine, difference) is saved as `diff_N.png` in the output folder (`analysis/frames/NAME` by default).
+
+Regions are sorted out by the tool: **animated**
+(most of the region moves between the two pictures of a side) is counted but not compared, because the two sides run animations at slightly different speeds;
+`harness/frames_known.txt` lists the rest by box and worklist row (`*` for every checkpoint). Anything else fails the run. `harness/check.sh` runs it.
+
+First results (17 Dec): the sheriff stayed in the doorway after he left in the engine (P077, fixed: a `Sequence=` frame of -1 is a blank picture), Mike's scaled picture
+differed all over (P042, fixed 18 Dec: Mike is now identical, and the tool no longer sets his box aside), five pixels at the bottom left (P076), and some steam and bird pixels in the kitchen (guessed to be
+the same cause as P042, but they stayed after the fix: P083, which turned out to be the room animation model, fixed 18 Dec). The three sessions then have no unlisted difference.
+
+## Animation cycles (18 Dec)
+
+`tools/anim_compare.py` checks what a snapshot cannot: how room animations cycle. It watches screen regions for 40 to 200 seconds on both sides (the engine through the driver's `watch` command, the original in the emulator), gives each distinct picture a letter in order of appearance, and checks that the engine's letters are the original's cycle from some starting point and that a picture stays the same number of steps (against the animation that changes at every step). Animations that wait for random numbers (a sprite's window) are only compared in order. Regions now: in the kitchen the steam over the pot, Mom's arm and the bird; in room 201 the traffic light and the blinking sign. `check.sh` runs it (about 3 minutes). `frames_known.txt` lists these regions as phase-only for the snapshot compare, because two sides at different phases of a loop always differ in a snapshot.
+
+`tools/scale_check.py` compares the engine's scaler with the original's directly: 405 plain and 75 mirrored cases, the new size, every pixel and (since 19 Dec) the scaled placement offsets for four sets of placement words; `check.sh` runs it. A mirrored picture that differs only in its last column is a known quirk of the original's mirror mode (P042) and is counted apart.
+
+Limits: the engine's cursor is not in its frame and the original has none; subtitles and the conversation box are only in the engine's frame, so checkpoints are
+compared while no talk is going on; the animated-region rule can hide a real difference inside an animated area; only the rooms of the three sessions have been compared so
+far (a sweep over all rooms is the next step of P069).
+
+## Load every room (engine only, 18 Dec)
+
+`tools/rooms_load.py [ROOM ...]` enters all 80 rooms in the engine alone (no original, about 20 seconds) and fails on any engine warning not listed in
+`harness/rooms_known.txt`, and on any room the engine did not really reach (it asks the engine for its room name after each change). It would have found the rooms that
+did not load (P078) on its own. `check.sh` runs it first. The driver's `room N F` command ends any conversation, speech and script first, because the engine only changes
+room when nothing runs, and waits until the room is really entered. Known problems it reports now are listed in `rooms_known.txt` with their worklist rows (none at the moment: P081 and P082 are fixed).
+Limit: a room is entered by a direct jump, so rooms whose entry depends on how the player arrived can still differ; the log shows warnings, not wrong pictures.
+
+## Cursor check (17 Dec 2026)
+
+`.venv/bin/python tools/cursor_check.py` (from `re/`, harness built) decodes the 37 cursors in `DARK0001.EXE` itself and compares which pixels are
+transparent with what the engine hands to the backend (harness command `cursors`; the harness driver reports `kFeatureCursorMask` like the SDL and
+OpenGL backends, which is what exposed the bug). With the P074 fix 0 of 37 differ; with the old code 37 of 37 did. It checks the picture, not the
+hotspot or the colours, and not how a backend draws the cursor.
 
 ## Headless original: what works (`re/tools/headless.py`)
 
@@ -267,3 +320,23 @@ Steps 1 to 4 need no engine work and already give the original's real behaviour 
   in the reference runtime.
 - A match covers the sessions that were run, nothing more.
 - Timing rests on the decision D-TIMING (12 steps per second): compare step by step, not by the clock.
+
+## Saved original results in the gate (18 Dec)
+
+The original runs inside a CPU emulator, so every run of it takes minutes, and its results do not change when the engine does. `harness/check.sh` therefore saves them in
+`analysis/orig-cache/` and reads them back on the next run: the state compare (`trace_compare.py --orig-cache FILE`), the walk and channels compares, the frames compare
+(a folder of the original's pictures), the animation cycles (`anim_compare.py --orig-cache BASE`, one file per room) and the scaling check (`scale_check.py --orig-cache FILE`).
+Only the engine side runs again, which is much faster than the first run.
+
+The saved files are named by a hash of the session file and of the tools that run the original for that kind of result (the emulator files `headless.py`, `ne_unicorn.py`, `win16_stubs.py`
+plus the one compare tool that records it, `emu_scale.py` for the scaler), so editing any of those makes a new file by itself and a stale result is never read; editing another compare tool does not. `DS2_FRESH=1 harness/check.sh` runs the original again anyway.
+Old sets stay on disk and can be deleted by hand.
+Result 18 Dec: the first run took 23 minutes, a run with saved results 3 minutes 44 seconds with the same output; the gate's exit status is now 0 when nothing new differs (the three mirrored scaling cases of P042 are listed as known in `scale_check.py`).
+
+`tools/path_check.py` (20 Dec) calls the original's path function (`1040:011a`) directly in the headless original, with room 506 loaded and `SysMapBlock` set to 0 and to 1 through the game's own setter, and compares its corner points with the engine's search (the driver's `path` command): 80 cases, about a minute on the engine side; `check.sh` runs it with the original's results saved.
+
+**20 Dec: room steps and the pointer.** The headless original's `room N F` step no longer sets the emulated pointer to (N, F). That put the pointer below the screen for F above 480 (for example `room 506 505`), which made the game open its inventory bar (an unmodelled dialog) and end the run. Rooms 706 and 506 can be played on after the room step now. A colour difference over the whole picture that disappears when the pictures are compared by palette index (as in rooms 506 and 701) is the headless original's palette handling, not the engine; `frames_compare.py` now does it by itself (20 Dec): when the original's picture uses colours that the engine's palette has differently, the original's pixels are shown with the engine's palette, so a pixel difference still shows, and the palette difference is reported as a line of its own ("palette: N of M colours differ") that fails the checkpoint unless it is listed in `harness/frames_known.txt` with the box `-1 -1 -1 -1` (rooms 506 and 701, P069). A pixel region cannot be hidden by such a line: a test with 1,200 changed pixels in room 506 is still reported.
+
+`tools/var_check.py` (21 Dec) compares the engine's condition and change code with the original's term code (`1060:0652`, `0846`, `092e` in Unicorn, via `emu_variables.py`): 351 cases, through the driver's `vartest` command; `check.sh` runs it with the original's results saved.
+
+`tools/conv_check.py` (21 Dec) plays conversations in the engine on their own (driver command `convtest`, random choice of entries from a seed) and gives the same picks to the original's dialog (`1068:2a72` and `15b8`, as `emu_conv.py` does), then compares the lists of entry texts offered at each step: five conversations, two seeds each, in one engine and one original run so that the second talk of a conversation shows what each side remembers from the first (P058). The original takes a minute or two per run, so its results are saved by `check.sh`.

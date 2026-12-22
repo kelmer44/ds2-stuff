@@ -49,17 +49,18 @@ Engine markers: 🟢 same as the original (how it was checked is in the worklist
 |---|---|---|---|
 | Resource index and glue files | 🟢 | Index, name lookup and unsqueezing match; the engine's unsqueezing code was run against the original routine on all 85 squeezed files and agrees on every byte inside the resources. Loading differs only in timing and in what happens when a resource is missing (the original shows a box and carries on). | P001-P005 |
 | Pictures and palettes | 🟠 | Picture and palette formats match. The two placement numbers of every sprite are read differently (the engine treats them as the feet position, the original as an offset to the top-left). | P015, P027 |
-| Palette effects (fade, pause dim, colour cycling, mirror) | 🟠 | Missing: the engine parses the room entries for cycling and the mirror but never applies them. | P023-P026 |
-| Scene drawing and order | 🟠 | The engine draws with its own dirty-rectangle compositor (on purpose). Sprites are ordered by the feet height in both; but the original has a second list that is always drawn on top (75 sprites use it) and the engine ignores it. Order of equal heights may differ. Read, not run. | P018, P046 |
-| Scaling | 🟠 | Run against the original (342 cases): the original's new size is source times scale over 128 with a 5 by 5 minimum, and it picks source pixels by the source-size to new-size ratio (rows with their own error rule); the engine steps by the inverse of the scale, has no minimum, and matches the original's pixels in 7 of 342 cases. Constants for the player also differ (134 against 128, wider clamp). | P016, P017, P042 |
+| Palette effects (fade, pause dim, colour cycling) | 🟠 | Missing: the engine parses the room entries for cycling but never applies them. | P023-P025 |
+| Mirror (Mike's reflection) | ✅ | Drawn since 18 Dec; the picture in room 601 is the same as the original's. The other five rooms with a mirror are not compared. | P026 |
+| Scene drawing and order | 🟠 | The engine draws with its own dirty-rectangle compositor (on purpose). Sprites are ordered by the feet height in both, and the original's second list, which is always drawn on top (75 sprites use it, for example the chair in room 101), is now done in the engine too (checked on screen in room 101 against the original). Order of equal heights may differ. Other rooms with such sprites are not compared yet. | P018, P046 |
+| Scaling | ✅ | Run against the original: the new size is source times scale over 128 (never below 5 by 5), and each new column and row takes a source column or row by the source-size to new-size ratio (rows with their own error rule, from the bottom up). The engine does the same since 18 Dec: equal to the original in all 405 plain test cases (before: 7), the scaled placement offsets are the same in 480 cases (19 Dec, P017), and Mike is identical on screen in eight rooms and sessions. Open: the original's mirrored rightmost column in some cases. The player's constants are 134 and 10 to 180 (P016). | P016, P017, P042 |
 | Walking and the path finder | 🟡 | The path search is the original's (checked against the original on 10 walks); the walkable threshold variable, step length and facing still differ. | P020-P022 |
 | Game variables and conditions | 🟠 | Confirmed by running the original's own routines (351 cases, `emu_variables.py`): the engine's guessed numbers for `*`, `+`, `@` are wrong, plain names are tested differently, three prefixes are missing, values are 8-bit instead of signed 16-bit, and the ten-term and empty-list rules are absent. The original's rules are now known exactly and are written in the contract model. | P006-P009 |
 | Script and room files | 🟠 | Unknown keys make the engine fail instead of being ignored; one workaround hides the player where the original does not; the default animation frame numbering is off by one. | P010-P014 |
 | Entering rooms and videos | 🟠 | No skip rules for transition and cut-scene videos; the missing-video case is not compared. | P033 |
-| Clicks and verbs | 🟠 | Compared by reading: the rule "first block with a true condition runs" agrees. Missing in the engine: walking to a bare spot on a click, putting a held item away on a failed click, the object's disabled flag, two room exceptions. How the original walks to an object first is done by scripts in the engine; needs a reference run to compare. | P036, P047, P053-P057 |
+| Clicks and verbs | 🟠 | Compared by reading: the rule "first block with a true condition runs" agrees. Missing in the engine: walking to a bare spot on a click, the object's disabled flag, two room exceptions. How the original walks to an object first is done by scripts in the engine; needs a reference run to compare. | P036, P047, P053-P057 |
 | Conversations | 🟠 | Checked against all 51 conversation files: the engine's simple conditions are enough (all are one variable name, no arithmetic). Differences: a conversation started again keeps its used choices in the original but starts fresh in the engine; one line in CONV0032 is ignored by the original and shown by the engine. | P028-P030, P058 |
-| Speech, effects and music | 🟠 | Music agrees. The speech queue and the effect cache with ambient effects are missing; when a speech line ends the original sets its variable to 2, the engine to 0; subtitles lack the original's one-pixel black shadow (to be added; the engine keeps ScummVM's font). | P031, P032, P048 |
-| Inventory bar | 🟠 | 9 visible items against 10; there is no dimmed backdrop; putting an item away works through each item's own change list, the original resets all "Have" variables. | P037, P038, P036 |
+| Speech, effects and music | 🟠 | Music agrees. The speech queue, its variable (1, 2, 0) and the subtitle hold agree since 22 Dec (line timing 🟡: checked on the opening talk). The random ambient effects in the later rooms and the three-at-a-time limit on effects agree too (22 Dec); subtitles lack the original's one-pixel black shadow (to be added; the engine keeps ScummVM's font). | P031, P032, P048 |
+| Inventory bar | 🟠 | 9 visible items against 10; there is no dimmed backdrop; putting an item away agrees since 22 Dec (checked in the engine only). | P037, P038, P036 |
 | Cursors | 🟠 | `Cursor=` from scripts is not implemented. | P034 |
 | Credits (room 999) | 🟠 | Missing. | P035 |
 | Saves, options, dialogs, keys | ➖ | ScummVM's own saves, options and menus by design; all original keys except F1 are to be added (decided 15 Dec); importing original saves is optional. | P039-P041 |
@@ -201,7 +202,9 @@ repaints only the rectangles that changed.
 2. **Two lists.** The scene keeps two lists of sprites. Before drawing, each list is tidied (empty slots
    dropped) and sorted by the anchor's vertical position, smallest first, so things further up the screen
    (further away) are drawn first and nearer things cover them. The second list is drawn after the first, so it
-   always ends up on top. When two sprites have the same height their order is not guaranteed.
+   always ends up on top. When two sprites have the same height their order is not guaranteed: the sort swaps the
+   first smallest sprite to the front, so equal ones can change places. The engine does the same (🟡 by reading only);
+   a sprite that changes picture keeps its place in the list.
 3. **Changes.** When a sprite appears, disappears or moves, the game adds its old and new rectangles to one "dirty"
    rectangle for the scene (the union of everything that changed).
 4. **Repainting.** For the dirty rectangle the game makes a small temporary picture of exactly that size, paints
@@ -320,7 +323,8 @@ is still to be recovered.
 ## Changing room 🟡
 
 **What it does.** Going through a door runs one fixed sequence.
-1. The game remembers where you came from (the variable `FromRoom`) and the room number to go to.
+1. The game remembers where you came from (the variable `FromRoom`) and the room number to go to. Before leaving, the item held in the cursor is put back, and the sound effects are stopped;
+   a spoken line carries on into the next room. (The engine does the same since 22 Dec.)
 2. It frees the old room, loads the new room's data package and the room and object text files, builds the sprite records and the walk grid.
    **The walk map** is a tiny 64 by 48 picture named in the room file; each pixel is one cell of the grid the character walks on (cells 10 pixels
    wide). The game copies it into a grid with 8 extra columns on each side so a path search can never run off the edge.
@@ -346,6 +350,8 @@ is still to be recovered.
 4. When no choice is left, the node's `fallthrough` says where to go. `goto = exit, Greeting` leaves the conversation and sets the node used next time.
    `destroy` removes an entry for good when a variable condition holds. `assign` changes game variables.
 5. The words are not in the script: each line is a named text resource (and a named speech clip), looked up like any other resource.
+
+**The list of choices (✅ read in the original's window code, 17 Dec; engine done, only checked in the test harness).** The list is a 480 by 50 pixel area in the 70-pixel strip at the bottom of the screen. It is made of *choices*, not text lines: a long choice is word-wrapped to 464 pixels and takes as many lines as it needs. One choice is always selected (the first at the start; after a reply the same position). The mouse selects the choice under it; the arrows move the selection up or down by one choice; a click in the list says that choice. Selecting a choice scrolls the list just enough to show all of it (🟡 assumed from how Windows lists work). A choice is drawn only if at least 8 pixels of it fit above the bottom, so a long last choice shows its first line and a sliver of the next until it is selected. The arrows show when there are more choices above or below. While a choice is spoken the list is empty (the arrows stay as they were) and the next choices appear when the replies are done. Not done yet: the up and down keys.
 
 **How it runs.** The conversation opens as a modal window with a list of choices. The first node picks its start by testing the `goto` conditions in order; conditions are small
 formulas (variables, numbers, `+ - * / & | ^ < = >`) turned into a stack form once and evaluated when needed. The choices shown are the entries that are visible and not hidden.
@@ -407,7 +413,17 @@ including a start on a 239 floor cell that is moved one cell left (the signed-co
 
 **Where a walk ends.** The route runs from the middle of the start cell to the middle of the target cell. A walk started by clicking bare floor stops there. A walk to an object's spot (look, use, go) then steps on to the exact spot of the block, so those walks end on the exact pixel (✅ in both sessions).
 
-**For ScummVM.** Use `cell > SysMapBlock` as the walkable test and re-evaluate it whenever the variable changes (not done yet, P020). The engine's `Pathfinder` keeps the original's 80 by 48 grid and its search.
+**For ScummVM.** Use `cell > SysMapBlock` as the walkable test and re-evaluate it whenever the variable changes (not done yet, P020). The engine's `Pathfinder` keeps the original's 80 by 48 grid and its search. **How Mike walks along the route (✅ read in the game tick and checked step by step against the original, 17 Dec):** each tick Mike takes one step. The step length is his distance from the room's far line times 14 divided by the room's depth, kept between 6 and 14 pixels, so he walks faster near the screen. When he is within one step of the point he is heading for, he takes the next point of the route; otherwise he moves one step along the straight line to it (the angle comes from a small arctangent table, the move from a sine table). His facing is chosen at once from the direction to the point, with no turning animation: sideways when the way is much wider than tall, diagonal in between, up or down otherwise. The walking picture goes 1 to 8 and round; when the route is used up Mike is put exactly on the end of the walk, the standing picture comes back and he takes the facing the action asked for. The ScummVM engine does all of this in `Mike::advanceWalk` (committed).
+
+## How a room's animated pictures move ✅
+
+**What it does (read in the game tick, 18 Dec; the engine does it the same way and its picture cycles were compared with the original's).** A room file lists *sprites*: pictures that animate or appear when a condition holds. Each one has a line of six numbers (flags, a random window low and high, a draw list, a frame count and a hold). Every step of the game (12 a second, in the original and in the engine since 18 Dec) all sprites are looked at once, in the order of the file, with **one random number** for the step:
+1. If the sprite's condition is false it goes back to its first frame (and its hold counter stays).
+2. Otherwise it only acts if the random number is between its window numbers (always, on the first step after entering a room). A narrow window means it acts rarely, like the bird at the kitchen window.
+3. If it is at the start of a frame, it plays its sound effect for that frame.
+4. It shows the picture of the current frame, and counts one step. When the count is more than its hold number it moves to the next frame: a frame stays for the hold number plus one steps.
+5. Past its last frame it starts again if the loop flag (bit 2 of the flags) is set, otherwise it stays on the last frame. Either way the variable changes listed with the sprite (`Change=`) are applied then, which is how an animation ending can start a story event.
+The last frame is the frame count of the line minus one, unless a `LoopPoint=` line says otherwise. A sprite can also make a variable change at a given frame (`ChangeAt=6 HaveCrossBow`: at frame 6), and an entry record can make one at once when the room is entered (`ChangeAt=` there). Not done yet: `Speech=`.
 
 ## The game tick 🟡
 
@@ -419,7 +435,7 @@ calls one big routine that moves the whole game forward one step. Nothing else r
 2. Keep the sound going (the audio helpers are called every step).
 3. While a video plays, only watch it: when Windows says it finished, the game closes the video, sets a flag (room 0x5dd marks a
    special case) and goes on. Nothing else moves during a video.
-4. In rooms above 600, when a timer runs out, it plays a random sound effect named `SEnnn` and picks the next delay 12 to 14 seconds away.
+4. In rooms above 600 (the intro movie room 1501 and the dark-world rooms), while no video plays, when a timer has run out the game plays a random sound effect named `SEnnn` and sets the timer 12 to 14 seconds ahead (the timer starts at zero, so the first one comes at once). Most rooms pick from `SE130` to `SE132`; a few pick from `SE133` to `SE135`, room 809 from `SE136` to `SE138`, and room 1005 plays none. ✅ read in the assembly; the intro's sound effects are exactly this, seen by comparing the original's and the engine's sounds. The engine does the same since 17 Dec (`Events::playAmbientSound`, committed).
 5. **Animated things.** For every sprite of the room (the 0x685-byte nodes): if its condition is true and a random number falls
    inside its `Status=` window (second and third numbers, `0 32767` means always), it shows the current frame, plays the effect or speech sound
    when that frame number is reached, then counts: each frame is held for the sixth `Status=` number of steps, then the frame number goes up.
@@ -442,8 +458,10 @@ calls one big routine that moves the whole game forward one step. Nothing else r
 8. **Room 999** is special: the game loads `DS2RUN.HDR` (a 366 by 2320 picture, read once) and scrolls it up two pixels a step. When it
    has scrolled all the way, the game exits. That is almost certainly the end credits.
 
+**Showing and hiding the player (✅ read, and seen in the opening talk, 17 Dec).** The variable `ShowMike` does not hide the player: when it is 0 the game just stops updating his picture, so the last one stays on screen (that is how Mike stands next to the sheriff while the dialog options are shown). Only `EraseMike`, when non-zero, takes the picture off the screen. The sprite that shows Mike is shared with the room's own animations that follow the player (such as his talking animation), so while one of them draws, it replaces his picture. The engine does this since 17 Dec (`Mike::updateShown`).
+
 **The player and the mirror.** The player is drawn from a set of pictures for each of the 8 facings (0 up, 1 up-right, 2 right, 3 down-right, 4 down, 5 down-left, 6 left, 7 up-left); a facing of 1 to 3 is the left-facing set mirrored. Standing uses the first picture of the facing,
-walking uses 1 to 8. Some rooms have a mirror: a second sprite shows the player's reflection at a position worked out from the player's with a small linear formula given by the room, facing the opposite way, and clipped to the mirror's rectangle.
+walking uses 1 to 8. Some rooms have a mirror: a second sprite shows the player's reflection at a position worked out from the player's with a small linear formula given by the room, facing the opposite way, and clipped to the mirror's rectangle. The engine does this since 18 Dec (✅ room 601): the reflection is redrawn when the player's picture changes and at room entry, so a mirror whose condition turns on while the player stands still shows up only when he moves, as in the original. Its size is not limited the way the player's is.
 A room change, loading a game or the end of a cut-scene wait redraws everything at once. The step length is `|y - far line| * 14 / depth` clamped to 6..14 pixels.
 
 **Checked.** The animation counting, the walk-grid mapping, the trig tables, the facing choice, the step length, the mirror and the credit scroll were read in the code (disassembly, not only the decompiler).
@@ -508,7 +526,13 @@ blacks out the screen, sets the digital-sound buffer size in a small settings fi
 
 **Keyboard.** The game is made for a mouse but every key has a use: the pointer can be driven from the keyboard (arrows, number pad, I/K/J/L, with a step that grows while the key
 is held), Space cycles through the three verbs (cursor modes), M and D switch music and digital sound, P pauses, A shows the about box, F1 opens the help file, and the other
-function keys open the options, save and load windows (not read yet).
+function keys open the options, save and load windows.
+
+Read in the key handler (✅ for these, 18 Dec): Enter is a left click at the pointer (unless a cut-scene wait counter runs); Space steps the cursor mode 0, 1, 2; the pointer keys
+move by a step that starts at 2, grows by 2 per key press up to 10 and starts over when any key is let go; F7 loads (ignored while the room changes); F8 saves only when no video plays,
+`SysCutScene`, `SysCall` and `SysCall2` are 0 and `LastAction` is 4; F9 shows the boss-key picture; F11 steps the game speed through 5, 24, 15; Esc is handled by a dialog not yet read.
+The engine has these as keymap actions since 18 Dec: the pointer keys, Enter, Space, D, M, P, F7 and F8 (🟡: D and M mute through ScummVM's settings without the original's message box;
+Enter does not end a cut-scene wait; two of F8's internal flags are not checked). Since 19 Dec also F2 (ScummVM's options), A (its About window), Esc (asks whether to quit; two questions instead of one with three answers), F9 (the boss-key picture, `BOSSKEY.BMP`, centred on black with the music stopped) and F11 (speed 5, 24, 15; the game starts at 12): 🟡, the windows were not seen. F6 starts a new game (20 Dec; 🟡): after a question it resets Mike and all variables, reloads the variable file and runs the intro movie room and the first room as the title's New button does; checked by replaying the opening talk and getting the same state.
 
 ## The main window 🟡
 
@@ -579,13 +603,15 @@ The load window is the same without editing, and refuses an empty slot. Loading 
 **Speech and subtitles.**
 1. A line of speech is put on a queue of up to 20 entries: the sound name, the subtitle text, where to show it, and which game variable tracks the line.
 2. When nothing is playing the next entry starts: its sound plays on the speech channel, its text is shown, the tracking variable goes to 1, and a deadline for the subtitle is worked out from the sound's size and the player's reading-speed choice.
-3. When the mixer says the sound has finished, the variable goes to 2, the subtitle stays at least a second, and the next entry starts. If the queue runs dry while a script waits for the speech, the main window is told to carry on.
-4. Sound effects skip the queue and use three effect channels in turn. Effects whose names start with `SE` are kept in a cache of up to 20 so they are not read again.
+3. When the mixer says the sound has finished, the variable goes to 2 and the subtitle stays at least a second more. The next entry starts only when the subtitle is gone, whether its time ran out or the player clicked it away. If the queue runs dry while a script waits for the speech, the main window is told to carry on.
+4. A sound effect that a variable follows waits in the queue like a line with no text (so it, too, holds for the reading time). Other sound effects skip the queue and use three effect channels in turn. Effects whose names start with `SE` are kept in a cache of up to 20 so they are not read again.
 5. If digital sound is off, or the dialog option is text only, no sound is loaded and only the text shows.
 
 **Music.** A music name picks a MIDI file in the `sndtrack` folder, in a general-MIDI or an FM version according to the player's choice. The same name twice in a row changes nothing; when the piece ends the game restarts it, so music loops.
 
 **What is not covered.** The mixer's exact settings, the units of the subtitle timing, and the helper that runs at the start of each speech line.
+
+**Room music (✅ read in the room loader and checked against the original, 17 Dec).** A room file has a list of music entries, each with conditions. When a room is loaded the game goes through the list once and plays the first entry whose conditions are true. It does not look again while the player is in the room, so music started by a script later (for example after a talk) stays. Asking for the music that is already playing does nothing (the names are compared without regard to case). The engine does the same since 17 Dec (committed).
 
 ## Stretching and the 32-bit helpers ❓
 

@@ -1,0 +1,2 @@
+room 701: checkpoint 1 (room:701:702): DIFFERS | 226256 px in x 0..639, y 0..479
+room 706: checkpoint 1 (room:706:705): same | animated (a different phase, not compared): 1 regions, 234 px

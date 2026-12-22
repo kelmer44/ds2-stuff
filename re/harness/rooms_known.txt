@@ -1,0 +1,11 @@
+# Engine log lines that rooms_load.py does not count as a problem (regular expressions, matched anywhere in the line).
+# Mike's walk is asked to go somewhere before a room has placed him
+Going to -?\d+\+-?\d+:\d+ \(\d+\)
+Setting position to -?\d+\+-?\d+
+# The test build has no GUI theme files, translations or input hardware
+gui-icons
+theme '
+translations\.dat
+No hardware input
+# Known problems (worklist row in brackets): the check passes on these and fails on anything new
+Ignoring unknown script action "Chnage"

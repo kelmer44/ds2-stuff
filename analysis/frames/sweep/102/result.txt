@@ -1,0 +1,9 @@
+checkpoint 0 (start): same
+    listed (P042): 1836 px in x 352..399, y 136..303
+    listed (P076): 5 px in x 24..39, y 472..479
+checkpoint 1 (room:102:101): same
+    listed (P042, Mike): 1752 px in x 64..111, y 136..303
+    listed (P042?): 227 px in x 400..463, y 152..191
+    listed (P042?): 50 px in x 272..287, y 152..167
+    listed (P042?): 19 px in x 416..447, y 200..207
+RESULT: 0 of 2 checkpoints differ

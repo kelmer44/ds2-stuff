@@ -9,7 +9,7 @@
 1088:04c8	matches	resources.cpp (ResourceMap, IgnoreCase_Hash)		Original upper-cases and pads to 12; engine compares names ignoring case. Same for the 12-character names of the index (checked: all 9291 names are upper case, 12 characters at most). Differs only for requested names longer than 12 characters, which the engine never asks for
 1088:051c	matches	resources.cpp (HashMap lookup)		Hash map instead of binary search over the sorted table; same result for names that exist
 1088:062c	replaced			Win16 selector aliasing; the engine reads the resource out of the in-memory glue stream
-1088:06b4	differs	resources.cpp::Resources::getResource	P001,P002	Two differences: (1) a missing resource shows a message box and returns 0 in the original (silently when the name ends in "wav"), the engine calls error() and quits; (2) the engine tries a plain disk file with the resource name first, the original reads plain files only before the index is loaded. No resource name exists as a plain file in the Spanish copy (checked). Raw glue files are read straight from disk in both
+1088:06b4	differs	resources.cpp::Resources::getResource	P001	Two differences: (1) a missing resource shows a message box and returns 0 in the original (silently when the name ends in "wav"), the engine calls error() and quits; (2) the engine tries a plain disk file with the resource name first, the original reads plain files only before the index is loaded. No resource name exists as a plain file in the Spanish copy (checked). Raw glue files are read straight from disk in both
 1088:0892	replaced			Stream size() of the opened resource
 1088:0966	notneeded			Bookkeeping flag of the original glue table
 1088:0986	notneeded			Bookkeeping flag of the original glue table

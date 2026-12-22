@@ -1,0 +1,1 @@
+room 601: checkpoint 1 (room:601:101): DIFFERS | 202882 px in x 0..639, y 0..479 | 4 px in x 632..639, y 288..295 | 3 px in x 624..639, y 272..279 | 3 px in x 608..615, y 264..279 | 2 px in x 632..639, y 232..239

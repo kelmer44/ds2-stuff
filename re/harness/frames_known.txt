@@ -1,0 +1,10 @@
+# Known differences for tools/frames_compare.py: CHECKPOINT x0 y0 x1 y1 WORKLIST-ROW (a difference region inside the box is expected).
+# The box -1 -1 -1 -1 is for a palette difference (the colours differ while the pixels, compared by palette index, do not); it matches no pixel region.
+* 24 472 39 479 P076
+room:201:108 128 16 160 72 P083 (traffic light: a different phase; the cycle is checked by anim_compare.py)
+room:201:108 576 224 639 280 P083 (blinking sign: a different phase; the cycle is checked by anim_compare.py)
+* 400 152 463 207 P083 (steam over the pot: a different phase; the cycle is checked by anim_compare.py)
+* 272 152 287 167 P083 (the bird at the window: a different phase; the cycle is checked by anim_compare.py)
+# The headless original does not model every palette effect: its colours are wrong over a whole picture while the pixels (palette indices) are the same
+room:506:507 -1 -1 -1 -1 P069 (palette: the colours differ, the pixels do not)
+room:701:702 -1 -1 -1 -1 P069 (palette: the colours differ, the pixels do not)

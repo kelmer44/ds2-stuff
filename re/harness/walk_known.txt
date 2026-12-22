@@ -1,0 +1,1 @@
+# Known differences for tools/walk_compare.py: original state, engine state, worklist row (x,y,facing,walking picture)

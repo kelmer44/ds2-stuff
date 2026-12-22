@@ -74,7 +74,7 @@ and what to do next. Keep it current: change the "Status" and "Next steps" secti
 - Before you stop: update **Status** and **Next steps** below.
 
 ## Status (15 Dec 2026, end of day)
-- **Comparison complete** (by reading, plus tests/scans named in each row): all 264 non-runtime functions have a verdict: matches 29, differs 76, missing 23, replaced 81, notneeded 55, **unknown 0** (16 Dec). Dead code was proven with `tools/ne_xrefs.py` (searches every relocation of the executable for references to an address).
+- **Comparison complete** (by reading, plus tests/scans named in each row): all 264 non-runtime functions have a verdict: matches 73, differs 41, missing 9, replaced 81, notneeded 60 (22 Dec), **unknown 0** (16 Dec). Dead code was proven with `tools/ne_xrefs.py` (searches every relocation of the executable for references to an address).
 - `PORT_WORKLIST.md`: 62 rows (P001-P060, D-TIMING, D-FONT) with a size table at the top (S/M/L estimates). Reviewed and cleaned 15 Dec: P014 merged into P046, P036/P031/P028 split into smaller rows (P050-P058), every differs/missing function points to a row (checked by script). Gabriel asked for the full comparison and worklist before more engine work: **do not implement further rows until he says so.**
 - Engine reference fixes already in the `scummvm-darkseed2` branch, committed (P044 `parsePackedIntLine` one-based only for `Sequence=`; P045 `parseArea` accepts commas). They build; not run in the game.
 - Tests that run the original: `emu_glue.py`, `emu_gfile.py`, `emu_engine_glue.py`, `emu_variables.py`, `emu_numlist.py` (P044). Data scans (room/object text is in `gl00_scr.000`, stored raw; conversation `.TXT` files in glue 88): `tokenizer_chars.py`, `conv_levels.py`, `conv_order.py`, `text_lines.py`, `numlist_lines.py`. Beware: some glue files are raw, check `emu_glue.engine_is_compressed` before decompressing.
@@ -154,3 +154,7 @@ of this conversation is running. Nothing asked of Gabriel is pending.
 5. Process log in plain words if Gabriel wants one.
 
 **17 Dec: checks that do not rely on watching the game.** `harness/check.sh` runs every session through the state compare (`tools/trace_compare.py`) and the channels compare (`tools/channels.py`: subtitles, sounds, music, movies; known differences in `harness/channels_known.txt`). Screen recording on both sides: `tools/film_orig.py`, `DS2_FILM=dir` in the harness, `tools/film_sheet.py` (by eye so far, P069). Run `check.sh` before every commit. See `TRACE_COMPARE.md`.
+
+**17 Dec: frames compare.** `tools/frames_compare.py SESSION` compares the screen of both sides at every checkpoint (settled picture, animated parts and Mike's scaling sorted out; `harness/frames_known.txt`); `harness/check.sh` now runs it too. Next step of P069: a sweep over many rooms (enter each room on both sides, compare the settled first picture). See `TRACE_COMPARE.md`.
+
+**18 Dec: the gate saves the original's results.** `harness/check.sh` keeps them in `analysis/orig-cache/` (named by a hash of the session and of the tools that produce them) and reads them on the next run: about 4 minutes instead of 23. `DS2_FRESH=1` runs the original again. Details in `re/TRACE_COMPARE.md`, "Saved original results in the gate".
