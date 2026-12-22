@@ -49,7 +49,7 @@ Engine markers: 🟢 same as the original (how it was checked is in the worklist
 |---|---|---|---|
 | Resource index and glue files | 🟢 | Index, name lookup and unsqueezing match; the engine's unsqueezing code was run against the original routine on all 85 squeezed files and agrees on every byte inside the resources. Loading differs only in timing and in what happens when a resource is missing (the original shows a box and carries on). | P001-P005 |
 | Pictures and palettes | 🟠 | Picture and palette formats match. The two placement numbers of every sprite are read differently (the engine treats them as the feet position, the original as an offset to the top-left). | P015, P027 |
-| Palette effects (fade, pause dim, colour cycling) | 🟠 | Missing: the engine parses the room entries for cycling but never applies them. | P023-P025 |
+| Palette effects (fade, pause dim, colour cycling) | 🟠 | Colour cycling is in since 22 Dec (one room uses it). Fades and the pause dimming still differ. | P023, P024 |
 | Mirror (Mike's reflection) | ✅ | Drawn since 18 Dec; the picture in room 601 is the same as the original's. The other five rooms with a mirror are not compared. | P026 |
 | Scene drawing and order | 🟠 | The engine draws with its own dirty-rectangle compositor (on purpose). Sprites are ordered by the feet height in both, and the original's second list, which is always drawn on top (75 sprites use it, for example the chair in room 101), is now done in the engine too (checked on screen in room 101 against the original). Order of equal heights may differ. Other rooms with such sprites are not compared yet. | P018, P046 |
 | Scaling | ✅ | Run against the original: the new size is source times scale over 128 (never below 5 by 5), and each new column and row takes a source column or row by the source-size to new-size ratio (rows with their own error rule, from the bottom up). The engine does the same since 18 Dec: equal to the original in all 405 plain test cases (before: 7), the scaled placement offsets are the same in 480 cases (19 Dec, P017), and Mike is identical on screen in eight rooms and sessions. Open: the original's mirrored rightmost column in some cases. The player's constants are 134 and 10 to 180 (P016). | P016, P017, P042 |
@@ -57,7 +57,7 @@ Engine markers: 🟢 same as the original (how it was checked is in the worklist
 | Game variables and conditions | 🟠 | Confirmed by running the original's own routines (351 cases, `emu_variables.py`): the engine's guessed numbers for `*`, `+`, `@` are wrong, plain names are tested differently, three prefixes are missing, values are 8-bit instead of signed 16-bit, and the ten-term and empty-list rules are absent. The original's rules are now known exactly and are written in the contract model. | P006-P009 |
 | Script and room files | 🟠 | Unknown keys make the engine fail instead of being ignored; one workaround hides the player where the original does not; the default animation frame numbering is off by one. | P010-P014 |
 | Entering rooms and videos | 🟠 | No skip rules for transition and cut-scene videos; the missing-video case is not compared. | P033 |
-| Clicks and verbs | 🟠 | Compared by reading: the rule "first block with a true condition runs" agrees. Missing in the engine: walking to a bare spot on a click, the object's disabled flag, two room exceptions. How the original walks to an object first is done by scripts in the engine; needs a reference run to compare. | P036, P047, P053-P057 |
+| Clicks and verbs | 🟡 | The click rules agree since 22 Dec: the first true block, the next object when none is, the two rooms that use the use list, walking to the spot first and the cursor a block hands over. Partly checked against the original. The hover cursor and the cursors over the inventory bar agree too. | |
 | Conversations | 🟠 | Checked against all 51 conversation files: the engine's simple conditions are enough (all are one variable name, no arithmetic). Differences: a conversation started again keeps its used choices in the original but starts fresh in the engine; one line in CONV0032 is ignored by the original and shown by the engine. | P028-P030, P058 |
 | Speech, effects and music | 🟠 | Music agrees. The speech queue, its variable (1, 2, 0) and the subtitle hold agree since 22 Dec (line timing 🟡: checked on the opening talk). The random ambient effects in the later rooms and the three-at-a-time limit on effects agree too (22 Dec); subtitles lack the original's one-pixel black shadow (to be added; the engine keeps ScummVM's font). | P031, P032, P048 |
 | Inventory bar | 🟠 | 9 visible items against 10; there is no dimmed backdrop; putting an item away agrees since 22 Dec (checked in the engine only). | P037, P038, P036 |
@@ -183,7 +183,7 @@ drawing routines are read in full. 🟡 because the code that decides *which* ob
 and moves them (the rest of segment `1078`) is only partly read, the last two placement numbers have no known
 use, and the picture from `DS2RUN.HDR` and the `.BMM` files are not understood.
 
-**In the engine (16 Dec).** The engine now works the same way: a 256-colour screen, each picture copied as colour numbers, the shared colours laid over each room picture's own, and a small table that says which colour is the darker version of each colour, used behind the conversation and inventory boxes. In three test sessions the room backgrounds came out identical to the original's, pixel for pixel. Fades, pause dimming and colour cycling are not there yet.
+**In the engine (16 Dec).** The engine now works the same way: a 256-colour screen, each picture copied as colour numbers, the shared colours laid over each room picture's own, and a small table that says which colour is the darker version of each colour, used behind the conversation and inventory boxes. In three test sessions the room backgrounds came out identical to the original's, pixel for pixel. Fades and pause dimming are not there yet; colour cycling is (22 Dec).
 
 **For the ScummVM engine.** ScummVM draws straight into an 8-bit or true-colour surface, so none of the Windows
 palette or bitmap handling is needed. What must be reproduced is how the four numbers place a sprite, the
@@ -379,9 +379,12 @@ and runs what the object's file says for that verb.
 
 **How it works.**
 1. The game goes through the room's objects in order. An object counts when the pointer is inside its hot-spot rectangle and it is not switched off. Each
-   object has three lists of action blocks (go, use, look); the verb chooses the list. In the first block whose condition is true the action starts.
+   object has three lists of action blocks (go, use, look); the verb chooses the list. In the first block whose condition is true the action starts. If no
+   block is true, the next object under the pointer gets the click. In two rooms (314 and 811) a go click on an object without a go list uses its use list.
 2. **Walk to the spot first.** A block names a place and a facing (`XYRoom=`). If the player is not within 10 pixels of that place and facing that way, the
-   game starts the walk and remembers the block. When the player arrives, the window procedure runs the block again and it now goes ahead.
+   game starts the walk and remembers the block. When the player arrives, the window procedure runs the block again and it now goes ahead. A new click
+   replaces the remembered block. If the player is hidden and not at the place, the block does nothing. A block that names a room leaves for it after its
+   variable changes (not for "look").
 3. **The action itself.** Start the music, start the conversation, change the cursor, play the video if there is one (skipped under some options), show the picture
    if there is one, play the effect and the speech sound (with the subtitle text when there is text), and change the variables. If the block
    has a "wait until" part, it is kept as the next step.
@@ -514,7 +517,9 @@ and set the "using nothing" variable. Opening the bar loads the frame and arrow 
 
 **Using the bar.** The bar is a small window of its own. Pressing an arrow lights it, releasing it moves the row by one item. Releasing on an item runs
 that item's actions for the current verb (the right mouse button or Space cycles the three verbs): the first action whose conditions hold is carried out, and when nothing fits
-the held item goes back. The bar also takes the keyboard pointer keys, and Enter acts as a click. Closing it frees everything it loaded.
+the held item goes back. The bar shows ten items under its frame; the strips at both ends scroll, and an arrow appears there only when there is
+more to see. Over the arrows at the ends the pointer is the plain arrow; over the items it is the arrow for go, the hand for use when nothing
+is held (the item's cursor when something is), and the look cursor, lit over an item. The bar also takes the keyboard pointer keys, and Enter acts as a click. Closing it frees everything it loaded.
 
 **What is not covered.** Which of the item's two action lists is "look" and which is "use", and how the main window opens the bar.
 
@@ -625,7 +630,8 @@ The 32-bit segments also contain the pixel copy routines used by the compositor 
 ## Palette effects and the scene lists 🟡
 
 **Palette effects.** The game never repaints to fade: it changes the palette. A fade to black lowers every colour by one step 256 times; the pause screen halves all colours and keeps the real palette
-so that resuming puts it back; and colour cycling rotates ranges of the palette when a room says so (water, lights). Colours 0 and 255 are kept as they are.
+so that resuming puts it back; and colour cycling rotates ranges of the palette when a room says so. Colours 0 and 255 are kept as they are.
+Only one room cycles colours: two ranges of three, once per game step, while a door condition holds.
 
 **Scene lists.** The scene has two lists of up to 100 sprites (drawn in depth order, the second list on top), a clip rectangle and a "dirty" rectangle. Entering a room empties the lists and sets the clip rectangle,
 and each sprite is reset with its backdrop picture and offset. Pictures are turned into Windows bitmaps with `CreateDIBitmap`; a few helpers do this and report errors by name.

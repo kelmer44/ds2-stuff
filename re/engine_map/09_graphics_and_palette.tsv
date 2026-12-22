@@ -2,7 +2,7 @@
 # addr	verdict	engine	rows	note
 1080:00a0	notneeded	palette.cpp		No direct caller in the executable and the engine converts no 6-bit palettes (DS2 Windows bitmaps carry 8-bit palettes); leftover from the DOS version (checked 15 Dec 2026 by reading, indirect calls not excluded)
 1080:00ee	notneeded	graphics.cpp::Graphics::setPalette		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'replaced'.
-1080:01de	missing		P025	Palette cycling
+1080:01de	matches	graphics.cpp::Graphics::rotatePalette	P025	Palette cycling once per step (P025)
 1080:02f0	matches	graphics.cpp::Graphics::fadeOut	P023	Fade to black where the original fades (P023)
 1080:038a	matches	graphics.cpp::Graphics::showPause	P024	Dim the palette for the pause (P024)
 1080:041a	matches	graphics.cpp::Graphics::hidePause	P024	Restore after the pause (P024)

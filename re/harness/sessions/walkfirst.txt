@@ -1,0 +1,14 @@
+# Walk first: an action from another spot, the same one again from the spot, and a map exit (spot 0,0 with Mike hidden)
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+look 70 170
+look 70 170
+room 108 106
+go 100 350

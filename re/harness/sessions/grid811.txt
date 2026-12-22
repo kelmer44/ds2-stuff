@@ -1,0 +1,14 @@
+# Room 811: a catch-all object covers the screen, the grid cells below it must still get the click
+# (the start checkpoint and one sound differ: the session changes room right after the opening talk, without waiting)
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 811 807
+look 500 130
+go 500 130

@@ -10,12 +10,12 @@
 1000:1b0e	replaced			Command line options: ScummVM launcher
 1000:1c36	differs	sound.cpp, music.cpp (mute through ScummVM options)	P041	M and D keys toggle sound/music in the original; ScummVM volume options instead
 1000:1d1a	differs	sound.cpp, music.cpp (mute through ScummVM options)	P041	M and D keys toggle sound/music in the original; ScummVM volume options instead
-1008:0000	differs	inventorybox.cpp::InventoryBox::doAction/undoAction	P056	Compared by reading on 15 Dec 2026 (not run). Original picks one of three cursors (normal, 'using something' or 'using nothing' depending on the variable UsingNothing) while over the inventory arrows; the engine has InventoryBox::hasAction/doAction and a single active/inactive flag per cursor (Events::setCursor). Arrow cursor choice not modelled the same way
-1008:004c	differs	inventorybox.cpp::InventoryBox::doAction/undoAction	P056	Compared by reading on 15 Dec 2026 (not run). Same cursor table as 1008:0000 with the item under the pointer ((x - 80) / 50, scroll position): engine's getItemNumber uses the box's own item width; the cursor choice goes through hasAction (item has a current look or use for the cursor mode), a different rule
+1008:0000	matches	events.cpp::Events::setInventoryCursor	P056	Pointer picture on the bar after a click: arrow, use (hand when nothing is held, else the held item) or look (P056)
+1008:004c	matches	events.cpp::Events::setInventoryCursor	P056	Pointer picture while moving over the items; look lights up over an item (P056); checked in the engine, the bar is not run by the headless original
 1008:00b6	replaced	inventorybox.cpp::InventoryBox::doAction/undoAction		Restores the saved cursor with SetCursor; the engine sets cursors through CursorMan/Events::setCursor
-1008:00d6	differs	inventorybox.cpp::InventoryBox::build/redraw	P037	Bar layout: 10 items 50 apart from x = 70, arrow ends 80 wide; engine shows 9 items
-1008:01b8	differs	inventorybox.cpp::InventoryBox::build/redraw	P037	Bar layout: 10 items 50 apart from x = 70, arrow ends 80 wide; engine shows 9 items
-1008:02a2	differs	inventorybox.cpp::InventoryBox::build/redraw	P037	Bar layout: 10 items 50 apart from x = 70, arrow ends 80 wide; engine shows 9 items
+1008:00d6	differs	inventorybox.cpp::InventoryBox::draw	P037	Bar: 10 items 50 apart from x = 70 under the frame, end strips of 80 scroll, arrows drawn only when scrolling is possible (P037); the pressed arrow picture is not shown
+1008:01b8	differs	inventorybox.cpp::InventoryBox::draw	P037	Bar: 10 items 50 apart from x = 70 under the frame, end strips of 80 scroll, arrows drawn only when scrolling is possible (P037); the pressed arrow picture is not shown
+1008:02a2	matches	inventorybox.cpp::InventoryBox::draw	P037	Bar: 10 items 50 apart from x = 70 under the frame, end strips of 80 scroll, arrows drawn only when scrolling is possible (P037); the pressed arrow picture is not shown
 1008:0428	replaced	inventorybox.cpp		Windows dialog procedure of the bar; the engine draws the bar itself
 1008:0a58	replaced			Frees images; engine owns Sprites
 1008:0af6	differs	inventorybox.cpp::InventoryBox::build/redraw	P037	Bar layout: 10 items 50 apart from x = 70, arrow ends 80 wide; engine shows 9 items

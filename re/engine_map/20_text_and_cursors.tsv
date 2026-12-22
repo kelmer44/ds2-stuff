@@ -1,10 +1,10 @@
 # text and cursors (compared 15 Dec 2026 against engines/darkseed2 on darkseed2-work; reading unless the note names a test)
 # addr	verdict	engine	rows	note
 1058:0000	differs	graphics.cpp::Graphics::talk, talk.cpp	D-FONT,P060	Shadow and 1 s minimum hold agree (P048, P052); ScummVM font instead of System; audio-only setting is P060
-1058:01e0	differs	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036	Compared by reading on 15 Dec 2026 (not run). Original action runner walks Mike to the record's spot first (within 10 pixels and facing, otherwise a walk and a later retry from the window procedure), then plays music, conversation, video, sounds, changes. In the engine the object scripts are interpreted as scripts, whose go command walks Mike (Mike::go) and the interpreter waits for Mike; a separate pending-continuation (DS:008c) does not exist, LastAction==1 re-queues the use scripts. The two models need a reference run of a few real clicks to compare; video skip rule ('T' names when the skip option is set, room 0x5dd flag) is not in the engine
-1058:0922	differs	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036,P057	Item put-away and disabled word agree (P053, P054); walking first and the two rooms using the use list do not
+1058:01e0	differs	events.cpp::Events::mouseClickedLeft/setUseCursor, inter.cpp::ScriptInterpreter::walkTo/oCursor	P036	Walk to the spot first, a new action replaces the walk, hidden player, room change last and Cursor= agree (P036, P034, 22 Dec); a part that is waiting is not replaced by a new action, and the engine runs the lines in file order
+1058:0922	matches	events.cpp::Events::clickObjects/doObjectVerb	P057	Hit test, next object when nothing is true, go without a go list uses the use list in rooms 314 and 811, item put-away (P053, P054, P057); harness/sessions/grid811.txt
 1058:0abc	matches	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036	Compared by reading on 15 Dec 2026 (not run). Look click: cursorModeToObjectVerb(look) then doObjectVerb
 1058:0ae2	matches	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036	Compared by reading on 15 Dec 2026 (not run). Use click: same, use verb
-1058:0b08	differs	events.cpp::Events::mouseClickedLeft/doObjectVerb	P034,P036	Go click on bare floor agrees (P047); Cursor= and walk-first are not done
+1058:0b08	matches	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036,P047	Go click: object action, else walk to the spot (P047, P036)
 1058:0be2	differs	events.cpp::Events::roomGo	P033	Items put back, SysReadyExit and no video agree (P051); the engine also waits for SysCall 0, no wait cursor
 1058:0ca4	differs	movie.cpp::Movie::play	P033	Builds the video player command with placement (320 by 240 top-left, centred, doubled)

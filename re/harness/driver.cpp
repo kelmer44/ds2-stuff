@@ -262,9 +262,9 @@ struct Script {
 		int32 x = 0, y = 0;
 		vm._mike->getPosition(x, y);
 		fprintf(out, "{\"label\": \"%s\", \"clock\": %u, \"room\": \"%s\", \"mike_x\": %d, \"mike_y\": %d, "
-		        "\"facing\": %d, \"cursor\": %d, \"mike_scale\": %d, \"scale_factors\": [%d, %d, %d], \"steps_per_second\": %d, \"values\": {", label, clock,
+		        "\"facing\": %d, \"cursor\": %d, \"cursor_active\": %d, \"cursor_name\": \"%s\", \"mike_scale\": %d, \"scale_factors\": [%d, %d, %d], \"steps_per_second\": %d, \"values\": {", label, clock,
 		        escape(vm._graphics->getRoom().getName()).c_str(), (int)x, (int)y, (int)vm._mike->getDirection(),
-		        (int)vm._events->_cursorMode, (int)vm._mike->_scale, vm._mike->_scaleFactors[0], vm._mike->_scaleFactors[1],
+		        (int)vm._events->_cursorMode, (int)vm._events->_cursorActive, vm._cursors->_currentCursor.c_str(), (int)vm._mike->_scale, vm._mike->_scaleFactors[0], vm._mike->_scaleFactors[1],
 		        vm._mike->_scaleFactors[2], (int)vm._events->_stepsPerSecond);
 		bool first = true;
 		const DarkSeed2::Variables::VarMap *maps[2] = { &vm._variables->_variables, &vm._variables->_localVariables };
