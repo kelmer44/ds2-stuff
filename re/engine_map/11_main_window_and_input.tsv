@@ -2,23 +2,23 @@
 # addr	verdict	engine	rows	note
 1000:0000	replaced			C runtime / Common::Rect and string helpers
 1000:0034	replaced	events.cpp::Events::run/handleInput	P041	Windows message loop, timer and the popup button strip are replaced by ScummVM events and its menu; behaviour of single keys is P041
-1000:0236	replaced	events.cpp::Events::run/handleInput	P041	Windows message loop, timer and the popup button strip are replaced by ScummVM events and its menu; behaviour of single keys is P041
+1000:0236	replaced	events.cpp::Events::run/handleInput	P041,P047,P088,P089,P091,P092,P093,P063	Windows message loop, timer and the popup button strip are replaced by ScummVM events and its menu; behaviour of single keys is P041. Mouse rules for subtitles and videos follow the original (P088), and the pointer is hidden while a subtitle is up (P089, 22 Dec). Room clicks are ignored while busy (P047) and while SysCall2 is set or a repeated click is due, and the bar opens only when nothing is going on (P091, 22 Dec). The bar opens and closes at the original's heights and takes all clicks while up (P092, 22 Dec); the game stands still under it (P093, 22 Dec) Room clicks are dropped and a spoken line's end clears SysCutScene, as there (P063, 22 Dec).
 1000:1016	replaced	events.cpp::Events::run/handleInput	P041	Windows message loop, timer and the popup button strip are replaced by ScummVM events and its menu; behaviour of single keys is P041
-1000:12be	differs	events.cpp::Events::handleInput	P041	Keys are keymap actions since 18-19 Dec; Enter does not end a cut-scene wait and two F8 flags are not checked
+1000:12be	differs	events.cpp::Events::handleInput	P041	Keys are keymap actions (18-22 Dec). No F1 (chosen), ScummVM dialogs (chosen)
 1000:19f2	notneeded		P049	Compared by reading on 15 Dec 2026 (not run). Show one picture centred on a black screen: called from the key handler 1000:12be; whether it is a boss-key screen is not confirmed (a BOSSKEY.BMP exists in the game folder); no engine equivalent. Decide with the keys (P041)
 1000:1a98	replaced			C runtime / Common::Rect and string helpers
 1000:1b0e	replaced			Command line options: ScummVM launcher
-1000:1c36	differs	sound.cpp, music.cpp (mute through ScummVM options)	P041	M and D keys toggle sound/music in the original; ScummVM volume options instead
-1000:1d1a	differs	sound.cpp, music.cpp (mute through ScummVM options)	P041	M and D keys toggle sound/music in the original; ScummVM volume options instead
+1000:1c36	differs	sound.cpp, music.cpp (mute through ScummVM options)	P041,P067	M and D keys toggle sound/music in the original; ScummVM volume options instead. Muted speech shows subtitles since 22 Dec (P060); the original also leaves them on after sound returns, the engine does not (undecided). 22 Dec (P067): the key shows the message, in Spanish, English, French or Italian (P090)
+1000:1d1a	differs	sound.cpp, music.cpp (mute through ScummVM options)	P041,P067	M and D keys toggle sound/music: ScummVM mute settings instead of the MIDI and wave calls; the message box is shown with the same words (22 Dec, P067; French and Italian P090)
 1008:0000	matches	events.cpp::Events::setInventoryCursor	P056	Pointer picture on the bar after a click: arrow, use (hand when nothing is held, else the held item) or look (P056)
 1008:004c	matches	events.cpp::Events::setInventoryCursor	P056	Pointer picture while moving over the items; look lights up over an item (P056); checked in the engine, the bar is not run by the headless original
 1008:00b6	replaced	inventorybox.cpp::InventoryBox::doAction/undoAction		Restores the saved cursor with SetCursor; the engine sets cursors through CursorMan/Events::setCursor
 1008:00d6	differs	inventorybox.cpp::InventoryBox::draw	P037	Bar: 10 items 50 apart from x = 70 under the frame, end strips of 80 scroll, arrows drawn only when scrolling is possible (P037); the pressed arrow picture is not shown
 1008:01b8	differs	inventorybox.cpp::InventoryBox::draw	P037	Bar: 10 items 50 apart from x = 70 under the frame, end strips of 80 scroll, arrows drawn only when scrolling is possible (P037); the pressed arrow picture is not shown
 1008:02a2	matches	inventorybox.cpp::InventoryBox::draw	P037	Bar: 10 items 50 apart from x = 70 under the frame, end strips of 80 scroll, arrows drawn only when scrolling is possible (P037); the pressed arrow picture is not shown
-1008:0428	replaced	inventorybox.cpp		Windows dialog procedure of the bar; the engine draws the bar itself
+1008:0428	replaced	inventorybox.cpp	P088	Windows dialog procedure of the bar; the engine draws the bar itself. Clicks while a line is spoken follow the original (P088, 22 Dec); no room clicks while the bar is up (P092, 22 Dec)
 1008:0a58	replaced			Frees images; engine owns Sprites
-1008:0af6	differs	inventorybox.cpp::InventoryBox::build/redraw	P037	Bar layout: 10 items 50 apart from x = 70, arrow ends 80 wide; engine shows 9 items
+1008:0af6	matches	inventorybox.cpp::InventoryBox::build/redraw	P037,P038,P099	Items the player has, from the last one in the item file to the first; 10 shown from the first item on each opening (P099, 22 Dec: order and scroll compared with the headless original)
 1008:0e16	matches	events.cpp::Events::putItemAway, variables.cpp::Variables::releaseHeldItems		Held items back: Have... 2 to 1, UsingNothing 1 (P053, 22 Dec); by reading
 1008:0ece	notneeded	inventory.cpp::Inventory::updateItems		Dead code: no static reference anywhere (reachability.py, 16 Dec 2026; an address computed at run time would not show). Was 'missing'.
 1008:0f86	matches	palette.cpp, conversationbox.cpp, inventorybox.cpp	P038	Dimming table behind the boxes (P038, P061); the covered area was not compared

@@ -4,6 +4,6 @@
 1018:01fa	replaced		P039	Load and save dialogs: ScummVM save/load
 1018:0278	replaced		P039	Load and save dialogs: ScummVM save/load
 1018:0566	replaced		P039	Load and save dialogs: ScummVM save/load
-1018:05c0	missing		P040	Original save format (XOR key) and loader: only needed to import original saves
-1018:0648	missing		P040	Original save format (XOR key) and loader: only needed to import original saves
+1018:05c0	notneeded		P040	Original save format (XOR key) and loader: original saves are not imported (Gabriel, 22 Dec)
+1018:0648	notneeded		P040	Original save format (XOR key) and loader: original saves are not imported (Gabriel, 22 Dec)
 1018:09ce	replaced	saveload.cpp	P039	Writing original-format saves: ScummVM saves instead

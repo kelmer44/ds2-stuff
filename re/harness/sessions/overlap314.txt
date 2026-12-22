@@ -1,0 +1,14 @@
+# Room 314: go 210 340 is on the shared bottom/top edge of two cells, so the cell above answers
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 314 315
+look 245 330
+go 245 330
+go 210 340

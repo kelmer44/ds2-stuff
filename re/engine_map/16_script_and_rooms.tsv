@@ -3,16 +3,16 @@
 1048:0000	matches	script.cpp::ScriptChunk::parse; datfile.cpp		Unknown keys and lines are warned about and skipped, the OBJ_0307 workaround is gone (P010-P012, 21 Dec)
 1048:03c4	matches	script.cpp::ScriptChunk::parse; datfile.cpp		Unknown keys and lines are warned about and skipped, the OBJ_0307 workaround is gone (P010-P012, 21 Dec)
 1048:042c	matches	script.cpp::ScriptChunk::parse		Unknown keys and lines are warned about and skipped, the OBJ_0307 workaround is gone (P010-P012, 21 Dec)
-1048:093e	matches	objects.cpp::ObjectContainer::parse		Unknown keys and lines are warned about and skipped, the OBJ_0307 workaround is gone (P010-P012, 21 Dec)
+1048:093e	matches	objects.cpp::ObjectContainer::parse	P096,P099	Object list in the reverse of file order: hit tests (P096) and the inventory bar (P099) follow it. Unknown keys and lines are warned about and skipped (P010-P012)
 1048:0b54	matches	script.cpp::ScriptChunk::parse; datfile.cpp		Unknown keys and lines are warned about and skipped, the OBJ_0307 workaround is gone (P010-P012, 21 Dec)
-1048:114a	matches	roomconfig.cpp::RoomConfigSprite::parseLine		Sprite section: sequence, draw list, hold and loop (P013, P044, P046, P083)
+1048:114a	differs	roomconfig.cpp::RoomConfigSprite::parseLine	P095	Sprite section: sequence, draw list, hold and loop (P013, P044, P046, P083), Speech= (P094), LoadCond= and LoopCond= (P095) agree; left: an unknown key with = in a sprite section fails the room in the engine and is ignored by the original (no such line in the data)
 1048:156a	matches	roomconfig.cpp::RoomConfigMirror		Mirror section, drawn since 18 Dec (P026)
 1048:17ea	matches	roomconfig.cpp::RoomConfigPalette	P025	Palette section parsed and applied (P025)
 1048:18fe	matches	roomconfig.cpp::RoomConfigMusic		Nov reading: first entry whose conditions hold plays; checked with music.cpp
 1048:19fc	differs	roomconfig.cpp, script.cpp (XYRoom)	P059	Read 16 Dec (not run). Entry-section XYRoom: x, y, facing (the fourth number overwrites the third) and a flag that places the player at once instead of walking (read in 1048:24ee). The engine always walks (P059)
 1048:1f6e	matches	room.cpp::Room::parse		Compared by reading on 15 Dec 2026 (not run). Room header keys agree (BackDrop, WalkMap with defaults 0 and 10, ScaleFactor, ObjXY, LocalVar, EntryStart, MusicStart/MirrorStart/PaletteStart/SpriteStart via parseConfig, EndID). The engine fails on any unknown key, the original ignores it (not seen in the data). Per-key argument parsing not compared
 1048:21b0	matches	room.cpp::Room::clear		Compared by reading on 15 Dec 2026 (not run). Same as 1028:01ea (room unload frees the room and resets local variables)
-1048:24ee	differs	events.cpp::Events::roomGo/roomEnter	P033	Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing
+1048:24ee	differs	events.cpp::Events::roomGo/roomEnter, movie.cpp::Movie::play	P033	Entry video placement and colours agree (P033); the options that skip transition and cut-scene videos are not offered
 1048:2a50	differs	events.cpp::Events::roomGo/roomEnter	P033	Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing
-1048:2b8e	differs	events.cpp::Events::roomGo/roomEnter	P033	Entry choice, start position and room start agree; skip rules for entry videos are missing
+1048:2b8e	differs	events.cpp::Events::roomGo/roomEnter	P033	Entry choice, start position and room start agree; skip rules for entry videos are missing; sprites are left out by LoadCond= on entering (P095)
 1048:3236	differs	events.cpp::Events::roomGo/roomEnter	P033	Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing

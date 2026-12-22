@@ -1,0 +1,16 @@
+# Overlapping spots: the object listed last in the room file is tried first (magnet, drawing and shopping list on the fridge)
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 102 101
+look 88 195
+look 100 225
+look 115 188
+use 88 195
+look 88 195

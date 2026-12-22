@@ -1,0 +1,15 @@
+# Spot edges: the right and bottom edge belong to a spot (magnet corner, fridge corner), one pixel further does not
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 102 101
+look 96 200
+look 97 195
+look 150 285
+look 151 285

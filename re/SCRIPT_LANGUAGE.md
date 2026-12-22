@@ -98,8 +98,8 @@ All the keys above that also appear in this table keep their code (`COND`, `CHAN
 | `ENDINDEX=` | 9 | 2 | last frame index |
 | `SPRITEIDX=` | 0x12 | 562 | which sprite slot the animation drives |
 | `SEQUENCE=` | 0x11 | 849 | list of frame numbers |
-| `LOADCOND=` | 0x1a | 27 | condition for loading |
-| `LOOPCOND=` | 0x1b | 1 | condition for looping |
+| `LOADCOND=` | 0x1a | 27 | tested once on entering the room; false leaves the sprite out |
+| `LOOPCOND=` | 0x1b | 1 | stored, never read: no effect |
 | `LOOPPOINT=` | 0x1c | 1 | loop point |
 | `POSX=`, `POSY=` | 0x16, 0x17 | 63, 61 | mirror position numbers |
 | `SCALEVAL=` | 0x18 | 26 | scale value |

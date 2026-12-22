@@ -22,6 +22,22 @@ Verified on 15 Dec 2026: DOSBox-X starts with this config and the game was playe
 Not verified by us: screenshot and video capture shortcuts (DOSBox-X has them in its mapper; check the
 Main menu → Capture), or recording of the CPU state.
 
+## Asking Windows how it shows a video (no window on the Mac, no clicks)
+
+Used on 22 Dec 2026 (P101). Media Player uses the same video driver as the game.
+
+1. Copy `local-media/reference/C/WINDOWS`, `C/DARKSEED` (Program Manager stops at a dialog without it) and the
+   `.AVI` files to a scratch folder `X/C`. Never run this on the working copy.
+2. A config with `[sdl] output=surface`, `[dosbox] captures=X/cap`, `machine=svga_s3`, `memsize=16`, and an
+   `[autoexec]` that mounts `X/C` as C, adds `C:\WINDOWS` to `PATH` and runs
+   `DX-CAPTURE /V WIN MPLAYER.EXE /play /close C:\FA315A.AVI`.
+3. `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy /opt/homebrew/bin/dosbox-x -conf c.conf -fastlaunch -nopromptfolder -nomenu -exit -time-limit 60`
+4. The recording is `cap/krnl386_NNN.avi` (ZMBV; `ffmpeg` reads it). The player window opens at the top left;
+   the video's top left corner was at (4, 23).
+
+It shows what the driver does with a file at its own size. It does not show what the game does with
+`put vfw destination` at another size.
+
 ## Running routines of the original (Unicorn)
 
 `re/tools/ne_unicorn.py` loads every segment of `DARK0001.EXE` in protected mode with the same selectors as

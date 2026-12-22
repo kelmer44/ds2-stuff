@@ -1,0 +1,15 @@
+# Room 604 entered from 605: floor clicks into the patch not connected to the main floor, then back. The engine keeps the player off it on purpose (P100), so 2 clicks differ
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 604 605
+go 395 330
+go 200 390
+go 395 280
+go 450 400

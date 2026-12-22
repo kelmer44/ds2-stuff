@@ -1,0 +1,13 @@
+# Bare floor click in room 314, where SysMapBlock closes the whole floor
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 314 315
+go 105 100
+go 300 428

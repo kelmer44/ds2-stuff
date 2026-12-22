@@ -197,7 +197,9 @@ Near-addressed records in the data segment; every picture function takes a near 
 `DS2RUN.HDR` in the game folder is a plain 8-bit BMP of 366 x 2320 pixels (854,840 bytes, palette included).
 `1038:0000` reads its first 0x436 bytes (header and colour table), creates a WinG bitmap of that size, builds
 the palette with `1080:049a`, reads the pixel data straight into the WinG bitmap in 32 KB pieces, and
-`1038:01a4` releases it when the first room is entered. What the picture contains is not known yet.
+`1038:01a4` releases it when the first room is entered. The picture is the end credits. The pixel byte count the loader uses is the header's `biSizeImage`, read after
+`WinGCreateBitmap`; the Spanish file stores 0 there (366 x 2320), the English one 881,664 (381 x 2296). Whether WinG
+fills the field in is unknown.
 `BOSSKEY.BMP` (613 x 399, 8 bit) is the boss-key picture.
 
 ## Image cache node (`1070:0000`) [code]
@@ -242,7 +244,7 @@ Addressed through a far pointer; every function of `1078` takes it first.
 
 | Offset | Size | Field | Evidence |
 |---|---|---|---|
-| +0x12 | u16 | flag; sprites with 0 here ignore the depth threshold when lists are drawn | `06f4` (meaning unknown) |
+| +0x12 | u16 | `Status=` flags bit 1 (value 2) of the object, set when its sprite record is made; when nonzero, a list 0 sprite is drawn only if its anchor y is at least the depth threshold | `06f4`, `1048:2b8e` |
 | +0x14 | u16 | clip rectangle initialised (0 or 1) | `0454` |
 | +0x16, +0x18, +0x1a, +0x1c | i16 | own clip rectangle: left, top, right, bottom, copied once from the scene | `0454` |
 | +0x1e | far ptr | image drawn last time (old image) | `18d8` |
@@ -351,7 +353,7 @@ So the scale rule `(y - top) * K / range` uses `top = ScaleFactor 1` and `range 
 |---|---|
 | +0x00 | animation name (`Anim=`, 13 bytes) |
 | +0x0d | far ptr to the condition list node (from `Cond=`) |
-| +0x11, +0x15 | far ptrs to the nodes of `LoadCond=` and `LoopCond=` |
+| +0x11, +0x15 | far ptrs to the nodes of `LoadCond=` (tested once by `1048:2b8e`) and `LoopCond=` (only freed, never tested) |
 | +0x14 | far ptr to the `Cond2=` list |
 | +0x1b | assignment list (`Change=`) |
 | +0x45 / +0x47 | `Effect=` number / name |

@@ -1,0 +1,13 @@
+# Hall of Mirrors, right door of room 310 into 314
+# The start checkpoint differs (101sheriffout): the session changes room right after the opening talk, without waiting
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 310 303
+go 570 270

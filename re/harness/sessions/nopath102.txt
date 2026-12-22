@@ -1,0 +1,16 @@
+# Bare floor clicks in room 102: above the floor (walks to the nearest floor), below the walk map and in the own cell (no path, stays), then an ordinary walk
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 102 101
+go 330 100
+go 330 470
+go 330 300
+go 334 300
+go 250 296

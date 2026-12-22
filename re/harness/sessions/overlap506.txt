@@ -1,0 +1,16 @@
+# Overlapping spots: picture over desk and markings over bookcase (506), desk over sheriff (402)
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+room 506 505
+look 80 200
+look 300 288
+room 402 401
+look 150 260
+use 150 260

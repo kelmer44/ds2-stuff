@@ -2,8 +2,8 @@
 # addr	verdict	engine	rows	note
 1010:0000	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
 1010:00a6	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
-1010:011e	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
-1010:0230	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
+1010:011e	replaced		P039,P067	New game, quit question and play settings dialog: ScummVM menu, dialogs and options. The questions and the three-answer save prompt follow the original (22 Dec, P067)
+1010:0230	replaced		P039,P067	New game, quit question and play settings dialog: ScummVM menu, dialogs and options. The questions and the three-answer save prompt follow the original (22 Dec, P067)
 1010:0336	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
 1010:0390	replaced		P039	New game, quit question and play settings dialog: ScummVM menu and options
 1010:0794	notneeded			Windows file dialog, About box, test and debug dialogs, small helper

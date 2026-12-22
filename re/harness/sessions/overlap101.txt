@@ -1,0 +1,12 @@
+# Overlapping spots elsewhere: mirror/opened door (101)
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+use 455 200
+look 460 250

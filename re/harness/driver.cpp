@@ -66,6 +66,7 @@ typedef void (*sighandler_t)(int);
 
 #include "common/array.h"
 #include "common/file.h"
+#include "graphics/cursorman.h"
 #include "common/events.h"
 #include "common/hashmap.h"
 #include "common/hash-str.h"
@@ -88,14 +89,36 @@ typedef void (*sighandler_t)(int);
 #include "engines/darkseed2/mike.h"
 #include "engines/darkseed2/movie.h"
 #include "engines/darkseed2/talk.h"
+#include "engines/darkseed2/font.h"
 #include "engines/darkseed2/sound.h"
 #include "engines/darkseed2/conversation.h"
 #include "engines/darkseed2/inter.h"
 #include "engines/darkseed2/conversationbox.h"
 #include "engines/darkseed2/roomconfig.h"
 #include "engines/darkseed2/cursors.h"
+#include "engines/darkseed2/inventorybox.h"
+#include "engines/darkseed2/inventory.h"
 #undef private
 #undef protected
+
+// The null graphics keep nothing of the overlay, where ScummVM's dialogs are drawn. Keep it, for the "overlay" command.
+class OverlayGraphicsManager : public NullGraphicsManager {
+public:
+	std::vector<uint16> pixels;
+
+	void clearOverlay() override { pixels.assign(getOverlayWidth() * getOverlayHeight(), 0); }
+	void grabOverlay(Graphics::Surface &surface) const override {
+		for (int y = 0; y < surface.h && y < getOverlayHeight(); y++)
+			memset(surface.getBasePtr(0, y), 0, surface.pitch);
+	}
+	void copyRectToOverlay(const void *buf, int pitch, int x, int y, int w, int h) override {
+		pixels.resize(getOverlayWidth() * getOverlayHeight());
+		for (int row = 0; row < h; row++)
+			memcpy(&pixels[(y + row) * getOverlayWidth() + x], (const byte *)buf + row * pitch, w * 2);
+	}
+};
+
+static OverlayGraphicsManager *g_overlay = nullptr;
 
 namespace {
 
@@ -262,8 +285,8 @@ struct Script {
 		int32 x = 0, y = 0;
 		vm._mike->getPosition(x, y);
 		fprintf(out, "{\"label\": \"%s\", \"clock\": %u, \"room\": \"%s\", \"mike_x\": %d, \"mike_y\": %d, "
-		        "\"facing\": %d, \"cursor\": %d, \"cursor_active\": %d, \"cursor_name\": \"%s\", \"mike_scale\": %d, \"scale_factors\": [%d, %d, %d], \"steps_per_second\": %d, \"values\": {", label, clock,
-		        escape(vm._graphics->getRoom().getName()).c_str(), (int)x, (int)y, (int)vm._mike->getDirection(),
+		        "\"inventory_bar\": %d, \"facing\": %d, \"cursor\": %d, \"cursor_active\": %d, \"cursor_name\": \"%s\", \"mike_scale\": %d, \"scale_factors\": [%d, %d, %d], \"steps_per_second\": %d, \"values\": {", label, clock,
+		        escape(vm._graphics->getRoom().getName()).c_str(), (int)x, (int)y, (int)vm._graphics->getInventoryBox().isVisible(), (int)vm._mike->getDirection(),
 		        (int)vm._events->_cursorMode, (int)vm._events->_cursorActive, vm._cursors->_currentCursor.c_str(), (int)vm._mike->_scale, vm._mike->_scaleFactors[0], vm._mike->_scaleFactors[1],
 		        vm._mike->_scaleFactors[2], (int)vm._events->_stepsPerSecond);
 		bool first = true;
@@ -298,8 +321,28 @@ struct Script {
 		}
 	}
 
+	// DS2_POINTERLOG: every change of whether the pointer is shown, with what may hide it
+	void logPointer(uint32 clock) {
+		static int last = -1;
+		if (!getenv("DS2_POINTERLOG") || !g_engine)
+			return;
+		DarkSeed2::DarkSeed2Engine *e = static_cast<DarkSeed2::DarkSeed2Engine *>(g_engine);
+		if (!e->_talkMan || !e->_graphics || !e->_movie || !e->_variables)
+			return;
+		DarkSeed2::ConversationBox &box = e->_graphics->getConversationBox();
+		const int subtitle = e->_talkMan->hasSubtitle(), conv = box.isActive(), movie = e->_movie->isPlaying();
+		const int speaking = conv && box._state != DarkSeed2::ConversationBox::kStateWaitUserAction;
+		const int bar = e->_graphics->getInventoryBox().isVisible();
+		const int state = CursorMan.isVisible() | (subtitle << 1) | (conv << 2) | (speaking << 3) | (bar << 4) | (movie << 5);
+		if (state != last)
+			fprintf(stderr, "POINTER %u shown=%d subtitle=%d conv=%d speaking=%d bar=%d movie=%d room=%s\n", clock, state & 1,
+			        subtitle, conv, speaking, bar, movie, e->_graphics->getRoom().getName().c_str());
+		last = state;
+	}
+
 	void step(uint32 clock) {
 		logSpeechVars(clock);
+		logPointer(clock);
 		if (!loaded)
 			load();
 		if (clock == lastStep || !queue.empty())
@@ -575,6 +618,16 @@ struct Script {
 			fputs("]}\n", out);
 			fflush(out);
 			next++;
+		} else if (c == "walkmap") {
+			// The path finder's grid of the current room, one hex byte per cell
+			DarkSeed2::Pathfinder &pf = *vm->_mike->_pathfinder;
+			fprintf(out, "{\"label\": \"walkmap\", \"room\": \"%s\", \"top\": %d, \"height\": %d, \"cells\": \"",
+			        vm->_graphics->getRoom().getName().c_str(), (int)pf._topY, (int)pf._cellHeight);
+			for (int i = 0; i < DarkSeed2::Pathfinder::kColumns * DarkSeed2::Pathfinder::kRows; i++)
+				fprintf(out, "%02x", pf._cells[i]);
+			fputs("\"}\n", out);
+			fflush(out);
+			next++;
 		} else if (c == "newgame") {
 			// The new game of the F6 key, without its question
 			vm->_events->_newGame = true;
@@ -630,6 +683,7 @@ struct Script {
 			vm->_talkMan->endTalk();
 			vm->_inter->clear();
 			vm->_variables->set("SysCall", 0);
+			vm->_variables->set("SysCutScene", 0);
 			vm->_events->setNextRoom(a);
 			if (b)
 				vm->_events->_lastRoom = Common::String::format("%04d", b);
@@ -637,6 +691,10 @@ struct Script {
 			waitUntil = clock + 3000;
 			waitRoom = a;
 			waitRoomUntil = clock + 240000;
+			next++;
+		} else if (c == "save") {
+			Common::Error e = vm->saveGameState(a, "harness");
+			fprintf(stderr, "DRIVER save %d (%d)\n", a, (int)e.getCode());
 			next++;
 		} else if (c == "load") {
 			// Load a save slot of the running game
@@ -667,6 +725,10 @@ struct Script {
 				stillSince = stillStart = 0;
 				next++;
 			}
+		} else if (c == "subtitle") {
+			// Wait until a subtitle has just come up
+			if (vm->_talkMan->hasSubtitle())
+				next++;
 		} else if (c == "idle") {
 			if (!idle(*vm))
 				idleSince = 0;
@@ -713,6 +775,26 @@ struct Script {
 			pickedLine = box._lines[a]->talk;
 			static_cast<DarkSeed2::ConversationBoxWindows &>(box).pickLine(box._lines[a]);
 			next++;
+		} else if (c == "items") {
+			// Every inventory item with the conditions of its first look
+			const Common::Array<DarkSeed2::Inventory::Item> &items = vm->_graphics->getInventoryBox()._inventory->_items;
+			for (uint i = 0; i < items.size(); i++) {
+				std::string conds;
+				if (!items[i].looks.empty())
+					for (Common::List<Common::String>::const_iterator it = items[i].looks[0].conditions.begin(); it != items[i].looks[0].conditions.end(); ++it)
+						conds += std::string("[") + it->c_str() + "] ";
+				fprintf(stderr, "ITEM %s %s\n", items[i].name.c_str(), conds.c_str());
+			}
+			next++;
+		} else if (c == "bar") {
+			// The inventory bar: whether it is up, the first item shown and the items the player has, left to right
+			DarkSeed2::InventoryBox &box = vm->_graphics->getInventoryBox();
+			std::string names;
+			for (uint i = 0; i < box._visibleItems.size(); i++)
+				names += std::string(" ") + box._visibleItems[i]->curLook->spriteName.c_str();
+			fprintf(stderr, "BAR visible=%d first=%u count=%u%s\n", (int)box.isVisible(), (uint)box._firstItem,
+			        (uint)box._visibleItems.size(), names.c_str());
+			next++;
 		} else if (c == "cursors") {
 			// Every cursor the engine would give to the backend: name, size, key colour and which pixels are the key colour
 			// (one text row per picture line, '.' for the key colour, '#' for anything else)
@@ -744,14 +826,16 @@ struct Script {
 				if (rc->getType() == DarkSeed2::RoomConfig::kTypeSprite) {
 					DarkSeed2::RoomConfigSprite *sp = static_cast<DarkSeed2::RoomConfigSprite *>(rc);
 					extra = std::string(" anim=") + sp->_anim.c_str() + " loop=" + sp->_loopCond.c_str() +
-					        " status0=" + std::to_string(sp->_status[0]) + " frames=" + std::to_string(sp->_frames.size()) + " idx=" + std::to_string(sp->_spriteIDX);
+					        " status0=" + std::to_string(sp->_status[0]) + " frames=" + std::to_string(sp->_frames.size()) + " idx=" + std::to_string(sp->_spriteIDX) +
+					        " pos=" + std::to_string(sp->_curPos) + " count=" + std::to_string(sp->_counter);
 					extra += " seq=";
 					for (uint k = 0; k < sp->_frames.size(); k++)
 						extra += std::to_string(sp->_frames[k].frame) + "@" + std::to_string(sp->_frames[k].x) + "," + std::to_string(sp->_frames[k].y) + " ";
 					extra += "loop=" + std::to_string(sp->_loopStart) + ".." + std::to_string(sp->_loopEnd) + " st=" + std::to_string(sp->_status[1]) + "," + std::to_string(sp->_status[2]) + "," + std::to_string(sp->_status[3]) + "," + std::to_string(sp->_status[4]) + "," + std::to_string(sp->_status[5]);
 				}
-				fprintf(out, "{\"label\": \"%s\", \"config\": \"type %d running %d cond %s%s\"}\n", arg, (int)rc->getType(),
-				        (int)rc->isRunning(), escape(conds.c_str()).c_str(), escape(extra.c_str()).c_str());
+				// "used": the answer the config acts on; "met": what its conditions say right now
+				fprintf(out, "{\"label\": \"%s\", \"config\": \"type %d running %d used %d met %d cond %s%s\"}\n", arg, (int)rc->getType(),
+				        (int)rc->isRunning(), (int)rc->_conditionsState, (int)vm->_variables->evalCondition(rc->_conditions), escape(conds.c_str()).c_str(), escape(extra.c_str()).c_str());
 			}
 			fflush(out);
 			next++;
@@ -771,8 +855,51 @@ struct Script {
 			fwrite(s.getPixels(), 1, s.w * s.h, f);
 			fclose(f);
 			next++;
+		} else if (c == "wrap") {
+			// wrap WIDTH IN OUT: break every line of a file as the engine does. OUT gets a first line with the font height,
+			// then per input line its rows separated by tabs
+			int width = 0;
+			char in[512], res[512];
+			sscanf(line.c_str(), "%*s %d %511s %511s", &width, in, res);
+			FILE *src = fopen(in, "rb");
+			FILE *dst = fopen(res, "wb");
+			fprintf(dst, "%d\n", (int)vm->_fontMan->getFontHeight());
+			char text[4096];
+			while (fgets(text, sizeof(text), src)) {
+				text[strcspn(text, "\n")] = 0;
+				if (!text[0])
+					continue;
+				DarkSeed2::FontManager::TextList rows;
+				vm->_fontMan->wordWrapText(DarkSeed2::TextLine(Common::String(text)), width, rows);
+				for (uint32 i = 0; i < rows.size(); i++)
+					fprintf(dst, "%s%s", i ? "\t" : "", (const char *)rows[i].getText());
+				fputc('\n', dst);
+			}
+			fclose(src);
+			fclose(dst);
+			next++;
+		} else if (c == "screen") {
+			// Like shot, but while a video shows its own colours, with those
+			const ::Graphics::Surface &s = vm->_graphics->_screen.getPaletted();
+			const byte *colors = vm->_graphics->_hasMoviePalette ? vm->_movie->_videoPalette : vm->_graphics->getScreenPalette().get();
+			FILE *f = fopen(arg, "wb");
+			fprintf(f, "%d %d\n", s.w, s.h);
+			fwrite(colors, 1, 768, f);
+			fwrite(s.getPixels(), 1, s.w * s.h, f);
+			fclose(f);
+			next++;
+		} else if (c == "overlay") {
+			// The dialog on top, if any, as a picture: size line, then 16-bit 5-6-5 pixels
+			FILE *f = fopen(arg, "wb");
+			const bool visible = g_overlay->isOverlayVisible() && !g_overlay->pixels.empty();
+			fprintf(f, "%d %d\n", visible ? g_overlay->getOverlayWidth() : 0, visible ? g_overlay->getOverlayHeight() : 0);
+			if (visible)
+				fwrite(&g_overlay->pixels[0], 2, g_overlay->pixels.size(), f);
+			fclose(f);
+			fprintf(stderr, "OVERLAY %s visible %d\n", arg, (int)visible);
+			next++;
 		} else if (c == "key") {
-			// One character, or the name of a key (SPACE, RETURN, LEFT, RIGHT, UP, DOWN, F2, F7, F8), pressed and let go
+			// One character, or the name of a key (SPACE, RETURN, LEFT, RIGHT, UP, DOWN, F6, F7, F8, F9, F11, ESCAPE), pressed and let go
 			Common::KeyState ks((Common::KeyCode)arg[0], arg[0]);
 			const Common::String name(arg);
 			if (name == "SPACE")       ks = Common::KeyState(Common::KEYCODE_SPACE, ' ');
@@ -781,6 +908,7 @@ struct Script {
 			else if (name == "RIGHT")  ks = Common::KeyState(Common::KEYCODE_RIGHT, 0);
 			else if (name == "UP")     ks = Common::KeyState(Common::KEYCODE_UP, 0);
 			else if (name == "DOWN")   ks = Common::KeyState(Common::KEYCODE_DOWN, 0);
+			else if (name == "F6")     ks = Common::KeyState(Common::KEYCODE_F6, 0);
 			else if (name == "F7")     ks = Common::KeyState(Common::KEYCODE_F7, 0);
 			else if (name == "F8")     ks = Common::KeyState(Common::KEYCODE_F8, 0);
 			else if (name == "F9")     ks = Common::KeyState(Common::KEYCODE_F9, 0);
@@ -793,6 +921,14 @@ struct Script {
 			e.type = Common::EVENT_KEYUP;
 			queue.push_back(e);
 			waitUntil = clock + 500;
+			next++;
+		} else if (c == "probe") {
+			// What the keys act on: the video, the conversation list and the line being spoken
+			DarkSeed2::ConversationBox &box = vm->_graphics->getConversationBox();
+			fprintf(stderr, "PROBE %u movie %d %s box %d state %d selected %u talk %d subtitle %d steps %u cursor %d cansave %d inv %d\n", clock,
+			        (int)vm->_movie->isPlaying(), vm->_movie->_fileName.c_str(), (int)box.isActive(), (int)box._state, box._selected, vm->_talkMan->_curTalk,
+			        (int)vm->_talkMan->hasSubtitle(), vm->_talkMan->getLineSteps(), (int)vm->_events->_cursorMode,
+			        (int)vm->_events->canSave(), (int)vm->_graphics->getInventoryBox().isVisible());
 			next++;
 		} else if (c == "quit") {
 			finish(0);
@@ -890,7 +1026,7 @@ void OSystem_NULL::initBackend() {
 	_timerManager = new DefaultTimerManager();
 	_eventManager = new DefaultEventManager(this);
 	_savefileManager = new DefaultSaveFileManager();
-	_graphicsManager = new NullGraphicsManager();
+	_graphicsManager = g_overlay = new OverlayGraphicsManager();
 	_mixerManager = new NullMixerManager();
 	// Setup and start mixer
 	_mixerManager->init();
