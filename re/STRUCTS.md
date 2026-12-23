@@ -366,7 +366,7 @@ So the scale rule `(y - top) * K / range` uses `top = ScaleFactor 1` and `range 
 | +0x71 | `Status=` number 6 (optional) |
 | +0x27b | frame sequence array (`Sequence=`; default 1, 2, ..., count) |
 | +0x277 | far ptr to the scaled image record (made by `inferred_scale_image`) |
-| +0x67b | `SpriteIDX=`: which shared sprite record (0 to 3) to draw with; 100 = none yet |
+| +0x67b | `SpriteIDX=`: which shared sprite record (any index below 100; table at `DS:0030`, 4 bytes each) to draw with; 100 = a record of its own |
 | +0x67d | far ptr to the node's own sprite record |
 | +0x681 | far ptr to the next sprite node |
 

@@ -8,7 +8,7 @@
 1048:114a	differs	roomconfig.cpp::RoomConfigSprite::parseLine	P095	Sprite section: sequence, draw list, hold and loop (P013, P044, P046, P083), Speech= (P094), LoadCond= and LoopCond= (P095) agree; left: an unknown key with = in a sprite section fails the room in the engine and is ignored by the original (no such line in the data)
 1048:156a	matches	roomconfig.cpp::RoomConfigMirror		Mirror section, drawn since 18 Dec (P026)
 1048:17ea	matches	roomconfig.cpp::RoomConfigPalette	P025	Palette section parsed and applied (P025)
-1048:18fe	matches	roomconfig.cpp::RoomConfigMusic		Nov reading: first entry whose conditions hold plays; checked with music.cpp
+1048:18fe	matches	roomconfig.cpp::RoomConfigMusic		Nov reading: first entry whose conditions hold plays; checked with music.cpp. 23 Dec (P073): `Change=` in an entry is dropped, as in the engine now
 1048:19fc	differs	roomconfig.cpp, script.cpp (XYRoom)	P059	Read 16 Dec (not run). Entry-section XYRoom: x, y, facing (the fourth number overwrites the third) and a flag that places the player at once instead of walking (read in 1048:24ee). The engine always walks (P059)
 1048:1f6e	matches	room.cpp::Room::parse		Compared by reading on 15 Dec 2026 (not run). Room header keys agree (BackDrop, WalkMap with defaults 0 and 10, ScaleFactor, ObjXY, LocalVar, EntryStart, MusicStart/MirrorStart/PaletteStart/SpriteStart via parseConfig, EndID). The engine fails on any unknown key, the original ignores it (not seen in the data). Per-key argument parsing not compared
 1048:21b0	matches	room.cpp::Room::clear		Compared by reading on 15 Dec 2026 (not run). Same as 1028:01ea (room unload frees the room and resets local variables)

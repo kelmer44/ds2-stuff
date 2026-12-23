@@ -1520,7 +1520,7 @@
   "name": "inferred_game_tick",
   "status": "ported",
   "engine": "events.cpp::Events::mainLoop",
-  "notes": "WM_TIMER handler called from WINPROC every timer tick with the window message words; the main per-tick update (animation frames, SEQUENCE=, SPEECH=, CHANGEAT=, AVI control, GoingOut, SysReadyExit); not read | partly read: see SUBSYSTEMS 'The game tick'; script and AVI parts unread | ENGINE: differs P025,P063,P075,P091,P093,P094,P103: A room change waits for SysCutScene 0, LastAction 4, no script with lines ready and SysReadyExit, as there, not for SysCall (P103, 22 Dec). Timer tick: 12 steps a second, ambient sounds, speech queue and palette cycling agree (P022, P025, P031, P032); the repeated click is retried until a block takes it (P091), SysCutScene holds it, the room sprites and the room change, as there (P063, 22 Dec); the engine lets a walk of Mike's go on; the room stands still while the inventory bar is up, as there (P093, 22 Dec); a sprite's Speech= is a second sound effect, frame numbers as written (P094); while ShowMike is set, a room sprite drawing into the player's sprite is not seen (P075)",
+  "notes": "WM_TIMER handler called from WINPROC every timer tick with the window message words; the main per-tick update (animation frames, SEQUENCE=, SPEECH=, CHANGEAT=, AVI control, GoingOut, SysReadyExit); not read | partly read: see SUBSYSTEMS 'The game tick'; script and AVI parts unread | ENGINE: differs P025,P063,P075,P091,P093,P094,P103,P105: A room change waits for SysCutScene 0, LastAction 4, no script with lines ready and SysReadyExit, as there, not for SysCall (P103, 22 Dec). Timer tick: 12 steps a second, ambient sounds, speech queue and palette cycling agree (P022, P025, P031, P032); the repeated click is retried until a block takes it (P091), SysCutScene holds it, the room sprites and the room change, as there (P063, 22 Dec); the engine lets a walk of Mike's go on; the room stands still while the inventory bar is up, as there (P093, 22 Dec); a sprite's Speech= is a second sound effect, frame numbers as written (P094); while ShowMike is set, a room sprite drawing into the player's sprite is not seen (P075)",
   "cluster_name": "game tick",
   "cluster": "graphics and bitmaps"
  },
@@ -1813,7 +1813,7 @@
   "name": "inferred_parse_music_section",
   "status": "ported",
   "engine": "roomconfig.cpp::RoomConfigMusic",
-  "notes": "room section parser, music (MUSICEND=); unread | MUSICSTART section: COND list node, MIDI name; destination array in the room record not located | ENGINE: matches: Nov reading: first entry whose conditions hold plays; checked with music.cpp",
+  "notes": "room section parser, music (MUSICEND=); unread | MUSICSTART section: COND list node, MIDI name; destination array in the room record not located | ENGINE: matches: Nov reading: first entry whose conditions hold plays; checked with music.cpp. 23 Dec (P073): `Change=` in an entry is dropped, as in the engine now",
   "cluster_name": "script and rooms",
   "cluster": "script and rooms"
  },
@@ -2565,7 +2565,7 @@
   "name": "inferred_parse_terms",
   "status": "emu-compared",
   "engine": "variables.cpp::Variables::evalCondition/evalChange",
-  "notes": "ENGINE: matches: Term parser; equal on 351 cases (tools/var_check.py, 21 Dec)",
+  "notes": "ENGINE: matches P107: Term parser. 23 Dec (P107): runs of spaces and commas and the `=NAME,n` value read as in the original; var_check.py equal on 416 cases. The engine reads past a tab, where the original stops (chosen; no data line has one).",
   "cluster_name": "game variables",
   "cluster": "dialogs and options"
  },
@@ -3124,7 +3124,7 @@
   "name": "inferred_next_conv_token",
   "status": "ported",
   "engine": "conversation.cpp::Conversation::parse, conversationbox.cpp",
-  "notes": "ENGINE: unknown P030: Token reader and text loading: value cleaning, first line of text resources, speaker parsing | ENGINE: differs P030: Compared by reading plus data scans of all 51 conversation files (conv_levels.py, conv_order.py, results in re/conv_*_result.txt); not run. Original: key ends at the first non-letter, '=' is optional ('message DSL027' in CONV0008 is read as a message; the engine's matchString workaround agrees); values lose spaces and non-ASCII characters, comments cut at ';'. DIFFERENCE: CONV0032 line '.<tab><tab>message = DAR018' has an empty key in the original (code 0xfe, skipped) but the engine turns the dot into a space and adds it as a message",
+  "notes": "ENGINE: differs P030: Compared by reading plus data scans of all 51 conversation files (conv_levels.py, conv_order.py, results in re/conv_*_result.txt); not run. Original: key ends at the first non-letter, '=' is optional ('message DSL027' in CONV0008 is read as a message; the engine's matchString workaround agrees); values lose spaces and non-ASCII characters, comments cut at ';'. DIFFERENCE: CONV0032 line '.<tab><tab>message = DAR018' has an empty key in the original (code 0xfe, skipped) but the engine turns the dot into a space and adds it as a message Gabriel, 23 Dec: keep that reply (chosen deviation, DEVIATIONS.md P030).",
   "cluster_name": "conversations",
   "cluster": "dialogs and script"
  },
@@ -3294,7 +3294,7 @@
   "name": "inferred_parse_conv_condition",
   "status": "ported",
   "engine": "conversation.cpp::Conversation::parse, variables.cpp",
-  "notes": "parses the (Variable) condition prefix of goto/destroy lines ('Expression without ,' error); unread | ENGINE: unknown P029: Postfix conditions and assigns compiled from the file and evaluated | ENGINE: matches P029: Compared by reading plus data scans of all 51 conversation files (conv_levels.py, conv_order.py, results in re/conv_*_result.txt); not run. Condition in parentheses plus target name, and 'Variable,number' assigns: the engine reads the same forms (addAction, handleAssign/stripComma). Original compiles expressions and cuts the target name at 20 characters; the engine does neither, no effect on this data",
+  "notes": "parses the (Variable) condition prefix of goto/destroy lines ('Expression without ,' error); unread | ENGINE: matches P029: Compared by reading plus data scans of all 51 conversation files (conv_levels.py, conv_order.py, results in re/conv_*_result.txt); not run. Condition in parentheses plus target name, and 'Variable,number' assigns: the engine reads the same forms (addAction, handleAssign/stripComma). Original compiles expressions and cuts the target name at 20 characters; the engine does neither, no effect on this data. P106 (23 Dec): without a condition the whole text is the target name (six 'goto = exit, Greeting' lines in CONV0024 rejected the file); addAction now does the same, checked in the harness and against the original's dialog",
   "cluster_name": "conversations",
   "cluster": "dialogs and script"
  },

@@ -9,7 +9,7 @@
 1060:0378	matches	variables.cpp::Variables::get/set		Variable values are signed 16-bit (P009, 21 Dec)
 1060:048e	matches	variables.cpp::Variables::addLocal/clearLocal		Room-local variables (P009)
 1060:0554	matches	variables.cpp::Variables::addLocal/clearLocal		Room-local variables (P009)
-1060:0652	matches	variables.cpp::Variables::evalCondition/evalChange		Term parser; equal on 351 cases (tools/var_check.py, 21 Dec)
+1060:0652	matches	variables.cpp::Variables::evalCondition/evalChange	P107	Term parser. 23 Dec (P107): runs of spaces and commas and the `=NAME,n` value read as in the original; var_check.py equal on 416 cases. The engine reads past a tab, where the original stops (chosen; no data line has one).
 1060:07a8	matches	variables.cpp::Variables::evalCondition/evalChange		Parsing of a list of terms (P006-P009)
 1060:07f6	matches	variables.cpp::Variables::evalCondition/evalConditionPart		Any list true (P006-P009)
 1060:0846	matches	variables.cpp::Variables::evalCondition/evalConditionPart		Test of the terms; equal on 351 cases (tools/var_check.py)

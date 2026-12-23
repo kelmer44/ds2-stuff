@@ -89,15 +89,24 @@ PREFIX_OP = {"": 0, "!": 1, "*": 2, "+": 3, "-": 4, "^": 5, "@": 6, "/": 7}
 VARIANT = None
 
 
+def next_token(text):
+    """1060:0222: skip spaces and commas (not tabs), take up to a space, comma, tab or the end."""
+    text = text.lstrip(" ,")
+    end = 0
+    while end < len(text) and text[end] not in " ,\t":
+        end += 1
+    return text[:end], text[end:]
+
+
 def contract_parse(text):
     words = []
-    for tok in text.replace(",", " ").split() if "=" not in text else text.split(" "):
+    while len(words) < 10:
+        tok, text = next_token(text)
         if not tok:
             break
-        if len(words) == 10:
-            break
         if tok[0] == "=":
-            name, val = tok[1:].split(",")
+            val, text = next_token(text)
+            name = tok[1:]
             idx = NAMES.index(name) if name in NAMES else 0
             words.append(0x8000 | ((int(val) & 31) << 10) | idx)
         else:
@@ -176,7 +185,7 @@ class Engine:
             return self.get(p[1:]) == 0
         if p[0] == "=":
             n, val = p[1:].split(",")
-            return self.get(n) == int(val)
+            return self.get(n) == int(val or 0)
         return self.get(p) != 0
 
     def cond(self, text):
@@ -200,7 +209,7 @@ class Engine:
                 self.set(p[1:], 0)
             elif p[0] == "=":
                 n, val = p[1:].split(",")
-                self.set(n, int(val))
+                self.set(n, int(val or 0))
             else:
                 self.set(p, 1)
 
@@ -215,6 +224,8 @@ def cases():
     out += ["NOSUCH", "!NOSUCH", "+NOSUCH", "=NOSUCH,3"]
     out += ["ALPHA BETA", "!ALPHA BETA", "+ALPHA @BETA", "*ALPHA ^BETA -GAMMA", "/ALPHA /BETA", "=ALPHA,2 BETA", ""]
     out.append(" ".join(["ALPHA"] * 11))     # eleven terms: the original cuts at ten
+    # runs of separators, and a "=NAME,n" term together with them or with commas
+    out += ["ALPHA      !BETA", "*ALPHA       !BETA =GAMMA,0", "=ALPHA,1      BETA", "ALPHA, BETA =GAMMA,2", "=ALPHA, 3 BETA"]
     return out
 
 

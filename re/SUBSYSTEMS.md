@@ -58,7 +58,7 @@ Engine markers: 🟢 same as the original (how it was checked is in the worklist
 | Script and room files | 🟠 | Unknown keys make the engine fail instead of being ignored; one workaround hides the player where the original does not; the default animation frame numbering is off by one. | P010-P014 |
 | Entering rooms and videos | 🟠 | Placement and colours agree since 22 Dec. The two mirror videos of room 315 no longer crash (22 Dec; checked in the engine, the cut checked in Windows' own player). The video size and skip options are not offered; the missing-video case is not compared. | P033, P101 |
 | Clicks and verbs | 🟡 | The click rules agree since 22 Dec: the first true block, the next object when none is, the two rooms that use the use list, walking to the spot first and the cursor a block hands over. Partly checked against the original. The hover cursor and the cursors over the inventory bar agree too. | |
-| Conversations | 🟠 | Checked against all 51 conversation files: the engine's simple conditions are enough (all are one variable name, no arithmetic). Differences: a conversation started again keeps its used choices in the original but starts fresh in the engine; one line in CONV0032 is ignored by the original and shown by the engine. | P028-P030, P058 |
+| Conversations | 🟠 | Checked against all 51 conversation files: the engine's simple conditions are enough (all are one variable name, no arithmetic). Differences: one reply in CONV0032 (the weapons maker on the missing Sword) is switched off in the original and spoken by the engine, by choice. | P028-P030, P058 |
 | Speech, effects and music | 🟠 | Music agrees. The speech queue, its variable (1, 2, 0) and the subtitle hold agree since 22 Dec (line timing 🟡: checked on the opening talk). Subtitles show when speech is muted (22 Dec). The random ambient effects in the later rooms and the three-at-a-time limit on effects agree too (22 Dec); subtitles have the one-pixel black shadow and use the Windows System font when the player supplies it (22 Dec), ScummVM's font otherwise. | P031, P032, P048, P087 |
 | Inventory bar | 🟡 | Ten items, the same order and starting point as the original since 22 Dec; putting an item away agrees too (checked in the engine only). The arrow's pressed picture is not shown. | P037, P099 |
 | Cursors | 🟠 | `Cursor=` from scripts is not implemented. | P034 |
@@ -279,7 +279,7 @@ separate file (`OBJ_9999.DAT`) describes the inventory items. There are 167 such
 (except one misspelling, `Chnage=`, which the game ignores). 🟡 because the code that gives each key its effect (the section readers and the
 script runner) is only partly read.
 
-**For ScummVM.** Treat an unknown key as "ignore the line" (do not abort), and do not accept misspelled keys: the one in `OBJ_0307.DAT` must stay
+**For ScummVM.** Treat an unknown key as "ignore the line" (do not abort), and do not accept misspelled keys in general; the one exception, chosen by Gabriel, is the `Chnage=` in `OBJ_0307.DAT`, which the engine reads as `Change=`
 without effect to match the original.
 
 ## Game variables and conditions 🟡
@@ -299,6 +299,9 @@ decide what to run by testing variables, and change them as they play.
    them is true.
 4. A change in a script uses the same notation: nothing sets the variable to 1, `!` to 0, `*` to 2, `+` adds 1, `-` takes 1 away,
    `^` adds 2, `@` takes 2 away, `/` flips between 0 and 1, and `=NAME,n` sets it to n (0 to 31).
+5. Tests are written apart with spaces or commas, any number of them. A tab is different: the original stops reading
+   the line there. The ScummVM engine reads past it, on purpose; no test line in the game data has one. ✅ (run on the
+   original, and the data searched)
 
 **Checked.** The file format, the name search, the test and change rules and the prefix characters were read in the code and
 checked against the real `GameVar.IDX`. 🟡 because the code that uses these tests in the script blocks (the game tick) is not
@@ -366,7 +369,7 @@ Mirrors, the grid rooms) ✅ (compared). The engine does the same since 22 Dec.
 2. A node holds *entries*. Each entry is one thing Mike can say: the name of his line and the name of the reply, a few lists of other entries to show or hide,
    and the node to go to next. Entries marked `initial` are visible at the start; the others appear when an earlier entry shows them.
 3. The first node of a file often only decides where to start, by testing game variables (`goto = (Var) Node`).
-4. When no choice is left, the node's `fallthrough` says where to go. `goto = exit, Greeting` leaves the conversation and sets the node used next time.
+4. When no choice is left, the node's `fallthrough` says where to go. `goto = exit, Greeting` just leaves the conversation: the whole text is read as one node name, which no node has, and the next talk starts from the first node as usual.
    `destroy` removes an entry for good when a variable condition holds. `assign` changes game variables.
 5. The words are not in the script: each line is a named text resource (and a named speech clip), looked up like any other resource.
 
@@ -380,7 +383,7 @@ If at most `n` choices are left, `fallthrough = n, Node` moves on to another nod
 
 **Choosing.** When you pick a choice: it disappears (unless marked `persist`), variables are assigned, other choices are hidden, shown or removed for good (`destroy`),
 your line and then the replies are spoken with subtitles, and the first `goto` whose condition holds gives the next node. A `goto` to a name that is not a node ends
-the conversation (that is what `goto = exit, ...` does).
+the conversation (that is what `goto = exit, ...` does). ✅ The engine does the same: checked with Goth in room 706, whose conversation it used to reject whole.
 
 **Saved state.** When a conversation ends, the visible/hidden state of all its entries is saved in a small block kept for that conversation number, and put back when it is opened again.
 These blocks are exactly the 50 "per-room blocks" of a save file.
@@ -391,6 +394,7 @@ The list is an ordinary owner-drawn Windows list box. Pointing at a choice highl
 **Checked.** The line reader, the loading passes, the condition compiler and evaluator, the list building, the window messages and the whole choice sequence were read in the code. 🟡 only for the exact pixel layout of the arrows and the marker.
 
 **For ScummVM.** Parse the file with the same cleaning (spaces removed from values), skip unknown keys, and resolve `text` and `message` as resource names.
+One exception, chosen on purpose: a reply line that starts with a stray full stop is skipped by the original, so the weapons maker does not answer the question about the missing Sword. The engine speaks that reply.
 
 ## Clicking things 🟡
 
@@ -449,7 +453,7 @@ including a start on a 239 floor cell that is moved one cell left (the signed-co
 ## How a room's animated pictures move ✅
 
 **What it does (read in the game tick, 18 Dec; the engine does it the same way and its picture cycles were compared with the original's).** A room file lists *sprites*: pictures that animate or appear when a condition holds. Each one has a line of six numbers (flags, a random window low and high, a draw list, a frame count and a hold). Every step of the game (12 a second, in the original and in the engine since 18 Dec) all sprites are looked at once, in the order of the file, with **one random number** for the step:
-1. If the sprite's condition is false it goes back to its first frame (and its hold counter stays).
+1. If the sprite's condition is false and it has a picture of its own, it goes back to its first frame. If it uses a shared picture (see below) it stays on the frame it had and goes on from there when the condition holds again. Either way its hold counter stays. ✅ compared with the original (rooms 302 and 101).
 2. Otherwise it only acts if the random number is between its window numbers (always, on the first step after entering a room). A narrow window means it acts rarely, like the bird at the kitchen window.
 3. If it is at the start of a frame, it plays its sound effect for that frame.
 4. It shows the picture of the current frame, and counts one step. When the count is more than its hold number it moves to the next frame: a frame stays for the hold number plus one steps.
@@ -475,8 +479,9 @@ calls one big routine that moves the whole game forward one step. Nothing else r
    Reaching the `ChangeAt=` frame applies that list of variable changes. Reaching the last frame applies the `Change=` list and either
    starts again from the start index (flag bit 2) or stays on the last frame. If the picture or position changed, the compositor repaints that
    sprite (`inferred_update_sprite_now`). Sprites flagged for scaling get a fresh scaled copy first.
-   **Shared pictures (✅ read, and seen in room 101 on 17 Dec).** A sprite can name one of a few shared sprite records (`SpriteIDX=`, 0 to 3; 0 and 1
-   are the player's two). Several sprites that name the same record all draw into the same one. When a sprite's condition is false the game
+   **Shared pictures (✅ read, and seen in room 101 on 17 Dec).** A sprite can name one of a few shared sprite records (`SpriteIDX=`, any number below 100; 0 and 1
+   are the player's two). Several sprites that name the same record all draw into the same one. Because such a sprite also keeps its place when it stops, a one-time animation on a shared picture (the closet door in the bedroom) does not play a second time during the same visit: it shows its last picture at once. The engine followed both since 22 Dec; since 23 Dec it
+   replays a finished one-time animation instead (our choice, see above). When a sprite's condition is false the game
    clears its picture only if it has no shared record; a sprite with a shared record just stops writing, so the record keeps the last picture any
    sprite put there. That is why, in the opening talk, Mike and the sheriff both stay on screen while only one of them talks: the one who is quiet
    is frozen on its last frame. (The reference engine does this since 17 Dec: worklist P068; checked by filming the opening talk and comparing with the original, both people stay on screen.)
@@ -492,6 +497,10 @@ calls one big routine that moves the whole game forward one step. Nothing else r
    The screen goes black and a tall picture (`DS2RUN.HDR`) comes up from the bottom, in the middle of the screen, two pixels a game step; when it has
    all but gone by, the game quits without asking. Clicks do nothing you can see. About two minutes at 12 steps a second. ❓ The game reads the number
    of picture bytes from the file's header, and the Spanish file leaves it at zero: whether real Windows fills it in, and so shows the picture, is not known.
+
+**Two places where the engine knowingly differs** (our choice, 23 Dec): a finished one-time animation plays again from the start
+when asked a second time (the original shows only its last picture), and an action of Mike's that ends by showing him again
+hides him while it runs (room 805 forgets to).
 
 **Showing and hiding the player (✅ read, and seen in the opening talk, 17 Dec).** The variable `ShowMike` does not hide the player: when it is 0 the game just stops updating his picture, so the last one stays on screen (that is how Mike stands next to the sheriff while the dialog options are shown). Only `EraseMike`, when non-zero, takes the picture off the screen. The sprite that shows Mike is shared with the room's own animations that follow the player (such as his talking animation). While `ShowMike` is 0 such an animation replaces his picture. While `ShowMike` is set, the game writes Mike's picture after the room's sprites in the same step, so the animation is not seen: in room 805, using an item on the creature shows Mike just standing there (✅ compared with the original in rooms 805 and 816, with the animation switched on by hand; 🟡 that Mike is rewritten on every such step was read, and depends on the room having another, inactive sprite of this shared kind, or on Mike walking). The engine does this since 17 and 22 Dec (`Mike::updateShown`, `Mike::takeSprite`).
 
@@ -674,7 +683,7 @@ The load window is the same without editing, and refuses an empty slot. Loading 
 
 **What is not covered.** The mixer's exact settings, the units of the subtitle timing, and the helper that runs at the start of each speech line.
 
-**Room music (✅ read in the room loader and checked against the original, 17 Dec).** A room file has a list of music entries, each with conditions. When a room is loaded the game goes through the list once and plays the first entry whose conditions are true. It does not look again while the player is in the room, so music started by a script later (for example after a talk) stays. Asking for the music that is already playing does nothing (the names are compared without regard to case). The engine does the same since 17 Dec (committed).
+**Room music (✅ read in the room loader and checked against the original, 17 Dec).** A room file has a list of music entries, each with conditions. When a room is loaded the game goes through the list once and plays the first entry whose conditions are true. It does not look again while the player is in the room, so music started by a script later (for example after a talk) stays. Asking for the music that is already playing does nothing (the names are compared without regard to case). The engine does the same since 17 Dec (committed). A music entry can only hold conditions and a music name: a line that changes variables is ignored there (✅ tried on the original, 23 Dec; no room file has one). The engine ignores it too since 23 Dec.
 
 ## Stretching and the 32-bit helpers ❓
 

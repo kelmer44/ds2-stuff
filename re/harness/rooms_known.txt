@@ -8,4 +8,3 @@ theme '
 translations\.dat
 No hardware input
 # Known problems (worklist row in brackets): the check passes on these and fails on anything new
-Ignoring unknown script action "Chnage"

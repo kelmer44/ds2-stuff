@@ -3,7 +3,8 @@
 DS2/
 analysis/ghidra-project/
 ghidra/
-local-media/
+local-media/*
+!local-media/playthrough/
 re/.venv/
 re/captures/
 analysis/engine-harness/
