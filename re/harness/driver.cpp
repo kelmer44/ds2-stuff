@@ -25,6 +25,7 @@
 #define FORBIDDEN_SYMBOL_ALLOW_ALL
 #include <cstdio>
 #include <cstdlib>
+#include <set>
 #include <string>
 #include <vector>
 #include <time.h>
@@ -123,6 +124,22 @@ static OverlayGraphicsManager *g_overlay = nullptr;
 namespace {
 
 struct Script {
+	int barSteps = 0;
+	bool barClicked = false, barShot = false;
+
+	// The composed screen as colour indices, with its palette
+	static void shot(DarkSeed2::DarkSeed2Engine &vm, const char *path) {
+		const ::Graphics::Surface &sf = vm._graphics->_screen.getPaletted();
+		FILE *f = fopen(path, "wb");
+		fprintf(f, "%d %d\n", sf.w, sf.h);
+		fwrite(vm._graphics->_gamePalette.get(), 1, 768, f);
+		fwrite(sf.getPixels(), 1, sf.w * sf.h, f);
+		fclose(f);
+	}
+
+	std::set<std::string> picked;
+	std::vector<std::string> preferred;
+	int talkCount = 0;
 	std::vector<std::string> lines;
 	std::vector<Common::Event> queue;
 	size_t next = 0;
@@ -839,6 +856,189 @@ struct Script {
 			}
 			fflush(out);
 			next++;
+		} else if (c == "objects") {
+			// Hotspots with something to do right now: name, area, verbs
+			DarkSeed2::Room &room = vm->_graphics->getRoom();
+			fprintf(stderr, "ROOM %s mike %d %d\n", room.getName().c_str(), (int)vm->_mike->_x, (int)vm->_mike->_y);
+			Common::Array<DarkSeed2::Object> &objs = room.getObjects();
+			for (uint i = 0; i < objs.size(); i++) {
+				DarkSeed2::Object &o = objs[i];
+				std::string verbs;
+				if (o.hasActiveVerb(DarkSeed2::kObjectVerbGo)) verbs += "G";
+				if (o.hasActiveVerb(DarkSeed2::kObjectVerbLook)) verbs += "L";
+				if (o.hasActiveVerb(DarkSeed2::kObjectVerbUse)) verbs += "U";
+				if (!verbs.empty())
+					fprintf(stderr, "OBJ %s %d %d %d %d %s\n", o.getName().c_str(), (int)o._area.left, (int)o._area.top,
+					        (int)o._area.right, (int)o._area.bottom, verbs.c_str());
+			}
+			next++;
+		} else if (c == "auto") {
+			// Wait until nothing happens; answer conversations: a line not yet picked, else the last one
+			DarkSeed2::ConversationBox &box = vm->_graphics->getConversationBox();
+			if (box.isActive() && box._state == DarkSeed2::ConversationBox::kStateWaitUserAction && !box._lines.empty()) {
+				if (!idleSince) idleSince = clock;
+				else if (clock - idleSince >= 1000) {
+					idleSince = 0;
+					uint pick = box._lines.size() - 1;
+					for (uint i = 0; i < box._lines.size(); i++)
+						if (!picked.count(box._lines[i]->getName().c_str())) { pick = i; break; }
+					bool done = false;
+					for (uint k = 0; k < preferred.size() && !done; k++)
+						for (uint i = 0; i < box._lines.size(); i++)
+							if (preferred[k] == box._lines[i]->getName().c_str()) {
+								pick = i; done = true; preferred.erase(preferred.begin() + k); break;
+							}
+					fprintf(stderr, "DRIVER pick %s of", box._lines[pick]->getName().c_str());
+					for (uint i = 0; i < box._lines.size(); i++)
+						fprintf(stderr, " %s", box._lines[i]->getName().c_str());
+					fputc('\n', stderr);
+					if (++talkCount > 150) { fprintf(stderr, "driver: conversation does not end\n"); finish(5); }
+					picked.insert(box._lines[pick]->getName().c_str());
+					static_cast<DarkSeed2::ConversationBoxWindows &>(box).pickLine(box._lines[pick]);
+				}
+			} else if (!idle(*vm) || vm->_variables->get("LastAction") != 4)
+				idleSince = 0;
+			else if (!idleSince)
+				idleSince = clock;
+			else if (clock - idleSince >= 3000) {
+				idleSince = 0;
+				talkCount = 0;
+				next++;
+			}
+		} else if (c == "prefer") {
+			// Lines to pick first, by name, the next times they are offered
+			preferred.push_back(arg);
+			next++;
+		} else if (c == "act") {
+			// act go|look|use NAME: click the named hotspot
+			char verb[16] = "";
+			int off = 0;
+			sscanf(line.c_str(), "%*s %15s %n", verb, &off);
+			const Common::String name(line.c_str() + off);
+			const int mode = !strcmp(verb, "go") ? 0 : (!strcmp(verb, "use") ? 1 : 2);
+			DarkSeed2::Object *o = vm->_graphics->getRoom().findObject(name);
+			if (!o) {
+				fprintf(stderr, "driver: no object '%s' in room %s\n", name.c_str(), vm->_graphics->getRoom().getName().c_str());
+				finish(6);
+			}
+			int x = (o->_area.left + o->_area.right) / 2, y = (o->_area.top + o->_area.bottom) / 2;
+			// If another object lies over the middle, take the nearest point where this one is on top
+			if (vm->_graphics->getRoom().findObject((uint32)x, (uint32)y) != o) {
+				int best = -1, bx = x, by = y;
+				for (int py = o->_area.top; py < o->_area.bottom; py += 4)
+					for (int px = o->_area.left; px < o->_area.right; px += 4) {
+						const int d = (px - x) * (px - x) + (py - y) * (py - y);
+						if (vm->_graphics->getRoom().findObject((uint32)px, (uint32)py) == o && (best < 0 || d < best)) {
+							best = d; bx = px; by = py;
+						}
+					}
+				x = bx; y = by;
+			}
+			const bool right = (int)vm->_events->_cursorMode != mode;
+			push(Common::EVENT_MOUSEMOVE, x, y);
+			push(right ? Common::EVENT_RBUTTONDOWN : Common::EVENT_LBUTTONDOWN, x, y);
+			push(right ? Common::EVENT_RBUTTONUP : Common::EVENT_LBUTTONUP, x, y);
+			waitUntil = clock + 100;
+			if (!right) {
+				fprintf(stderr, "DRIVER act %u %s %s\n", clock, verb, name.c_str());
+				next++;
+			}
+		} else if (c == "hold") {
+			// hold NAME [SHOT]: open the bar, scroll to the item and click it, as a player would
+			char name[64] = "", shotPath[512] = "";
+			sscanf(line.c_str(), "%*s %63s %511s", name, shotPath);
+			DarkSeed2::InventoryBox &ib = vm->_graphics->getInventoryBox();
+			const int top = 480 - (int)ib.getHeight();
+			if (++barSteps > 60) {
+				fprintf(stderr, "driver: cannot hold '%s' (bar %d, first %u)\n", name, (int)ib.isVisible(), (uint)ib._firstItem);
+				finish(7);
+			}
+			waitUntil = clock + 200;
+			if (barClicked) {
+				if (!vm->_events->_itemMode || !vm->_events->_itemRef || !vm->_events->_itemRef->name.equalsIgnoreCase(name)) {
+					fprintf(stderr, "driver: the click did not take '%s'\n", name);
+					finish(7);
+				}
+				// Moving well above the bar closes it
+				push(Common::EVENT_MOUSEMOVE, 320, 200);
+				barClicked = false;
+				barSteps = 0;
+				next++;
+			} else if (!ib.isVisible()) {
+				push(Common::EVENT_MOUSEMOVE, 320, 300);
+				push(Common::EVENT_MOUSEMOVE, 320, 475);
+			} else {
+				int index = -1;
+				for (uint i = 0; i < ib._visibleItems.size(); i++)
+					if (ib._visibleItems[i]->name.equalsIgnoreCase(name))
+						index = i;
+				if (index < 0) {
+					fprintf(stderr, "driver: '%s' is not in the bar\n", name);
+					finish(7);
+				}
+				const int slot = index - (int)ib._firstItem;
+				if (slot < 0 || slot >= 10) {
+					const int x = slot < 0 ? 40 : 600;
+					push(Common::EVENT_MOUSEMOVE, x, top + 35);
+					push(Common::EVENT_LBUTTONDOWN, x, top + 35);
+					push(Common::EVENT_LBUTTONUP, x, top + 35);
+					fprintf(stderr, "DRIVER scroll %s\n", slot < 0 ? "left" : "right");
+				} else {
+					// The arrows cover the outer part of the first and last slots
+					const int x = 95 + 50 * slot;
+					const bool right = (int)vm->_events->_cursorMode != 1;
+					push(Common::EVENT_MOUSEMOVE, x, top + 35);
+					if (!right && shotPath[0] && !barShot) {
+						// Let the bar be drawn before taking its picture
+						barShot = true;
+						return;
+					}
+					if (!right && shotPath[0])
+						shot(*vm, shotPath);
+					push(right ? Common::EVENT_RBUTTONDOWN : Common::EVENT_LBUTTONDOWN, x, top + 35);
+					push(right ? Common::EVENT_RBUTTONUP : Common::EVENT_LBUTTONUP, x, top + 35);
+					if (!right) {
+						fprintf(stderr, "DRIVER bar %s item %d of %u, slot %d\n", name, index + 1,
+						        (uint)ib._visibleItems.size(), slot);
+						barClicked = true;
+						barShot = false;
+					}
+				}
+			}
+		} else if (c == "drop") {
+			// Put the held item away with a use click on nothing
+			if (!vm->_events->_itemMode) {
+				next++;
+			} else {
+				int x = -1, y = -1;
+				for (int py = 20; py < 360 && x < 0; py += 10)
+					for (int px = 10; px < 630; px += 10)
+						if (!vm->_graphics->getRoom().findObject((uint32)px, (uint32)py)) {
+							x = px; y = py;
+							break;
+						}
+				if (x < 0 || ++barSteps > 60) {
+					fprintf(stderr, "driver: cannot put the item away\n");
+					finish(7);
+				}
+				const bool right = (int)vm->_events->_cursorMode != 1;
+				push(Common::EVENT_MOUSEMOVE, x, y);
+				push(right ? Common::EVENT_RBUTTONDOWN : Common::EVENT_LBUTTONDOWN, x, y);
+				push(right ? Common::EVENT_RBUTTONUP : Common::EVENT_LBUTTONUP, x, y);
+				waitUntil = clock + 200;
+				if (!right) {
+					fprintf(stderr, "DRIVER drop at %d %d\n", x, y);
+					barSteps = 0;
+					next++;
+				}
+			}
+		} else if (c == "inv") {
+			const DarkSeed2::InventoryBox &ib = vm->_graphics->getInventoryBox();
+			fprintf(stderr, "INV");
+			for (uint i = 0; i < ib._visibleItems.size(); i++)
+				fprintf(stderr, " [%s]", ib._visibleItems[i]->name.c_str());
+			fputc('\n', stderr);
+			next++;
 		} else if (c == "dump") {
 			dump(*vm, arg, clock);
 			next++;
@@ -847,13 +1047,7 @@ struct Script {
 			waitUntil = clock + 500;
 			next++;
 		} else if (c == "shot") {
-			// The composed screen as colour indices, with its palette
-			const ::Graphics::Surface &s = vm->_graphics->_screen.getPaletted();
-			FILE *f = fopen(arg, "wb");
-			fprintf(f, "%d %d\n", s.w, s.h);
-			fwrite(vm->_graphics->_gamePalette.get(), 1, 768, f);
-			fwrite(s.getPixels(), 1, s.w * s.h, f);
-			fclose(f);
+			shot(*vm, arg);
 			next++;
 		} else if (c == "wrap") {
 			// wrap WIDTH IN OUT: break every line of a file as the engine does. OUT gets a first line with the font height,

@@ -1,0 +1,1438 @@
+title
+click 315 225
+choose 0
+choose 2
+choose 1
+choose 0
+choose 0
+choose 0
+choose 1
+choose 0
+choose 1
+idle
+act go RIGHT EXIT
+auto
+act use MOM
+auto
+act use MAGNET
+auto
+act go ARCHWAY
+auto
+act use TV
+auto
+act go Front Door
+auto
+act use Cabinet
+auto
+act use Cabinet
+auto
+act use Cabinet
+auto
+act go Front Door
+auto
+auto
+act go SideWalk
+auto
+act go Section 2
+auto
+act go DinerDoor
+auto
+act use Hank
+auto
+act go Unseen door
+auto
+act go PoolHallDoor
+auto
+act use Jimmy Standing
+auto
+act use Melissa
+auto
+act go Exit
+auto
+act use Bin
+auto
+act go ShackDoor
+auto
+act go RightDoor
+auto
+act go BackDoor
+auto
+act go Unseen Exit
+auto
+act go CrossWalk
+auto
+act go Section 4
+auto
+act go Sheriff Door
+auto
+act go Exit
+auto
+act go Morgue Door
+auto
+act go Exit
+auto
+act go Left SideWalk
+auto
+act go Section 5
+auto
+act go Right SideWalk to Paul's house
+auto
+act use Paul Cooper
+auto
+act go Right SideWalk
+auto
+prefer park
+act use Deputy
+auto
+act go LeftSideWalk
+auto
+act go Left SideWalk
+auto
+act go Left SideWalk to Map
+auto
+act go Section 3
+auto
+act go Sidewalk left
+auto
+act use Door
+auto
+act go right
+auto
+act go Sidewalk far
+auto
+act look Brush
+auto
+act use Brush
+auto
+act go Sidewalk left
+auto
+act go Sidewalk near
+auto
+act go Section 5
+auto
+act use Dr. Sim's office
+auto
+auto
+act go Left SideWalk to Map
+auto
+act go Section 3
+auto
+act use Gate
+auto
+auto
+hold CarnivalTicket
+act use TicketBooth
+auto
+act go Gate
+auto
+act go Left Wall
+auto
+act go room311
+auto
+act use Minnie & Daisy
+auto
+act go room312
+auto
+act go room311
+auto
+act go room310
+auto
+act use Gargan
+auto
+act go room311
+auto
+act use Look
+auto
+act go room312
+auto
+act go room313
+auto
+act go room312
+auto
+act go Sidewalk right
+auto
+act go Sidewalk right
+auto
+act go Sidewalk near
+auto
+act go Section 2
+auto
+act go PoolHallDoor
+auto
+act go Exit
+auto
+act go ShackDoor
+auto
+act use Slim
+auto
+act go RightDoor
+auto
+act go BackDoor
+auto
+act go Unseen Exit
+auto
+act go CrossWalk
+auto
+act go Mike's house
+auto
+act use Bench
+auto
+act go SideWalk
+auto
+act go Section 4
+auto
+act go Sheriff Door
+auto
+prefer investigation
+prefer rumor
+prefer strange
+act use Sheriff
+auto
+act go Exit
+auto
+act go Morgue Door
+auto
+prefer Rita
+prefer hospital
+act use Reception Window!
+auto
+act use Reception Window!
+auto
+act use Morgue Door
+auto
+act use Freezer
+auto
+act look Body on the table
+auto
+act use File Cabinet
+auto
+act use File Cabinet
+auto
+act go Hall
+auto
+act go Exit
+auto
+act go Left SideWalk
+auto
+act go Section 3
+auto
+act go Gate
+auto
+act go Left Wall
+auto
+act go room311
+auto
+act go room310
+auto
+act go room311
+auto
+prefer helloagain
+prefer MinnieTwo
+prefer Insightful
+act use Look
+auto
+act go room312
+auto
+act go room313
+auto
+act go room312
+auto
+act go Sidewalk right
+auto
+act go Sidewalk right
+auto
+act go Sidewalk near
+auto
+act go Section 4
+auto
+act go Morgue Door
+auto
+act use Morgue Door
+auto
+act use File Cabinet
+auto
+act use Body on the table
+auto
+act use File Cabinet
+auto
+act go Hall
+auto
+act go Exit
+auto
+act go Left SideWalk
+auto
+act go Section 3
+auto
+act go Gate
+auto
+act go Left Wall
+auto
+act go room314 left
+auto
+act go CELL 6, 1
+auto
+act go CELL 5, 2
+auto
+act go CELL 5, 3
+auto
+act go CELL 5, 4
+auto
+act go CELL 4, 4
+auto
+act go CELL 3, 5
+auto
+act go CELL 4, 5
+auto
+act go CELL 4, 6
+auto
+act go CELL 5, 6
+auto
+act go CELL 6, 6
+auto
+act go CELL 6, 7
+auto
+act go CELL 6, 8
+auto
+dump b4
+hold GlassKey
+dump held
+act use CELL 5, 8
+dump used
+wait 2000
+dump used2
+wait 15000
+auto
+act go CELL 4, 8
+auto
+act go CELL 4, 7
+auto
+act go CELL 3, 7
+auto
+act go CELL 3, 6
+auto
+act go CELL 2, 6
+auto
+act go CELL 2, 7
+auto
+act go CELL 3, 8
+auto
+act go CELL 2, 8
+auto
+wait 20000
+act go Mirror
+auto
+wait 20000
+act go Right
+auto
+wait 15000
+act go CELL 2, 7
+auto
+act go CELL 2, 6
+auto
+act go CELL 3, 6
+auto
+act go CELL 3, 7
+auto
+act go CELL 4, 7
+auto
+act go CELL 4, 8
+auto
+act go CELL 5, 8
+auto
+act go CELL 6, 8
+auto
+act go CELL 6, 7
+auto
+act go CELL 6, 6
+auto
+act go CELL 5, 6
+auto
+act go CELL 4, 6
+auto
+act go CELL 4, 5
+auto
+act go CELL 3, 5
+auto
+act go CELL 4, 4
+auto
+act go CELL 5, 4
+auto
+act go CELL 5, 3
+auto
+act go CELL 5, 2
+auto
+act go CELL 6, 1
+auto
+act go CELL 7, 1
+auto
+wait 15000
+go 45 420
+auto
+wait 15000
+act use Ik and Uk
+auto
+wait 15000
+act go Out
+auto
+wait 15000
+act go Exit OpenMouth
+auto
+wait 20000
+act go 806 (left)
+auto
+wait 15000
+act go Left
+auto
+wait 15000
+act use WheelMachine
+auto
+wait 30000
+hold Magnet
+wait 2000
+act use WheelMachine
+auto
+wait 30000
+act go Right
+auto
+wait 15000
+act go Right
+auto
+wait 15000
+act go 801 (front)
+auto
+wait 15000
+act go Main CatWalk (to map)
+auto
+wait 15000
+act go Government Hall
+auto
+wait 20000
+act go room903
+auto
+wait 30000
+wait 15000
+act use NPC: Dark Justice
+auto
+wait 90000
+act use BodyStalk Left ( privileged worker )
+auto
+wait 40000
+act use Data Card on Ground
+auto
+wait 40000
+act use Life Force Leech
+auto
+wait 40000
+act use Keeper of Soul
+auto
+wait 60000
+act go Exit
+auto
+wait 15000
+hold DataCard
+wait 2000
+act use Counter
+auto
+wait 30000
+act go 801 (front)
+auto
+wait 30000
+act go Main CatWalk (to map)
+auto
+wait 30000
+act go weaponary
+auto
+wait 30000
+act go WeaponryDoor (1003)
+auto
+wait 30000
+act use Argran
+auto
+wait 30000
+act go Door
+auto
+wait 30000
+act go Right Path (1004)
+auto
+wait 30000
+act go Temple (1005)
+auto
+wait 30000
+act use Altar/High Priestess
+auto
+wait 30000
+act look Book
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go Right path (1006)
+auto
+wait 30000
+prefer news
+act use Guard
+auto
+wait 30000
+act go Left Exit
+auto
+wait 30000
+act go Left Path (1001)
+auto
+wait 30000
+act go Left Path (605)
+auto
+wait 30000
+act go Food Hall
+auto
+wait 30000
+act go Food Hall
+auto
+wait 30000
+act use BarTender/Body Stalk
+auto
+wait 30000
+act use Dark Food
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go Left Exit
+auto
+wait 30000
+act go Power Center
+auto
+wait 30000
+hold DataCard
+act use Counter
+auto
+wait 30000
+act go 807 (right)
+auto
+wait 30000
+go 45 420
+auto
+wait 30000
+prefer know
+prefer rightnight
+act use Ik and Uk
+auto
+wait 30000
+act go Zipper 809
+auto
+wait 30000
+hold DarkFood
+act use Ogre
+auto
+wait 30000
+act go Right Exit to 810
+auto
+wait 30000
+act use Keeper
+auto
+wait 30000
+go 40 240
+auto
+wait 30000
+act go Left Exit to 808
+auto
+wait 30000
+act go Out
+auto
+wait 30000
+act go Exit OpenMouth
+auto
+wait 30000
+act go 801 (front)
+auto
+wait 30000
+act go Main CatWalk (to map)
+auto
+wait 30000
+act go Government Hall
+auto
+wait 30000
+act go room902
+auto
+wait 30000
+hold DataCard
+act use Trooper
+auto
+wait 30000
+drop
+wait 2000
+auto
+wait 30000
+act use Light
+auto
+wait 30000
+act go room901
+auto
+wait 30000
+act go room605
+auto
+wait 30000
+act go Portal
+auto
+wait 30000
+act go Section 3
+auto
+wait 30000
+act go Gate
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+act use LookWheel
+auto
+wait 30000
+auto
+wait 30000
+act use Prize
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+act go Sidewalk near
+auto
+wait 30000
+act go DarkWorld
+auto
+wait 30000
+act go Power Center
+auto
+wait 30000
+hold DataCard
+act use Counter
+auto
+wait 30000
+act go 806 (left)
+auto
+wait 30000
+act go Left
+auto
+wait 30000
+hold WheelCreature
+act use WheelMachine Slot
+auto
+wait 30000
+drop
+auto
+wait 30000
+act go Right
+auto
+wait 30000
+act go Right
+auto
+wait 30000
+act go 801 (front)
+auto
+wait 30000
+act go Main CatWalk (to map)
+auto
+wait 30000
+act go Food Hall
+auto
+wait 30000
+act go Recreation Centre
+auto
+wait 30000
+act use Ego Massager
+auto
+wait 30000
+act use Power door control
+auto
+wait 30000
+act go Power Door
+auto
+wait 30000
+act go Cave
+auto
+wait 30000
+act use Goth/Body Stalk
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go Path
+auto
+wait 30000
+act go Left Exit
+auto
+wait 30000
+act go Portal
+auto
+wait 30000
+act go Section 3
+auto
+wait 30000
+act go Gate
+auto
+wait 30000
+act go Left Wall
+auto
+wait 30000
+act go room311
+auto
+wait 30000
+act go room310
+auto
+wait 30000
+hold Ego
+act use Gargan
+auto
+wait 30000
+drop
+act go room313
+auto
+wait 30000
+act go room312
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+act go Sidewalk near
+auto
+wait 30000
+act go DarkWorld
+auto
+wait 30000
+act go Food Hall
+auto
+wait 30000
+act go Recreation Centre
+auto
+wait 30000
+act go Power Door
+auto
+wait 30000
+act go Cave
+auto
+wait 30000
+hold Pills
+act use Goth/Body Stalk
+auto
+wait 30000
+drop
+wait 3000
+auto
+wait 30000
+act use Goth/Body Stalk
+auto
+wait 30000
+prefer sixth
+prefer seventh
+prefer eighth
+prefer eleventh
+prefer twelfth
+prefer fourteenth
+prefer fifteenth
+prefer seventeenth
+act use Goth/Body Stalk
+auto
+wait 30000
+act use Magnet CrossBow
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go Path
+auto
+wait 30000
+act go Left Exit
+auto
+wait 30000
+act go Portal
+auto
+wait 30000
+act go Section 4
+auto
+wait 30000
+act look CAR
+auto
+wait 30000
+hold CoatHanger
+act use CAR
+auto
+wait 30000
+drop
+hold Quarter
+prefer Sheriff
+prefer two
+prefer one
+act use Phone
+auto
+wait 30000
+drop
+act go Sheriff Door
+auto
+wait 30000
+act use Desk
+auto
+wait 30000
+act use Desk
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go Left SideWalk
+auto
+wait 30000
+act go Mike's house
+auto
+wait 30000
+act use Bench
+auto
+wait 30000
+act go SideWalk
+auto
+wait 30000
+act go Section 2
+auto
+wait 30000
+act go PoolHallDoor
+auto
+wait 30000
+act use Jimmy Standing
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go BackDoor
+auto
+wait 30000
+act go Unseen Exit
+auto
+wait 30000
+act go CrossWalk
+auto
+wait 30000
+act go Section 3
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+act use Door
+auto
+wait 30000
+act go right
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+prefer excuse
+prefer knew
+prefer well
+act use Door
+auto
+wait 30000
+act go right
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+act look Window
+auto
+wait 30000
+hold Camera
+act use Window
+auto
+wait 30000
+drop
+act go right
+auto
+wait 30000
+act go Sidewalk near
+auto
+wait 30000
+act go Section 5
+auto
+wait 30000
+act use Dr. Sim's office
+auto
+wait 30000
+act go Left SideWalk to Map
+auto
+wait 30000
+act go Mike's house
+auto
+wait 30000
+act use Bench
+auto
+wait 30000
+act go SideWalk
+auto
+wait 30000
+act go Section 2
+auto
+wait 30000
+act go PoolHallDoor
+auto
+wait 30000
+act go Exit
+auto
+wait 30000
+act go ShackDoor
+auto
+wait 30000
+act use Slim
+auto
+wait 30000
+act go RightDoor
+auto
+wait 30000
+act go BackDoor
+auto
+wait 30000
+act go Unseen Exit
+auto
+wait 30000
+act go CrossWalk
+auto
+wait 30000
+act go DarkWorld
+auto
+wait 30000
+act go weaponary
+auto
+wait 30000
+act go WeaponryDoor (1003)
+auto
+wait 30000
+hold JacksGun
+act use Argran
+auto
+wait 30000
+drop
+act go Door
+auto
+wait 30000
+act go Left Path (605)
+auto
+wait 30000
+act go Portal
+auto
+wait 30000
+act go Section 3
+auto
+wait 30000
+act go Gate
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+hold BioGun
+act use LookTarget
+auto
+wait 30000
+drop
+act go Sidewalk left
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+hold CrossBow
+act use Ring
+auto
+wait 30000
+drop
+wait 3000
+auto
+wait 30000
+act use Ring
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+act go Sidewalk left
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+act go Sidewalk near
+auto
+wait 30000
+act go Section 5
+auto
+wait 30000
+act use Dr. Sim's office
+auto
+wait 30000
+wait 20000
+auto
+wait 30000
+act go Mike's house
+auto
+wait 30000
+act use Bench
+auto
+wait 30000
+act go SideWalk
+auto
+wait 30000
+act go DarkWorld
+auto
+wait 30000
+act go Power Center
+auto
+wait 30000
+hold DataCard
+act use Counter
+auto
+wait 30000
+act go 806 (left)
+auto
+wait 30000
+hold TargetCreature
+act use TargetMachine
+auto
+wait 30000
+drop
+act go Left
+auto
+wait 30000
+act go Left
+auto
+wait 30000
+hold RingCreature
+act use RingMachine
+auto
+wait 30000
+drop
+act go Right
+auto
+wait 30000
+act go Right
+auto
+wait 30000
+act go Right
+auto
+wait 30000
+act go 801 (front)
+auto
+wait 30000
+act go Main CatWalk (to map)
+auto
+wait 30000
+act go weaponary
+auto
+wait 30000
+act use Power Door Console
+auto
+wait 30000
+act go Power Door (1002)
+auto
+wait 30000
+act use Cranial Wrench
+auto
+wait 30000
+act go Way out
+auto
+wait 30000
+act go Left Path (605)
+auto
+wait 30000
+act go Government Hall
+auto
+wait 30000
+act go room903
+auto
+wait 30000
+act use Cabinet
+auto
+wait 30000
+act use Scroll
+auto
+wait 30000
+act go room901
+auto
+wait 30000
+act go room605
+auto
+wait 30000
+act go Portal
+auto
+wait 30000
+act go Section 5
+auto
+wait 30000
+act go Right SideWalk to Paul's house
+auto
+wait 30000
+hold CranialWrench
+act use Faucet
+auto
+wait 30000
+drop
+wait 10000
+auto
+wait 30000
+act go Door to Paul's Bedroom
+auto
+wait 30000
+act look Markings
+auto
+wait 30000
+act use BookCase
+auto
+wait 30000
+wait 15000
+auto
+wait 30000
+act go BookCase
+auto
+wait 30000
+act use KeyChain
+auto
+wait 30000
+wait 20000
+auto
+wait 30000
+wait 5000
+auto
+wait 30000
+act go Left SideWalk
+auto
+wait 30000
+hold KeyChain
+act use Hardware Store
+auto
+wait 30000
+drop
+wait 5000
+auto
+wait 30000
+act use Fire Alarm
+auto
+wait 30000
+wait 20000
+auto
+wait 30000
+act go Right SideWalk to Paul's house
+auto
+wait 30000
+act go Right SideWalk
+auto
+wait 30000
+act go Door
+auto
+wait 30000
+auto
+wait 30000
+act use Desk
+auto
+wait 30000
+act use Desk
+auto
+wait 30000
+act go Rita's bedroom
+auto
+wait 30000
+act use Business Card
+auto
+wait 30000
+act go Door
+auto
+wait 30000
+act go Right Exit to 508
+auto
+wait 30000
+act go LeftSideWalk
+auto
+wait 30000
+act go Left SideWalk
+auto
+wait 30000
+act go Left SideWalk to Map
+auto
+wait 30000
+act go Section 3
+auto
+wait 30000
+act go Gate
+auto
+wait 30000
+act go Left Wall
+auto
+wait 30000
+act go room311
+auto
+wait 30000
+act go room310
+auto
+wait 30000
+act go room311
+auto
+wait 30000
+hold BusCard
+act use Look
+auto
+wait 30000
+wait 60000
+auto
+wait 30000
+act go room312
+auto
+wait 30000
+act go room313
+auto
+wait 30000
+act go room312
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+act go Sidewalk right
+auto
+wait 30000
+act go Sidewalk near
+auto
+wait 30000
+act go Mike's house
+auto
+wait 30000
+act go Front Door
+auto
+wait 30000
+act go Kitchen
+auto
+wait 30000
+act go BEDROOM DOOR
+auto
+wait 30000
+act use MIRROR
+auto
+wait 30000
+wait 8000
+auto
+wait 30000
+act use MIRROR
+auto
+wait 30000
+act go MIRROR
+auto
+wait 30000
+act use ShoeBox
+auto
+wait 30000
+act use Sword
+auto
+wait 30000
+act use Sword
+auto
+wait 30000
+act go Door
+auto
+wait 30000
+act use MOM
+auto
+wait 30000
+wait 30000
+auto
+wait 30000
+act use RITA
+auto
+wait 30000
+wait 30000
+auto
+wait 30000
+act go ARCHWAY
+auto
+wait 30000
+act use Power door control
+auto
+wait 30000
+wait 20000
+auto
+wait 30000
+act go Power door
+auto
+wait 30000
+act go Path
+auto
+wait 30000
+act go Power Center
+auto
+wait 30000
+hold DataCard
+act use Counter
+auto
+wait 30000
+act go 807 (right)
+auto
+wait 30000
+go 610 420
+auto
+wait 30000
+act go CELL 4, 1
+auto
+wait 30000
+act go CELL 3, 1
+auto
+wait 30000
+act go CELL 3, 2
+auto
+wait 30000
+act go CELL 3, 3
+auto
+wait 30000
+act go CELL 3, 4
+auto
+wait 30000
+act go CELL 2, 3
+auto
+wait 30000
+act go CELL 2, 4
+auto
+wait 30000
+act go CELL 2, 5
+auto
+wait 30000
+act go CELL 3, 6
+auto
+wait 30000
+act go CELL 2, 6
+auto
+wait 30000
+act go CELL 2, 7
+auto
+wait 30000
+act go CELL 3, 8
+auto
+wait 30000
+act go CELL 2, 8
+auto
+wait 30000
+act go Right
+auto
+wait 30000
+act go CELL 2, 7
+auto
+wait 30000
+act go CELL 2, 6
+auto
+wait 30000
+act go CELL 3, 6
+auto
+wait 30000
+act go CELL 3, 7
+auto
+wait 30000
+act go CELL 4, 7
+auto
+wait 30000
+act go CELL 4, 8
+auto
+wait 30000
+act go CELL 5, 8
+auto
+wait 30000
+act go CELL 6, 8
+auto
+wait 30000
+act go CELL 6, 7
+auto
+wait 30000
+act go CELL 6, 6
+auto
+wait 30000
+act go CELL 5, 6
+auto
+wait 30000
+act go CELL 4, 6
+auto
+wait 30000
+act go CELL 4, 5
+auto
+wait 30000
+act go CELL 3, 5
+auto
+wait 30000
+act go CELL 4, 4
+auto
+wait 30000
+act go CELL 5, 4
+auto
+wait 30000
+act go CELL 5, 3
+auto
+wait 30000
+act go CELL 5, 2
+auto
+wait 30000
+act go CELL 6, 1
+auto
+wait 30000
+act go CELL 7, 1
+auto
+wait 30000
+act go Exit OpenMouth
+auto
+wait 30000
+hold Scroll
+act use Slot
+auto
+wait 30000
+drop
+wait 5000
+auto
+wait 30000
+hold Light
+act use Receptacle
+auto
+wait 30000
+drop
+wait 5000
+auto
+wait 30000
+hold Sword
+act use Cable
+auto
+wait 30000
+wait 60000
+auto
+wait 30000
+auto
+wait 30000
+wait 60000
+auto
+wait 30000
+act go Door to Room 1001!
+wait 20000

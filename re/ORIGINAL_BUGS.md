@@ -52,6 +52,7 @@ Sorted by how much a player would notice.
 - **Rests on:** run (room 601: engine and original give the same pixels, about 130 of them background).
 
 ### 5. Four "second time" lines are never heard
+- **Gabriel, 23 Dec:** parked for the end (`PORT_WORKLIST.md` P108); first check whether the lines ever show up on their own.
 - **23 Dec:** searched all game resources and files again: the four flags appear only in the conditions that test
   them and in the variable list (start value 0). No script or conversation sets them.
 - **In play:** looking again repeats the first description.

@@ -158,3 +158,5 @@ of this conversation is running. Nothing asked of Gabriel is pending.
 **17 Dec: frames compare.** `tools/frames_compare.py SESSION` compares the screen of both sides at every checkpoint (settled picture, animated parts and Mike's scaling sorted out; `harness/frames_known.txt`); `harness/check.sh` now runs it too. Next step of P069: a sweep over many rooms (enter each room on both sides, compare the settled first picture). See `TRACE_COMPARE.md`.
 
 **18 Dec: the gate saves the original's results.** `harness/check.sh` keeps them in `analysis/orig-cache/` (named by a hash of the session and of the tools that produce them) and reads them on the next run: about 4 minutes instead of 23. `DS2_FRESH=1` runs the original again. Details in `re/TRACE_COMPARE.md`, "Saved original results in the gate".
+
+**23 Dec: full playthrough.** `tools/playthrough.py` plays the engine from a new game to the end credits (about 3 minutes); it is not part of `check.sh`. See `harness/PLAYTHROUGH.md`.
