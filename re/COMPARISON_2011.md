@@ -254,7 +254,7 @@ Settles the three "unverified" rows of "Game tick and walking".
 | Mirror section | affine reflection of the player's position (`PosX=`, `PosY=` three coefficients each, divided by 256), facing from `ScaleVal=`, clip rectangle `ClipXY=`, condition `Cond=` | parsed, never applied (`updateStatus()` returns false); `Cond=` is rejected as an unknown key | **differs** (not implemented): implement from `1038:01e4` |
 | Palette section | `StartIndex`/`EndIndex` give the range rotated every tick while the entry's condition holds | parsed, never applied | **differs** (not implemented): implement from `1080:01de` |
 | Music section | first entry whose conditions hold plays | `RoomConfigMusic` | **faithful** in outline (checked with `music.cpp`) |
-| Entry video and `T`/`cut`/`abh` rules | transitions are named `T...`, cut-scenes `cut...` or `abh...`; options skip them; sizes 320 by 240 at the top left, centred, or doubled | `Movie::play(file, x, y)` with a fixed doubling switch | **differs**: add the skip rules and the three sizes |
+| Entry video and `T`/`cut`/`abh` rules | transitions are named `T...`, cut-scenes `cut...` or `abh...`; options skip them; sizes 320 by 240 at the top left, centred, or doubled | `Movie::play(file, x, y)` with a fixed doubling switch | **differs**: add the skip rules and the three sizes (added 23 Dec as game options, P033) |
 
 ## Palette effects and the pause screen (compared 14 Nov, against contracts `1080_02f0`, `038a`, `041a`, `01de`)
 
@@ -289,7 +289,7 @@ Settles the three "unverified" rows of "Game tick and walking".
 |---|---|---|---|
 | Save file | scrambled `DS2SGnn.SAV` (key `0x4E16A83F`), room, position, facing, cursor mode, speed, 330 variables, 50 conversation-state blocks (`STRUCTS.md`) | ScummVM's own save format (`SVMDARKSEED2` header, thumbnail, every object serialised) | **differs** by design; importing an original `.SAV` is possible from the contract, optional |
 | Titles and slots | ten slots in `DARKSEED.INI`, titles up to 32 characters | ScummVM save slots and names | **differs** by design |
-| Options (`PlayWave`, `PlayMidi`, `SkipTrans`, `AVImode`, `ReadSpeed`, `MidiType`, `DialogOpt`) | seven INI values | ScummVM volumes, subtitles, talk speed, GM/FM mode | **differs** by design; `SkipTrans` has no counterpart |
+| Options (`PlayWave`, `PlayMidi`, `SkipTrans`, `AVImode`, `ReadSpeed`, `MidiType`, `DialogOpt`) | seven INI values | ScummVM volumes, subtitles, talk speed, GM/FM mode | **differs** by design; `SkipTrans` became a game option 23 Dec (P033) |
 | Keys | arrows / number pad / I K J L move the pointer; Space cycles the cursor mode; Esc quits; M, D switch sound; P pauses; F1 help; F2, F6, F7, F8 dialogs | F5 opens the ScummVM menu; Esc ends a talk; Space cycles the cursor | **faithful** for Space; the rest **differs** by design |
 | Credits (room 999) | scroll `DS2RUN.HDR` two pixels a tick, then quit | not implemented | **differs** (missing): implement when needed |
 | Cursors | `cHand`, `cUseIt`, `cLook`, `cLookAt`, `c4Ways`; script `Cursor=` replaces the use cursor | `oCursor` is unimplemented | **differs**: implement `Cursor=` |

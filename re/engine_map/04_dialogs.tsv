@@ -10,6 +10,6 @@
 1010:07c6	matches	mike.cpp::Mike::go		Cell conversion, same-cell rule and the walk after it (P019, P021, 17 Dec)
 1010:08a2	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
 1010:0938	notneeded			Windows file dialog, About box, test and debug dialogs, small helper
-1010:0a44	replaced	options.cpp	P039	DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart)
-1010:0ae0	replaced	options.cpp	P039	DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart)
+1010:0a44	replaced	options.cpp	P039	DARKSEED.INI options: ScummVM options (SkipTrans is the game option skip_transitions, P033)
+1010:0ae0	replaced	options.cpp	P039	DARKSEED.INI options: ScummVM options (SkipTrans is the game option skip_transitions, P033)
 1010:0b72	notneeded			Windows file dialog, About box, test and debug dialogs, small helper

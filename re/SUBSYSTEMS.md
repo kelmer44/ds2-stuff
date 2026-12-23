@@ -56,7 +56,7 @@ Engine markers: 🟢 same as the original (how it was checked is in the worklist
 | Walking and the path finder | 🟡 | The path search is the original's (checked against the original on 10 walks); the walkable threshold variable, step length and facing still differ. | P020-P022 |
 | Game variables and conditions | 🟠 | Confirmed by running the original's own routines (351 cases, `emu_variables.py`): the engine's guessed numbers for `*`, `+`, `@` are wrong, plain names are tested differently, three prefixes are missing, values are 8-bit instead of signed 16-bit, and the ten-term and empty-list rules are absent. The original's rules are now known exactly and are written in the contract model. | P006-P009 |
 | Script and room files | 🟠 | Unknown keys make the engine fail instead of being ignored; one workaround hides the player where the original does not; the default animation frame numbering is off by one. | P010-P014 |
-| Entering rooms and videos | 🟠 | Placement and colours agree since 22 Dec. The two mirror videos of room 315 no longer crash (22 Dec; checked in the engine, the cut checked in Windows' own player). The video size and skip options are not offered; the missing-video case is not compared. | P033, P101 |
+| Entering rooms and videos | 🟠 | Placement and colours agree since 22 Dec. The two mirror videos of room 315 no longer crash (22 Dec; checked in the engine, the cut checked in Windows' own player). The skip and centered-video options are ScummVM game options since 23 Dec (🟡 run in the test harness, not compared on screen); the missing-video case is not compared. | P033, P101 |
 | Clicks and verbs | 🟡 | The click rules agree since 22 Dec: the first true block, the next object when none is, the two rooms that use the use list, walking to the spot first and the cursor a block hands over. Partly checked against the original. The hover cursor and the cursors over the inventory bar agree too. | |
 | Conversations | 🟠 | Checked against all 51 conversation files: the engine's simple conditions are enough (all are one variable name, no arithmetic). Differences: one reply in CONV0032 (the weapons maker on the missing Sword) is switched off in the original and spoken by the engine, by choice. | P028-P030, P058 |
 | Speech, effects and music | 🟠 | Music agrees. The speech queue, its variable (1, 2, 0) and the subtitle hold agree since 22 Dec (line timing 🟡: checked on the opening talk). Subtitles show when speech is muted (22 Dec). The random ambient effects in the later rooms and the three-at-a-time limit on effects agree too (22 Dec); subtitles have the one-pixel black shadow and use the Windows System font when the player supplies it (22 Dec), ScummVM's font otherwise. | P031, P032, P048, P087 |
@@ -470,8 +470,7 @@ calls one big routine that moves the whole game forward one step. Nothing else r
 **What one step does, in order** (read from the code; ✅ for the parts marked, the rest is only skimmed):
 1. Ignore the call unless it comes from the game's own timer. A flag stops it running twice at once.
 2. Keep the sound going (the audio helpers are called every step).
-3. While a video plays, only watch it: when Windows says it finished, the game closes the video, sets a flag (room 0x5dd marks a
-   special case) and goes on. Nothing else moves during a video.
+3. While a video plays, only watch it: when Windows says it has stopped, the game closes the video and goes on. In the intro room, a video that stopped before its end (a key or left click) also leaves out the videos after it; entering a room or loading a game forgets this ✅ (run on the original's code with a stand-in for Windows' player, and in our engine, where a game option can turn it off). Nothing else moves during a video.
 4. In rooms above 600 (the intro movie room 1501 and the dark-world rooms), while no video plays, when a timer has run out the game plays a random sound effect named `SEnnn` and sets the timer 12 to 14 seconds ahead (the timer starts at zero, so the first one comes at once). Most rooms pick from `SE130` to `SE132`; a few pick from `SE133` to `SE135`, room 809 from `SE136` to `SE138`, and room 1005 plays none. ✅ read in the assembly; the intro's sound effects are exactly this, seen by comparing the original's and the engine's sounds. The engine does the same since 17 Dec (`Events::playAmbientSound`, committed).
 5. **Animated things.** For every sprite of the room (the 0x685-byte nodes): if its condition is true and a random number falls
    inside its `Status=` window (second and third numbers, `0 32767` means always), it shows the current frame, plays the effect or speech sound
@@ -622,6 +621,10 @@ Enter on subtitles and in conversations, up and down in conversations, any key e
 
 **What it does.** Seven choices live in a small settings file next to the game (`DARKSEED.INI`, section "Options"): sound on, music on, skip transitions, video size,
 read speed, MIDI type and the dialog option (speech and subtitles). They are read at start-up and written back when the window closes.
+
+**The video choices.** "Skip transition animations" leaves out the videos whose name starts with T (the ways between places). A command line switch (`/sc`) leaves
+out cut scenes (names starting `cut` or `abh`, which takes the opening logos too). The video size is one of: full screen (the default), 320 by 240 in the middle,
+or doubled; the first and last look alike. A skipped video is simply not opened: everything else the room or action says still happens. 🟡 (read from the program)
 
 **How it works.**
 1. The play-settings window shows the seven choices as check boxes and radio buttons, plus two sliders for the digital-sound volume and the music volume (0 to 255).

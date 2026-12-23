@@ -735,7 +735,7 @@
   "name": "inferred_read_options",
   "status": "replaced",
   "engine": "",
-  "notes": "ENGINE: replaced P039: DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart)",
+  "notes": "ENGINE: replaced P039: DARKSEED.INI options: ScummVM options (SkipTrans is the game option skip_transitions, P033)",
   "cluster_name": "",
   "cluster": "dialogs"
  },
@@ -755,7 +755,7 @@
   "name": "inferred_write_options",
   "status": "replaced",
   "engine": "",
-  "notes": "ENGINE: replaced P039: DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart)",
+  "notes": "ENGINE: replaced P039: DARKSEED.INI options: ScummVM options (SkipTrans is the game option skip_transitions, P033)",
   "cluster_name": "",
   "cluster": "dialogs"
  },
@@ -1929,7 +1929,7 @@
   "name": "inferred_start_room_media",
   "status": "ported",
   "engine": "events.cpp::Events::roomGo/roomEnter, movie.cpp::Movie::play",
-  "notes": "AVI video start (OPEN avivideo, play vfw ...); unread | finds the entry record matching FromRoom and true condition; fixes palette (flag +0x14 bit 0), starts the AVI named in Anim= (names beginning with T/t play full screen 0,0,320,240) via MCI; MCI part unread | ENGINE: differs P033: Entry video placement and colours agree (P033); the options that skip transition and cut-scene videos are not offered",
+  "notes": "AVI video start (OPEN avivideo, play vfw ...); unread | finds the entry record matching FromRoom and true condition; fixes palette (flag +0x14 bit 0), starts the AVI named in Anim= (names beginning with T/t play full screen 0,0,320,240) via MCI; MCI part unread | ENGINE: differs P033: Entry video placement, colors and the three video options agree (P033). The skip after a broken-off video in room 1501 is in (23 Dec). Left: the engine lets a key or click stop entry videos, which the original waits for",
   "cluster_name": "game tick",
   "cluster": "script and rooms"
  },
@@ -1955,7 +1955,7 @@
   "name": "inferred_run_room_entry",
   "status": "ported",
   "engine": "events.cpp::Events::roomGo/roomEnter",
-  "notes": "exit/room-change variables (FromRoom, LastAction); unread | ENGINE: differs P033: Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing",
+  "notes": "exit/room-change variables (FromRoom, LastAction); unread | ENGINE: differs P033: Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos are game options since 23 Dec; the room 1501 skip is in (23 Dec). Entry videos can be broken off in the engine only",
   "cluster_name": "game tick",
   "cluster": "script and rooms"
  },
@@ -1992,7 +1992,7 @@
   "name": "inferred_enter_room",
   "status": "ported",
   "engine": "events.cpp::Events::roomGo/roomEnter",
-  "notes": "builds GL00_%X%02d.000 from room/100 and room%100, loads that glue file, then OBJ file; partly read | builds GL00_%X%02d.000 and loads it, loads ROOM file via 1048:1f6e and OBJ file via 1048:093e, loads WALKMAP bitmap into a 80x48 grid at room+0x52 (8 border columns each side), loads per-frame images through 1070:0000, creates the sprite records; helpers 1078:03be/0106/00ca unread | ENGINE: differs P033: Entry choice, start position and room start agree; skip rules for entry videos are missing; sprites are left out by LoadCond= on entering (P095)",
+  "notes": "builds GL00_%X%02d.000 from room/100 and room%100, loads that glue file, then OBJ file; partly read | builds GL00_%X%02d.000 and loads it, loads ROOM file via 1048:1f6e and OBJ file via 1048:093e, loads WALKMAP bitmap into a 80x48 grid at room+0x52 (8 border columns each side), loads per-frame images through 1070:0000, creates the sprite records; helpers 1078:03be/0106/00ca unread | ENGINE: differs P033: Entry choice, start position and room start agree; the video skip options and the room 1501 skip are in since 23 Dec; sprites are left out by LoadCond= on entering (P095)",
   "cluster_name": "game tick",
   "cluster": "script and rooms"
  },
@@ -2016,7 +2016,7 @@
   "name": "inferred_enter_room_and_start",
   "status": "ported",
   "engine": "events.cpp::Events::roomGo/roomEnter",
-  "notes": "SysMapBlock handling; unread | ENGINE: differs P033: Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing",
+  "notes": "SysMapBlock handling; unread | ENGINE: differs P033: Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos are game options since 23 Dec; the room 1501 skip is in (23 Dec). Entry videos can be broken off in the engine only",
   "cluster_name": "game tick",
   "cluster": "script and rooms"
  },
@@ -2338,7 +2338,7 @@
   "name": "inferred_video_destination_text",
   "status": "ported",
   "engine": "movie.cpp::Movie::play",
-  "notes": "ENGINE: matches P033: A half-sized video at 0,0 fills the screen (the default video size), others keep their rectangle (P033); the other two video sizes are not offered",
+  "notes": "ENGINE: matches P033: A half-sized video at 0,0 fills the screen, or is centered with the game option (P033); the other two size choices look the same as each other",
   "cluster_name": "",
   "cluster": "text and cursors"
  },

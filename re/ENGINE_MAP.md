@@ -49,8 +49,8 @@ Totals: matches 85, differs 32, missing 4, replaced 81, notneeded 62, unknown 0 
 | `1010:07c6` start_walk | matches | mike.cpp::Mike::go |  | Cell conversion, same-cell rule and the walk after it (P019, P021, 17 Dec) |
 | `1010:08a2` ABOUT_DLG_PROC | notneeded |  |  | Windows file dialog, About box, test and debug dialogs, small helper |
 | `1010:0938` testing_dialog_proc | notneeded |  |  | Windows file dialog, About box, test and debug dialogs, small helper |
-| `1010:0a44` read_options | replaced | options.cpp | P039 | DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart) |
-| `1010:0ae0` write_options | replaced | options.cpp | P039 | DARKSEED.INI options: ScummVM options (SkipTrans has no counterpart) |
+| `1010:0a44` read_options | replaced | options.cpp | P039 | DARKSEED.INI options: ScummVM options (SkipTrans is the game option skip_transitions, P033) |
+| `1010:0ae0` write_options | replaced | options.cpp | P039 | DARKSEED.INI options: ScummVM options (SkipTrans is the game option skip_transitions, P033) |
 | `1010:0b72` add_clamped_byte | notneeded |  |  | Windows file dialog, About box, test and debug dialogs, small helper |
 
 ## dialogs and saves
@@ -144,10 +144,10 @@ Totals: matches 85, differs 32, missing 4, replaced 81, notneeded 62, unknown 0 
 | `1048:19fc` parse_entry_section | differs | roomconfig.cpp, script.cpp (XYRoom) | P059 | Read 16 Dec (not run). Entry-section XYRoom: x, y, facing (the fourth number overwrites the third) and a flag that places the player at once instead of walking (read in 1048:24ee). The engine always walks (P059) |
 | `1048:1f6e` load_room | matches | room.cpp::Room::parse |  | Compared by reading on 15 Dec 2026 (not run). Room header keys agree (BackDrop, WalkMap with defaults 0 and 10, ScaleFactor, ObjXY, LocalVar, EntryStart, MusicStart/MirrorStart/PaletteStart/SpriteStart via parseConfig, EndID). The engine fails on any unknown key, the original ignores it (not seen in the data). Per-key argument parsing not compared |
 | `1048:21b0` unload_room | matches | room.cpp::Room::clear |  | Compared by reading on 15 Dec 2026 (not run). Same as 1028:01ea (room unload frees the room and resets local variables) |
-| `1048:24ee` start_room_media | differs | events.cpp::Events::roomGo/roomEnter, movie.cpp::Movie::play | P033 | Entry video placement and colours agree (P033); the options that skip transition and cut-scene videos are not offered |
-| `1048:2a50` run_room_entry | differs | events.cpp::Events::roomGo/roomEnter | P033 | Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing |
-| `1048:2b8e` enter_room | differs | events.cpp::Events::roomGo/roomEnter | P033 | Entry choice, start position and room start agree; skip rules for entry videos are missing; sprites are left out by LoadCond= on entering (P095) |
-| `1048:3236` enter_room_and_start | differs | events.cpp::Events::roomGo/roomEnter | P033 | Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos missing |
+| `1048:24ee` start_room_media | differs | events.cpp::Events::roomGo/roomEnter, movie.cpp::Movie::play | P033 | Entry video placement, colors and the three video options agree (P033). The skip after a broken-off video in room 1501 is in (23 Dec). Left: the engine lets a key or click stop entry videos, which the original waits for |
+| `1048:2a50` run_room_entry | differs | events.cpp::Events::roomGo/roomEnter | P033 | Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos are game options since 23 Dec; the room 1501 skip is in (23 Dec). Entry videos can be broken off in the engine only |
+| `1048:2b8e` enter_room | differs | events.cpp::Events::roomGo/roomEnter | P033 | Entry choice, start position and room start agree; the video skip options and the room 1501 skip are in since 23 Dec; sprites are left out by LoadCond= on entering (P095) |
+| `1048:3236` enter_room_and_start | differs | events.cpp::Events::roomGo/roomEnter | P033 | Entering a room: entry choice, entry video, start position; skip rules for T / cut / abh videos are game options since 23 Dec; the room 1501 skip is in (23 Dec). Entry videos can be broken off in the engine only |
 
 ## rooms and cursors
 
@@ -171,7 +171,7 @@ Totals: matches 85, differs 32, missing 4, replaced 81, notneeded 62, unknown 0 
 | `1058:0ae2` click_use | matches | events.cpp::Events::mouseClickedLeft/doObjectVerb | P036 | Compared by reading on 15 Dec 2026 (not run). Use click: same, use verb |
 | `1058:0b08` click_go | differs | events.cpp::Events::mouseClickedLeft/doObjectVerb | P036,P047,P098,P100 | Go click: object action, else walk to the spot (P047, P036). Not reached by a real click while an action is waiting or a room change is due (P047, run 22 Dec); no path means no walk (P098); floor not connected to the player is not walked to, by choice (P100) |
 | `1058:0be2` change_room | differs | events.cpp::Events::roomGo | P033 | Items put back, SysReadyExit and no video agree (P051); SysCall no longer holds the change (P103); no wait cursor |
-| `1058:0ca4` video_destination_text | matches | movie.cpp::Movie::play | P033 | A half-sized video at 0,0 fills the screen (the default video size), others keep their rectangle (P033); the other two video sizes are not offered |
+| `1058:0ca4` video_destination_text | matches | movie.cpp::Movie::play | P033 | A half-sized video at 0,0 fills the screen, or is centered with the game option (P033); the other two size choices look the same as each other |
 
 ## dialogs and options
 

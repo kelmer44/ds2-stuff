@@ -7,4 +7,4 @@
 1058:0ae2	matches	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036	Compared by reading on 15 Dec 2026 (not run). Use click: same, use verb
 1058:0b08	differs	events.cpp::Events::mouseClickedLeft/doObjectVerb	P036,P047,P098,P100	Go click: object action, else walk to the spot (P047, P036). Not reached by a real click while an action is waiting or a room change is due (P047, run 22 Dec); no path means no walk (P098); floor not connected to the player is not walked to, by choice (P100)
 1058:0be2	differs	events.cpp::Events::roomGo	P033	Items put back, SysReadyExit and no video agree (P051); SysCall no longer holds the change (P103); no wait cursor
-1058:0ca4	matches	movie.cpp::Movie::play	P033	A half-sized video at 0,0 fills the screen (the default video size), others keep their rectangle (P033); the other two video sizes are not offered
+1058:0ca4	matches	movie.cpp::Movie::play	P033	A half-sized video at 0,0 fills the screen, or is centered with the game option (P033); the other two size choices look the same as each other
