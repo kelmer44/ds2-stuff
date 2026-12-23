@@ -9,3 +9,11 @@ choose 1
 choose 0
 choose 1
 room 812 315
+choose 0
+choose 0
+choose 0
+choose 0
+choose 0
+choose 0
+choose 0
+choose 0

@@ -40,6 +40,8 @@ Rule: a difference with no entry here is a bug. Add the entry in the same change
 ## Decisions waiting for Gabriel
 
 - **P033 (videos that cannot be broken off) (23 Dec 2026), `undecided`:** the original plays entry videos (the ways between places, the opening logos) and videos in a small window while the game waits for them, and its own code has no way to stop them; the engine lets a key or a left click stop any video. Found by reading; whether Windows' player stops them by itself on a key or click is not checked.
+- **P112 (FM MIDI) (23 Dec 2026), `undecided`:** the original's settings window offers General MIDI (`<name>GM.MID`, the default) or FM MIDI (`<name>FM.MID`, drums on channel 16 and some parts left out); the engine always plays the General MIDI files.
+- **P110 (23 Dec 2026), `undecided`:** the original picks `SysRandom4` from 0 to 3, the engine from 0 to 4. With the engine's range the fifth wheel-of-fortune lines of room 308 can be heard; in the original they never are. Keep the fifth (fix of the original's slip), or match the original?
 - **P104 (22 Dec 2026), `undecided`:** our Italian disc has a damaged `T0703.AVI` that crashes ScummVM's video decoder. Leave it, or harden the shared decoder?
 - **P108 (23 Dec 2026), `undecided`, parked for the end:** five "second time" lines (court door, morgue door, clown, Mayor's car) never play because nothing sets their flags. The engine does the same as the original. Gabriel checks first whether they ever show up on their own.
 
@@ -80,6 +82,7 @@ the original's code on 16 Dec (`re/tools/emu_conv.py`, headless stand-in for Win
 
 | Id | Difference | Check |
 |---|---|---|
+| R1 | The original keeps the conversations' entry flags in its saves (P058); the engine never writes them, because `ConversationBox::saveLoad` does not call `Conversation::saveLoad` (found by reading, 23 Dec 2026). Used choices come back after a fresh start and a load | Open: not fixed, not run |
 | P062 | `FromRoom` and `Speaker` were not kept as variables. Now as the original (reference engine 22 Dec, committed); no script condition reads them | Fixed (status: open until confirmed in play) |
 | P065 | Mike is not drawn after entering a room until they move or turn; the original draws them (screen comparison, 16 Dec) | Fixed in the reference engine, 16 Dec (committed) |
 | P066 | Subtitles are drawn in the top-left corner; the original centres a 300-wide box, near the bottom or near the top depending on where Mike stands (disassembly, 16 Dec) | Fixed in the reference engine, 16 Dec (committed) |
@@ -156,6 +159,11 @@ the original's code on 16 Dec (`re/tools/emu_conv.py`, headless stand-in for Win
 | P106 | A conversation with `goto = exit, Greeting` was thrown away whole by the engine, so Goth could not be talked to (found 22 Dec 2026). The original ends the conversation at such a line. Fixed in the reference engine 23 Dec (staged, not committed) | Fixed (status: open until confirmed in play) |
 | P107 | Script conditions with `=NAME,n` lost every term after a run of spaces, so Pandora's reading looped for ever (found 23 Dec 2026). The original reads the whole line. Fixed in the reference engine 23 Dec (staged, not committed) | Fixed (status: open until confirmed in play) |
 | P107 (tab) | The original stops reading a condition or change at a tab: it ends a word at a tab but does not skip one, so what follows is lost (a tab at the start leaves no term, and the condition is false). The engine reads past tabs, as it did before. Taken as an obvious bug (Gabriel's rule: fix those), decided by Claude 23 Dec, **for Gabriel to confirm**. No such line has a tab in the Spanish, English, French or Italian data, so nothing differs in play; only a loose patch file (P002) could show it | Chosen (23 Dec 2026) |
+| P109 | No footstep sounds: the original plays `SE139`/`SE140` as Mike walks in rooms 603, 702, 703, 706, 801 to 903 and 905 to 1006 (found 23 Dec). Fixed in the reference engine 23 Dec (staged, not committed) | Fixed (status: open until confirmed in play) |
+| P110 | `SysRandom4` is 0 to 4 in the engine, 0 to 3 in the original (found 23 Dec, by reading) | Not decided (status: undecided) |
+| P111 | A `ShowMike` of 2 is not set back to 1 at the next step (found 23 Dec, by reading; only the way out of the mirror in room 315 writes 2) | To be fixed (status: open) |
+| P114 | When Mike walks into a room, the engine has him standing at the entry spot for one step before walking, and in some rooms the walking picture is then one ahead of the original's (found 23 Dec; cause not confirmed) | To be looked at (status: open) |
+| P113 | With videos shown at their original size, the border around the Indeo intro video `CUTSCN1A` was near-white; the original clears the screen to black. Fixed in the reference engine 23 Dec (staged, not committed); checked in the engine harness | Fixed (status: open until confirmed in play) |
 | P090 (pause) | The French and Italian programs draw 11 characters for the 5-letter pause word, so the original also draws the bytes after it; what Windows shows for them is unknown. The engine draws the word only (22 Dec 2026) | To be looked at (status: open) |
 | P104 | Entering room 703 of our Italian copy crashes on its damaged video (22 Dec 2026). The original's behaviour with it is unknown | To be looked at (status: undecided) |
 

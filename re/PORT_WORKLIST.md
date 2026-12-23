@@ -158,6 +158,71 @@ Size: S = a few lines or one small routine (hours), M = one routine plus a test 
 | P106 | reference-fix | S | `1068:1efe`, `1068:11da` | `Conversation::addAction` (`conversation.cpp`) | **Found 22 Dec in a headless playthrough.** `goto = exit, Greeting` (six lines, all in `CONV0024.TXT`) is taken as broken arguments, so the whole conversation is thrown away: talking to Goth in room 706 shows nothing and `GothMission` is never set, which the story needs. The original keeps the text as one unknown node name and so just ends the conversation. Fix: a target that does not begin with `(` must end the conversation, not fail the parse. Checked with a scratch patch: Goth talks and no other line of the file is rejected. **23 Dec: fixed in the reference engine (staged):** a target that does not start with `(` is taken whole. It is the only rejected line in the 51 conversation files (engine parser: 1 of 51 failed before, 0 after). | headless original: CONV0024 dialog sets `GothMission` and closes, second talk starts at `Brought`; harness: room 706, same, same list sizes; `conv_check.py` CONVS=CONV0024, 8 runs equal; gate passes. Not seen in play |
 | P107 | reference-fix | S | `1060:0652`, `1060:0222` | `Variables::parseTerms` (`variables.cpp`) | **Found 23 Dec in a headless playthrough.** On a line with a `=NAME,n` term the engine split at every space and ended the list at the first empty word, so runs of spaces dropped the rest of the line: giving Pandora the reading ticket repeated her first question for ever (`OBJ_0313.DAT`, 72 lines), and `OBJ_0308.DAT` (the wheel, 5 lines) had such lines too. **23 Dec: fixed in the reference engine (staged):** words are split at spaces, commas and tabs, empty ones skipped, and a `=NAME` word takes the next word as its value, as the original reads it. **Tab:** the original ends a line at a tab (a tab before a word gives an empty word); the engine reads past it, kept as the fix of an obvious bug (see `DEVIATIONS.md`). No condition or change line has a tab in the Spanish, English, French or Italian data (the only tabs indent the conversation files, before the key; German and the demo not checked). **Checked:** `var_check.py` with space runs and `=NAME, n` added (416 cases equal; the old code differs in 3 conditions and 52 changes); harness, room 313 with `HaveBusCard` 2 and `RingTossWon` 1: old code says the first line over and over until the time limit, new code runs the reading (`PandoraReading` 0 to 1, card used); the gate passes. **Not checked:** by hand; the later readings and the wheel in play. | emulator run + engine run |
 | P108 | decision | S | (game data) | `Variables` / room scripts (engine runs the data as it is) | **Parked for the end (Gabriel, 23 Dec): Gabriel first checks whether these ever play on their own.** Five "second time" lines are never heard because nothing in the data or the program sets their flags: `CourtDoorLooked` (DNA218/DNA361), `MorgueDoorTried` (DNA245), `TalkClown` (DNA125, the sicker clown) and `BriefcaseTaken` (DNA364, the hanger left in the car). Possible fix, not approved: court door set after the first look; morgue door when Mike tries the locked door; clown after the first look (a guess); car set where the break-in sets `MayorEvidenceTaken` (inferred: that looks like the intended flag). Gabriel remembers the sicker-clown line from playing the original. | Search of all glue resources, raw files and the EXE (Spanish; same counts in English, French, Italian data); two looks at the ticket booth give DNA124 both times in the headless original. Saves 6, 7, 8 in `re/BUG_SAVES.md` |
+| P109 | reference-fix | S | `1038:086e` (`1038:192b..1997`) | `Mike::playFootstep` (`mike.cpp`) | **Found 23 Dec (engine against decompilation).** While Mike walks, the original plays `SE139` on walking frame 4 and `SE140` on frame 8 (as plain effects, three channels in turn) in rooms 603, 702, 703, 706, 801 to 903 and 905 to 1006, only while `ShowMike` is set (`EraseMike` does not silence them). **23 Dec: fixed in the reference engine (staged).** The sound-on and text-only settings that gate the original's effects are ScummVM's volume settings here, as for every other effect. Not ported: the original also repeats the sound if it redraws Mike for another reason while he is on frame 4 or 8 (by reading, not run). | asm; 23 Dec, headless original (every plain-effect call logged) against the harness, same footstep sequence in rooms 603, 706, 801 and 1006 and none in 904; gate passes (four default sessions). `channels.py` sees only the original's first load of a sound, so sessions that walk in these rooms show a sound-count difference. Not heard in play |
+| P113 | reference-fix | S | `1048:24ee`, `1058:01e0` | `Movie::drawFrame` | **Found 23 Dec (Gabriel).** White border around `CUTSCN1A` when videos are shown at their original size; should be black. A true-color (Indeo) video brings no palette, so the border was picked from the previous video's (`CUTLOGOS`), an entry that is near-white on screen. **23 Dec: fixed in the reference engine (staged):** true-color frames take black from the palette they are reduced to; paletted videos still take the darkest of their own (pure black in every one of ours). `CUTSCN04/06/08/11` (not marked) keep the room around them, as before. | harness with the screen's real palette, 23 Dec: logos and intro black at original size |
+| P112 | unknown | S | `10a8:0a1e` | `Music::playMID` | **23 Dec.** The FM MIDI choice is missing; waiting for Gabriel. See `DEVIATIONS.md`. | contract; file comparison, 23 Dec |
+| P110 | decision | S | `1038:086e` (`1038:0d81..0da5`) | `Variables::reRollRandom` (`variables.cpp`) | **Found 23 Dec.** The original sets `SysRandom4` to the step's random number `& 3` (0 to 3); the engine picks 0 to 4. The script of room 308 has a block for 4, so the engine can play `DMN044` and `DSW007`, which the original never does (1 in 5 each time). Looks like a slip of the original. (The original also re-rolls both variables every step, the engine at each click; no effect found, as only click blocks read them.) | asm; data scan of `GL00_SCR.000`; not run |
+| P111 | reference-fix | S | `1038:086e` (`1038:0d5f..0d79`), `1038:1ade` | `Events::mainLoop` or `RoomConfigManager::updateStatus` | **Found 23 Dec.** A `ShowMike` of 2 is set back to 1 at the next step (and Mike redrawn); the engine leaves it at 2, so `Cond=ShowMike` stays false until a script sets it again. One place writes 2: the way out of the mirror in room 315 (`Change=*ShowMike`). | asm; data scan; engine grep; not run |
+| P114 | unknown | S | `1038:1ade`, `1038:086e` | `Mike` (walk started by a room's entry section) | **Found 23 Dec by `tools/walk_compare.py` over the sweep sessions.** On entering a room where Mike walks in, the engine records him standing at the entry spot before the first step; the headless original does not. In some entries the engine's walking picture is then one ahead for the rest of the walk (`sweep_706`, `sweep_510`, `block506`). Positions agree. Likely tied to the original's separate entry-time step (`1038:1ade`, its own counter `DS:16b0`), not confirmed. Not checked whether it can be seen. | walk compare |
+
+## Engine review findings (23 Dec 2026)
+
+Review of the engine at `65b34b3ea95`: bugs, static analysis, better use of ScummVM. **Found by reading and by Clang (`--analyze`, extra warnings); nothing was reproduced in the game or compared with the original.** `clang-tidy` and `cppcheck` were not installed. These rows are not counted in the table above. Sizes are estimates, as under State values. Paths are in `engines/darkseed2`.
+
+Fixing R1 or R2 changes the save format: `kSaveVersion` needs a bump, and loading must also refuse older versions, which `syncVersion` alone lets through.
+
+### Serious bugs
+
+| Item | State | Size | Finding | Where |
+|---|---|---|---|---|
+| R1 | needs-change | S | Conversation entry flags are not saved. `ConversationBox::saveLoad` is an empty `FIXME`, so `Conversation::saveLoad`, which does write the table, is never called. A fresh start forgets the used choices; loading mid-session carries the current ones into the loaded game. **P058 says the table is part of the save: that is wrong.** | `conversationbox.cpp:218` |
+| R2 | needs-change | S | `_sharedSprites` is not saved, so after a load a shared sprite whose conditions fail loses its picture (see P068, P105). | `roomconfig.cpp:1221` |
+| R3 | needs-change | S | The ScummVM menu allows a save on the title screen (loads with the buttons never loaded) and mid-conversation (the conversation is lost, see M4): only `SysCutScene` is checked. `Events::canSave()` covers conversations, not the title screen. | `darkseed2.cpp:367` |
+| R4 | needs-change | S | A video that fails to open leaves all sounds paused, so a line being spoken may never end. | `movie.cpp:103` |
+| R5 | needs-change | S | Each music change leaks the previous MIDI buffer, and the parser is reloaded without a mutex while the timer thread uses it. M1 would fix both. | `music.cpp:85` |
+| R6 | needs-change | S | A WAV that fails to decode is freed twice: `makeWAVStream` already deletes the stream. | `sound.cpp:84` |
+
+### Smaller bugs
+
+| Item | State | Size | Finding | Where |
+|---|---|---|---|---|
+| R7 | needs-change | S | `stopAll` keeps each channel's `soundVar` (and a reused channel is not reset), so it can later be written into a loaded or new game. | `sound.cpp:188` |
+| R8 | needs-change | S | A video restored from a save loses its fade and `ownColors` flags. | `movie.cpp:293` |
+| R9 | needs-change | S | No `engines/darkseed2/POTFILES`, so the `_()` and `_s()` strings are never translated. | engine folder |
+| R10 | needs-change | S | Wrapping an all-blank line does arithmetic on a null pointer. | `font.cpp:461` |
+| R11 | needs-change | M | Bad data is not handled: no bounds checks in the glue decompressor; bad BMP sizes `assert`; the `CONV0011` workaround can read past the arguments; cyclic `goto` or `fallthrough` entries can loop for ever. | `resources.cpp:170`, `sprite.cpp:240`, `conversation.cpp:309`, `:813` |
+| R12 | needs-change | S | Uninitialised members: `_itemVerb` (saved), `_itemRef`, `_itemCursor`, `TalkLine::_speakerNum`, `RoomConfigSprite::_animation`. | `events.cpp`, `talk.cpp`, `roomconfig.cpp` |
+| R13 | needs-change | S | `Events::setCursor` tests `_cursorMode` instead of its `cursor` argument (no effect today). | `events.cpp:1114` |
+
+### Static analysis
+
+| Item | State | Size | Finding | Where |
+|---|---|---|---|---|
+| R14 | needs-change | S | Analyzer warnings: values loaded into uninitialised fields; `scriptStateChanged` (looks like a false positive, initialize anyway); two dead stores. | `conversation.cpp:89`, `:118`, `roomconfig.cpp:40`, `events.cpp:263`, `movie.cpp:135` |
+| R15 | needs-change | S | One signed/unsigned comparison. | `roomconfig.cpp:424` |
+| - | - | - | 88 places missing `override`: already M2. | |
+
+### Better use of ScummVM
+
+| Item | State | Size | Finding | Where |
+|---|---|---|---|---|
+| R16 | needs-change | L | Make `Resources` / `GlueArchive` a `Common::Archive` in `SearchMan`; priorities give the loose-file override (P002). | `resources.cpp` |
+| R17 | needs-change | M | `Graphics::Palette` / `PaletteLookup` for `ColorLookup` and the video RGB cache. Use Euclidean distance and check how ties resolve (P061). | `colorlookup.cpp`, `movie.cpp` |
+| R18 | needs-change | S | `CursorMan.replaceCursor(const Graphics::Cursor *)` instead of copying the cursor. | `cursors.cpp:198` |
+| R19 | needs-change | S | Delete the F5 handling: the global keymap already takes F5. | `events.cpp:463` |
+| R20 | needs-change | S | Make Ctrl+F a keymap action (M3 covers F5 and Escape only). | `events.cpp` |
+| R21 | needs-change | L | `Common::String` / `Graphics::Font` instead of `TextLine` and the own font classes; line wrapping must stay the same (P079, P087). | `font.cpp` |
+| R22 | needs-change | S | `Common::StringTokenizer` instead of `argGet` / `argCount`; the unused `argGet(args, n)` also cuts the last character. | `datfile.cpp:174` |
+| R23 | needs-change | S | No `pauseEngineIntern` override, so hardware MIDI and videos without sound run on while paused. | `darkseed2.cpp` |
+| R24 | needs-change | S | `Colors.destroy()` is never called. | `darkseed2.cpp` |
+| - | - | - | `Audio::MidiPlayer` for `Music`: already M1. | |
+
+### Dead code
+
+| Item | State | Size | Finding | Where |
+|---|---|---|---|---|
+| R25 | needs-change | S | Delete: `TNDArchive`; `Palette::merge`, `addColor` (also wrong), `loadFromPAL555`, `makeSystemCompatible`; the `RoomConfig` wait timer and running state; `Music::setMidiMode`; `Room::_clipScale`; declarations with no definition (`getWalkMapArea`, `loadFromIDX(const Resource &)`, `playMID(const Resource &)`). | several |
+| R26 | needs-change | S | Remove the debug `warning("Save/Load: ...")`; it will show once R1 is fixed. | `conversation.cpp:926` |
 
 ## Engine code left for later (16 Dec 2026)
 

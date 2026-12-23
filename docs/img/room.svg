@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<rect width="760" height="300" fill="#fff"/>
+<polyline points="190,58 230,58" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="400,58 440,58" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="570,58 610,58" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="675,86 675,140" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="610,168 570,168" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="440,168 400,168" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="230,168 190,168" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="105,140 105,86" fill="none" stroke="#555" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="112" y="117" fill="#444" font-size="11">a click, a script</text>
+<rect x="20" y="30" width="170" height="56" rx="6" fill="#fdf0c8" stroke="#444"/>
+<text x="105" y="54" text-anchor="middle" fill="#111" font-weight="bold">XYRoom=x y room</text>
+<text x="105" y="70" text-anchor="middle" fill="#111" font-size="11">in a script</text>
+<rect x="230" y="30" width="170" height="56" rx="6" fill="#dbe8f8" stroke="#444"/>
+<text x="315" y="54" text-anchor="middle" fill="#111" font-weight="bold">Wait until idle</text>
+<text x="315" y="70" text-anchor="middle" fill="#111" font-size="11">LastAction 4, ReadyExit</text>
+<rect x="440" y="30" width="130" height="56" rx="6" fill="#dbe8f8" stroke="#444"/>
+<text x="505" y="54" text-anchor="middle" fill="#111" font-weight="bold">roomLeave</text>
+<text x="505" y="70" text-anchor="middle" fill="#111" font-size="11">drop room state</text>
+<rect x="610" y="30" width="130" height="56" rx="6" fill="#dbe8f8" stroke="#444"/>
+<text x="675" y="54" text-anchor="middle" fill="#111" font-weight="bold">parse</text>
+<text x="675" y="70" text-anchor="middle" fill="#111" font-size="11">ROOM and OBJ</text>
+<rect x="610" y="140" width="130" height="56" rx="6" fill="#dbe8f8" stroke="#444"/>
+<text x="675" y="164" text-anchor="middle" fill="#111" font-weight="bold">roomEnter</text>
+<text x="675" y="180" text-anchor="middle" fill="#111" font-size="11">picture, configs</text>
+<rect x="440" y="140" width="130" height="56" rx="6" fill="#dff2dc" stroke="#444"/>
+<text x="505" y="164" text-anchor="middle" fill="#111" font-weight="bold">Entry chunk</text>
+<text x="505" y="180" text-anchor="middle" fill="#111" font-size="11">first match</text>
+<rect x="230" y="140" width="170" height="56" rx="6" fill="#dff2dc" stroke="#444"/>
+<text x="315" y="164" text-anchor="middle" fill="#111" font-weight="bold">Repeat click</text>
+<text x="315" y="180" text-anchor="middle" fill="#111" font-size="11">at (5,5): AutoStart</text>
+<rect x="20" y="140" width="170" height="56" rx="6" fill="#dbe8f8" stroke="#444"/>
+<text x="105" y="164" text-anchor="middle" fill="#111" font-weight="bold">Player in control</text>
+<text x="105" y="180" text-anchor="middle" fill="#111" font-size="11">LastAction = 4</text>
+<text x="230" y="225" fill="#444" font-size="11">The repeat click happens only if the entry set LastAction to 0, 1 or 2.</text>
+</svg>
